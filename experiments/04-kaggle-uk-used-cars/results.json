@@ -1,0 +1,213 @@
+{
+  "rows": 99187,
+  "columns": [
+    "model",
+    "year",
+    "price",
+    "transmission",
+    "mileage",
+    "fuelType",
+    "tax",
+    "mpg",
+    "engineSize",
+    "brand",
+    "tax(\u00a3)"
+  ],
+  "price_skew": 2.347,
+  "model_levels": 195,
+  "exact_duplicates": 1475,
+  "year_max": 2060,
+  "model_values_with_leading_space": 0.9999596721344531,
+  "quality": [
+    {
+      "severity": "info",
+      "code": "missing_values",
+      "column": "tax",
+      "message": "Column 'tax' has 4860 missing value(s) (4.9% of rows)."
+    },
+    {
+      "severity": "warning",
+      "code": "missing_values",
+      "column": "tax(\u00a3)",
+      "message": "Column 'tax(\u00a3)' has 94327 missing value(s) (95.1% of rows)."
+    },
+    {
+      "severity": "warning",
+      "code": "duplicate_rows",
+      "column": null,
+      "message": "1475 row(s) repeat an earlier row (1.5% of the dataset)."
+    },
+    {
+      "severity": "warning",
+      "code": "high_cardinality",
+      "column": "model",
+      "message": "Column 'model' has 195 distinct values, above the configured threshold of 50."
+    },
+    {
+      "severity": "info",
+      "code": "possible_outliers",
+      "column": "year",
+      "message": "Column 'year' has 1737 value(s) outside the Tukey fences [2012, 2024] (1.8% of finite values)."
+    },
+    {
+      "severity": "info",
+      "code": "possible_outliers",
+      "column": "price",
+      "message": "Column 'price' has 3669 value(s) outside the Tukey fences [-6308, 3.718e+04] (3.7% of finite values)."
+    },
+    {
+      "severity": "info",
+      "code": "possible_outliers",
+      "column": "mileage",
+      "message": "Column 'mileage' has 3902 value(s) outside the Tukey fences [-2.995e+04, 6.971e+04] (3.9% of finite values)."
+    },
+    {
+      "severity": "info",
+      "code": "possible_outliers",
+      "column": "tax",
+      "message": "Column 'tax' has 27445 value(s) outside the Tukey fences [95, 175] (29.1% of finite values)."
+    },
+    {
+      "severity": "info",
+      "code": "possible_outliers",
+      "column": "mpg",
+      "message": "Column 'mpg' has 939 value(s) outside the Tukey fences [23.55, 86.35] (0.9% of finite values)."
+    },
+    {
+      "severity": "info",
+      "code": "possible_outliers",
+      "column": "engineSize",
+      "message": "Column 'engineSize' has 650 value(s) outside the Tukey fences [-2.22e-16, 3.2] (0.7% of finite values)."
+    },
+    {
+      "severity": "info",
+      "code": "possible_outliers",
+      "column": "tax(\u00a3)",
+      "message": "Column 'tax(\u00a3)' has 1370 value(s) outside the Tukey fences [95, 175] (28.2% of finite values)."
+    },
+    {
+      "severity": "info",
+      "code": "zero_values",
+      "column": "tax",
+      "message": "Column 'tax' contains 6158 zero value(s)."
+    },
+    {
+      "severity": "info",
+      "code": "zero_values",
+      "column": "engineSize",
+      "message": "Column 'engineSize' contains 273 zero value(s)."
+    },
+    {
+      "severity": "info",
+      "code": "zero_values",
+      "column": "tax(\u00a3)",
+      "message": "Column 'tax(\u00a3)' contains 136 zero value(s)."
+    }
+  ],
+  "cv": [
+    {
+      "run": "ridge, defaults",
+      "model": "ridge_regression",
+      "seconds": 37.6,
+      "mae": 2965.123,
+      "mae_std": 29.822,
+      "mae_baseline": 7096.8,
+      "rmse": 4775.238,
+      "rmse_std": 125.045,
+      "rmse_baseline": 9866.472,
+      "r2": 0.766,
+      "r2_std": 0.01,
+      "r2_baseline": -0.0,
+      "held_back_features": [
+        "model"
+      ],
+      "excluded_features": [],
+      "transformed_feature_count": 24,
+      "duplicates_across_folds": 2092,
+      "caveats": [
+        "Leakage signals: 2092 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [
+        "2092 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
+      ]
+    },
+    {
+      "run": "hgb, defaults",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 32.5,
+      "mae": 1655.094,
+      "mae_std": 19.161,
+      "mae_baseline": 7096.8,
+      "rmse": 2601.162,
+      "rmse_std": 122.307,
+      "rmse_baseline": 9866.472,
+      "r2": 0.93,
+      "r2_std": 0.006,
+      "r2_baseline": -0.0,
+      "held_back_features": [
+        "model"
+      ],
+      "excluded_features": [],
+      "transformed_feature_count": 24,
+      "duplicates_across_folds": 2092,
+      "caveats": [
+        "Leakage signals: 2092 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [
+        "2092 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
+      ]
+    },
+    {
+      "run": "hgb, model one-hot",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 62.7,
+      "mae": 1432.396,
+      "mae_std": 19.876,
+      "mae_baseline": 7096.8,
+      "rmse": 2261.695,
+      "rmse_std": 126.838,
+      "rmse_baseline": 9866.472,
+      "r2": 0.947,
+      "r2_std": 0.006,
+      "r2_baseline": -0.0,
+      "held_back_features": [],
+      "excluded_features": [],
+      "transformed_feature_count": 216,
+      "duplicates_across_folds": 2092,
+      "caveats": [
+        "Leakage signals: 2092 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [
+        "2092 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
+      ]
+    },
+    {
+      "run": "own estimator: log-target hgb, model one-hot",
+      "model": "external_TransformedTargetRegressor",
+      "seconds": 64.9,
+      "mae": 1436.048,
+      "mae_std": 21.773,
+      "mae_baseline": 7096.8,
+      "rmse": 2441.211,
+      "rmse_std": 147.639,
+      "rmse_baseline": 9866.472,
+      "r2": 0.939,
+      "r2_std": 0.007,
+      "r2_baseline": -0.0,
+      "held_back_features": [],
+      "excluded_features": [],
+      "transformed_feature_count": 216,
+      "duplicates_across_folds": 2092,
+      "caveats": [
+        "Leakage signals: 2092 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [
+        "2092 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
+      ]
+    }
+  ]
+}
