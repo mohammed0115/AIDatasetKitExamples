@@ -15,6 +15,7 @@ Real-world experiments with [AIDatasetKit](https://github.com/mohammed0115/AIDat
 | 05 | PJM East hourly load (energy) | Kaggle, CC0 | time series: ETS / SARIMA vs seasonal-naive, rolling backtest | done — 5 open findings |
 | 09 | Air Quality Data in India (environment) | Kaggle, CC0 | drift 2019 vs 2020 lockdown, heavy missing data, time-ordered CV | done — 6 open findings |
 | 10 | Customer Personality Analysis (retail) | Kaggle, CC0 | clustering / customer segmentation | done — 6 open findings |
+| 11 | Dubai Land Department sales 2023 Q1, Arabic + English (MENA real estate) | Kaggle, CC0 | regression, Arabic/cp1256 handling, product leak | done — 5 open findings |
 
 ## Run an experiment
 ```bash

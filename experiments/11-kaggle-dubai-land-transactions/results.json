@@ -1,0 +1,214 @@
+{
+  "default_load_numeric_columns_as_text": [
+    "project_number",
+    "actual_worth",
+    "rent_value"
+  ],
+  "default_load_warning_count": 5,
+  "default_load_warning_example": "Column 'property_sub_type_id': 3423 cell(s) hold the text null, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+  "target_missing_rows_dropped": 34,
+  "rows": 25767,
+  "columns": 46,
+  "encoding": "utf-8",
+  "load_warnings": [],
+  "arabic_cells_identical_to_pandas": true,
+  "example_ar": "ام سقيم الثانيه",
+  "cp1256_default": "EncodingError: arabic_cp1256.csv cannot be decoded as utf-8: an invalid byte sequence at byte offset 79. Encodings are not guessed; pass the one the file was written in (supported: utf-8, utf-8-sig, latin-1, cp1256,",
+  "cp1256_detect": {
+    "encoding": "cp1256",
+    "same_text": true
+  },
+  "cp1256_named": {
+    "encoding": "cp1256",
+    "same_text": true
+  },
+  "bilingual_pairs": {
+    "trans_group_ar": true,
+    "procedure_name_ar": true,
+    "property_type_ar": true,
+    "property_sub_type_ar": true,
+    "property_usage_ar": true,
+    "reg_type_ar": true,
+    "area_name_ar": true,
+    "building_name_ar": false,
+    "project_name_ar": false,
+    "master_project_ar": true,
+    "nearest_landmark_ar": true,
+    "nearest_metro_ar": true,
+    "nearest_mall_ar": true,
+    "rooms_ar": true
+  },
+  "product_leak_check": 1.6202531649689433e-07,
+  "quality": [
+    [
+      "warning",
+      "constant_column",
+      "trans_group_id",
+      "Column 'trans_group_id' holds the single value 1 in every non-missing row, so it carries no information."
+    ],
+    [
+      "warning",
+      "constant_column",
+      "trans_group_ar",
+      "Column 'trans_group_ar' holds the single value 'مبايعات' in every non-missing row, so it carries no information."
+    ],
+    [
+      "warning",
+      "constant_column",
+      "trans_group_en",
+      "Column 'trans_group_en' holds the single value 'Sales' in every non-missing row, so it carries no information."
+    ],
+    [
+      "warning",
+      "near_constant_column",
+      "no_of_parties_role_3",
+      "Column 'no_of_parties_role_3' holds the value 0 in 99.6% of non-missing rows, at or above the configured 98% threshold."
+    ],
+    [
+      "warning",
+      "possible_target_leakage",
+      "log_worth",
+      "Column 'log_worth' may contain information about the target 'actual_worth' that would not be available at prediction time (signals: deterministic_mapping). This is a heur"
+    ]
+  ],
+  "quality_counts": {
+    "missing_values": 20,
+    "high_cardinality": 9,
+    "possible_outliers": 7,
+    "zero_values": 5,
+    "constant_column": 3,
+    "near_constant_column": 1,
+    "possible_target_leakage": 1
+  },
+  "date_kind": "categorical",
+  "cv": [
+    {
+      "run": "English columns, defaults",
+      "target": "log_worth",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 25.9,
+      "held_back": [
+        "area_name_en"
+      ],
+      "transformed_features": 116,
+      "feature_names_sample": [
+        "has_parking",
+        "procedure_area",
+        "no_of_parties_role_1",
+        "no_of_parties_role_2"
+      ],
+      "leakage_signals": [],
+      "mae": 0.0799,
+      "mae_std": 0.0011,
+      "mae_baseline": 0.3223,
+      "r2": 0.9167,
+      "r2_std": 0.0051,
+      "r2_baseline": -0.0001
+    },
+    {
+      "run": "English columns, one-hot",
+      "target": "log_worth",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 39.5,
+      "held_back": [],
+      "transformed_features": 241,
+      "feature_names_sample": [
+        "has_parking",
+        "procedure_area",
+        "no_of_parties_role_1",
+        "no_of_parties_role_2"
+      ],
+      "leakage_signals": [],
+      "mae": 0.0669,
+      "mae_std": 0.0013,
+      "mae_baseline": 0.3223,
+      "r2": 0.9354,
+      "r2_std": 0.0049,
+      "r2_baseline": -0.0001
+    },
+    {
+      "run": "Arabic columns, one-hot",
+      "target": "log_worth",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 43.0,
+      "held_back": [],
+      "transformed_features": 241,
+      "feature_names_sample": [
+        "has_parking",
+        "procedure_area",
+        "no_of_parties_role_1",
+        "no_of_parties_role_2"
+      ],
+      "leakage_signals": [],
+      "mae": 0.0669,
+      "mae_std": 0.0013,
+      "mae_baseline": 0.3223,
+      "r2": 0.9354,
+      "r2_std": 0.0049,
+      "r2_baseline": -0.0001
+    },
+    {
+      "run": "Arabic columns and Arabic headers, one-hot",
+      "target": "لوغاريتم_القيمة",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 41.9,
+      "held_back": [],
+      "transformed_features": 241,
+      "feature_names_sample": [
+        "has_parking",
+        "المساحة",
+        "no_of_parties_role_1",
+        "no_of_parties_role_2"
+      ],
+      "leakage_signals": [],
+      "mae": 0.0669,
+      "mae_std": 0.0013,
+      "mae_baseline": 0.3223,
+      "r2": 0.9354,
+      "r2_std": 0.0049,
+      "r2_baseline": -0.0001
+    },
+    {
+      "run": "raw price + meter_sale_price (product leak)",
+      "target": "actual_worth",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 36.1,
+      "held_back": [],
+      "transformed_features": 242,
+      "feature_names_sample": [
+        "has_parking",
+        "procedure_area",
+        "no_of_parties_role_1",
+        "no_of_parties_role_2"
+      ],
+      "leakage_signals": [],
+      "mae": 154689.7696,
+      "mae_std": 12521.9526,
+      "mae_baseline": 2033069.1175,
+      "r2": 0.9556,
+      "r2_std": 0.0055,
+      "r2_baseline": -0.0002
+    },
+    {
+      "run": "log price + meter_sale_price (product leak)",
+      "target": "log_worth",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 40.3,
+      "held_back": [],
+      "transformed_features": 242,
+      "feature_names_sample": [
+        "has_parking",
+        "procedure_area",
+        "no_of_parties_role_1",
+        "no_of_parties_role_2"
+      ],
+      "leakage_signals": [],
+      "mae": 0.0114,
+      "mae_std": 0.0004,
+      "mae_baseline": 0.3223,
+      "r2": 0.9936,
+      "r2_std": 0.0021,
+      "r2_baseline": -0.0001
+    }
+  ]
+}
