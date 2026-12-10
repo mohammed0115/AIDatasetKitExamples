@@ -1,0 +1,327 @@
+{
+  "rows": 145366,
+  "first": "2002-01-01 01:00:00",
+  "last": "2018-08-03 00:00:00",
+  "duplicated_timestamps": 4,
+  "missing_hours": 30,
+  "file_is_time_sorted": false,
+  "raw_hourly_fit_forecast": "ForecastingError: The series has 145366 rows, more than 100000. Aggregate it to a coarser period first (aidatasetkit.trends.aggregate_by_period).",
+  "raw_hourly_last_year_fit_forecast": "ForecastingError: frequency must be one of ['day', 'month', 'quarter', 'week', 'year'] or None, got 'hour'.",
+  "monthly_default": {
+    "periods": 200,
+    "warnings": [],
+    "last_row": [
+      {
+        "period": "2018-08",
+        "mwh": 1927258.0,
+        "hours": 49
+      }
+    ],
+    "first_row": [
+      {
+        "period": "2002-01",
+        "mwh": 23089022.0,
+        "hours": 743
+      }
+    ]
+  },
+  "monthly_closed": {
+    "periods": 199,
+    "warnings": [
+      "closed_periods_only_dropped_open_period:2018-08"
+    ],
+    "last_row": [
+      {
+        "period": "2018-07",
+        "mwh": 27302373.0,
+        "hours": 744
+      }
+    ]
+  },
+  "monthly_backtests": [
+    {
+      "run": "monthly closed: ETS(A,A,A)",
+      "seconds": 9.9,
+      "summary": "Over 46 rolling origins (horizon 3, expanding window), ETS(A,A,A) scored MASE 0.937 against 1.858 for the naive forecast, 1.010 for the seasonal-naive forecast. It does not beat every available baseline beyond noise.",
+      "caveats": [
+        "ETS(A,A,A) beats the naive forecast beyond noise (MASE 0.937 vs 1.858; the 95% interval of the per-origin improvement, 0.726 to 1.13, is above zero).",
+        "ETS(A,A,A) does not beat the seasonal-naive forecast beyond noise (MASE 0.937 vs 1.010; the 95% interval of the per-origin improvement, -0.00258 to 0.147, contains zero)."
+      ],
+      "fit_warnings": [],
+      "model": {
+        "mase": 0.9372,
+        "mae": 1014448.6,
+        "smape": 4.2628,
+        "coverage": 0.927536231884058,
+        "coverage_verdict": "consistent"
+      },
+      "naive": {
+        "mase": 1.8584,
+        "mae": 2022235.9,
+        "smape": 8.5967,
+        "coverage": null,
+        "coverage_verdict": "not computed"
+      },
+      "seasonal_naive": {
+        "mase": 1.0101,
+        "mae": 1094210.6,
+        "smape": 4.5839,
+        "coverage": null,
+        "coverage_verdict": "not computed"
+      },
+      "vs_naive": {
+        "verdict": "better",
+        "model": 0.9372,
+        "baseline": 1.8584
+      },
+      "vs_seasonal_naive": {
+        "verdict": "not distinguishable",
+        "model": 0.9372,
+        "baseline": 1.0101
+      }
+    },
+    {
+      "run": "monthly closed: ETS(A,Ad,M)",
+      "seconds": 15.1,
+      "summary": "Over 46 rolling origins (horizon 3, expanding window), ETS(A,Ad,M) scored MASE 0.884 against 1.858 for the naive forecast, 1.010 for the seasonal-naive forecast. It does not beat every available baseline beyond noise.",
+      "caveats": [
+        "ETS(A,Ad,M) beats the naive forecast beyond noise (MASE 0.884 vs 1.858; the 95% interval of the per-origin improvement, 0.795 to 1.15, is above zero).",
+        "ETS(A,Ad,M) does not beat the seasonal-naive forecast beyond noise (MASE 0.884 vs 1.010; the 95% interval of the per-origin improvement, -0.0449 to 0.288, contains zero).",
+        "Interval coverage 84% vs nominal 90% over 138 points (binomial test p = 0.0316): the intervals are too narrow: more actual values fall outside them than promised, so the uncertainty is understated. Points from overlapping horizons are not independent, so the test is approximate.",
+        "statsmodels raised 1 distinct warning(s) while fitting, for example at 46 origin(s): 'FutureWarning: After statsmodels 0.15 is released, passing an integer whencreating a random number generator will pass the value to np.random.default_rng, rather than the current behavior of passing it to np.random.RandomState. To continue using RandomState, directly pass a RandomState instance.'. They are listed in fit_warnings.",
+        "The ETS(A,Ad,M) intervals are simulated (statsmodels, fixed seed): they move slightly with the seed."
+      ],
+      "fit_warnings": [
+        "('FutureWarning: After statsmodels 0.15 is released, passing an integer whencreating a random number generator will pass the value to np.random.default_rng, rather than the current behavior of passing it to np.random.RandomState. To continue using RandomState, directly pass a RandomState instance.', 46)"
+      ],
+      "model": {
+        "mase": 0.8843,
+        "mae": 956993.8,
+        "smape": 4.0443,
+        "coverage": 0.8405797101449275,
+        "coverage_verdict": "too narrow"
+      },
+      "naive": {
+        "mase": 1.8584,
+        "mae": 2022235.9,
+        "smape": 8.5967,
+        "coverage": null,
+        "coverage_verdict": "not computed"
+      },
+      "seasonal_naive": {
+        "mase": 1.0101,
+        "mae": 1094210.6,
+        "smape": 4.5839,
+        "coverage": null,
+        "coverage_verdict": "not computed"
+      },
+      "vs_naive": {
+        "verdict": "better",
+        "model": 0.8843,
+        "baseline": 1.8584
+      },
+      "vs_seasonal_naive": {
+        "verdict": "not distinguishable",
+        "model": 0.8843,
+        "baseline": 1.0101
+      }
+    },
+    {
+      "run": "monthly closed: SARIMA(1,0,0)(0,1,1)",
+      "seconds": 43.0,
+      "summary": "Over 46 rolling origins (horizon 3, expanding window), ARIMA(1,0,0)(0,1,1) scored MASE 0.987 against 1.858 for the naive forecast, 1.010 for the seasonal-naive forecast. It does not beat every available baseline beyond noise.",
+      "caveats": [
+        "ARIMA(1,0,0)(0,1,1) beats the naive forecast beyond noise (MASE 0.987 vs 1.858; the 95% interval of the per-origin improvement, 0.674 to 1.08, is above zero).",
+        "ARIMA(1,0,0)(0,1,1) does not beat the seasonal-naive forecast beyond noise (MASE 0.987 vs 1.010; the 95% interval of the per-origin improvement, -0.00921 to 0.0544, contains zero).",
+        "statsmodels raised 1 distinct warning(s) while fitting, for example at 1 origin(s): 'EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.'. They are listed in fit_warnings."
+      ],
+      "fit_warnings": [
+        "('EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.', 1)"
+      ],
+      "model": {
+        "mase": 0.9872,
+        "mae": 1068837.4,
+        "smape": 4.493,
+        "coverage": 0.855072463768116,
+        "coverage_verdict": "consistent"
+      },
+      "naive": {
+        "mase": 1.8584,
+        "mae": 2022235.9,
+        "smape": 8.5967,
+        "coverage": null,
+        "coverage_verdict": "not computed"
+      },
+      "seasonal_naive": {
+        "mase": 1.0101,
+        "mae": 1094210.6,
+        "smape": 4.5839,
+        "coverage": null,
+        "coverage_verdict": "not computed"
+      },
+      "vs_naive": {
+        "verdict": "better",
+        "model": 0.9872,
+        "baseline": 1.8584
+      },
+      "vs_seasonal_naive": {
+        "verdict": "not distinguishable",
+        "model": 0.9872,
+        "baseline": 1.0101
+      }
+    },
+    {
+      "run": "monthly default (partial last month kept): ETS(A,A,A)",
+      "seconds": 9.3,
+      "summary": "Over 46 rolling origins (horizon 3, expanding window), ETS(A,A,A) scored MASE 0.937 against 1.858 for the naive forecast, 1.010 for the seasonal-naive forecast. It does not beat every available baseline beyond noise.",
+      "caveats": [
+        "ETS(A,A,A) beats the naive forecast beyond noise (MASE 0.937 vs 1.858; the 95% interval of the per-origin improvement, 0.726 to 1.13, is above zero).",
+        "ETS(A,A,A) does not beat the seasonal-naive forecast beyond noise (MASE 0.937 vs 1.010; the 95% interval of the per-origin improvement, -0.00258 to 0.147, contains zero)."
+      ],
+      "fit_warnings": [],
+      "model": {
+        "mase": 0.9372,
+        "mae": 1014448.6,
+        "smape": 4.2628,
+        "coverage": 0.927536231884058,
+        "coverage_verdict": "consistent"
+      },
+      "naive": {
+        "mase": 1.8584,
+        "mae": 2022235.9,
+        "smape": 8.5967,
+        "coverage": null,
+        "coverage_verdict": "not computed"
+      },
+      "seasonal_naive": {
+        "mase": 1.0101,
+        "mae": 1094210.6,
+        "smape": 4.5839,
+        "coverage": null,
+        "coverage_verdict": "not computed"
+      },
+      "vs_naive": {
+        "verdict": "better",
+        "model": 0.9372,
+        "baseline": 1.8584
+      },
+      "vs_seasonal_naive": {
+        "verdict": "not distinguishable",
+        "model": 0.9372,
+        "baseline": 1.0101
+      }
+    }
+  ],
+  "forecast_next3_default": {
+    "forecast": [
+      {
+        "stamp": "2018-09",
+        "forecast": "21526761.0",
+        "lower": "17752353.0",
+        "upper": "25301168.0",
+        "naive": "1927258.0",
+        "seasonal_naive": "21581374.0"
+      },
+      {
+        "stamp": "2018-10",
+        "forecast": "19801618.0",
+        "lower": "16027157.0",
+        "upper": "23576078.0",
+        "naive": "1927258.0",
+        "seasonal_naive": "20287518.0"
+      },
+      {
+        "stamp": "2018-11",
+        "forecast": "20133730.0",
+        "lower": "16359217.0",
+        "upper": "23908244.0",
+        "naive": "1927258.0",
+        "seasonal_naive": "20641610.0"
+      }
+    ],
+    "caveats": [
+      "ETS(A,A,A) beats the naive forecast beyond noise (MASE 1.519 vs 3.329; the 95% interval of the per-origin improvement, 1.13 to 2.54, is above zero).",
+      "ETS(A,A,A) does not beat the seasonal-naive forecast beyond noise (MASE 1.519 vs 1.536; the 95% interval of the per-origin improvement, -0.149 to 0.212, contains zero).",
+      "Forecasts from neighbouring origins overlap (horizon 3 > step 1), so origins are not independent and the bootstrap interval is optimistic.",
+      "A forecast extrapolates past patterns; it cannot see changes that have not happened yet, and the intervals assume the model is right."
+    ]
+  },
+  "forecast_next3_closed": {
+    "forecast": [
+      {
+        "stamp": "2018-08",
+        "forecast": "25964001.0",
+        "lower": "23402620.0",
+        "upper": "28525381.0",
+        "naive": "27302373.0",
+        "seasonal_naive": "24894546.0"
+      },
+      {
+        "stamp": "2018-09",
+        "forecast": "22090494.0",
+        "lower": "19527891.0",
+        "upper": "24653096.0",
+        "naive": "27302373.0",
+        "seasonal_naive": "21581374.0"
+      },
+      {
+        "stamp": "2018-10",
+        "forecast": "20034712.0",
+        "lower": "17470842.0",
+        "upper": "22598583.0",
+        "naive": "27302373.0",
+        "seasonal_naive": "20287518.0"
+      }
+    ],
+    "caveats": [
+      "ETS(A,A,A) beats the naive forecast beyond noise (MASE 0.979 vs 3.033; the 95% interval of the per-origin improvement, 1.3 to 2.84, is above zero).",
+      "ETS(A,A,A) does not beat the seasonal-naive forecast beyond noise (MASE 0.979 vs 1.072; the 95% interval of the per-origin improvement, -0.0957 to 0.3, contains zero).",
+      "Forecasts from neighbouring origins overlap (horizon 3 > step 1), so origins are not independent and the bootstrap interval is optimistic.",
+      "A forecast extrapolates past patterns; it cannot see changes that have not happened yet, and the intervals assume the model is right."
+    ]
+  },
+  "daily_rows": 1463,
+  "daily_backtests": [
+    {
+      "run": "daily: ETS(A,N,A) s=7",
+      "seconds": 5.0,
+      "summary": "Over 26 rolling origins (horizon 7, expanding window), ETS(A,N,A) scored MASE 0.804 against 0.856 for the naive forecast, 1.095 for the seasonal-naive forecast. It does not beat every available baseline beyond noise.",
+      "caveats": [
+        "ETS(A,N,A) does not beat the naive forecast beyond noise (MASE 0.804 vs 0.856; the 95% interval of the per-origin improvement, -0.0842 to 0.187, contains zero).",
+        "ETS(A,N,A) beats the seasonal-naive forecast beyond noise (MASE 0.804 vs 1.095; the 95% interval of the per-origin improvement, 0.0895 to 0.493, is above zero)."
+      ],
+      "fit_warnings": [],
+      "model": {
+        "mase": 0.8043,
+        "mae": 58186.4,
+        "smape": 7.6366,
+        "coverage": 0.9230769230769231,
+        "coverage_verdict": "consistent"
+      },
+      "naive": {
+        "mase": 0.8559,
+        "mae": 62029.4,
+        "smape": 8.427,
+        "coverage": null,
+        "coverage_verdict": "not computed"
+      },
+      "seasonal_naive": {
+        "mase": 1.0946,
+        "mae": 79129.2,
+        "smape": 10.2032,
+        "coverage": null,
+        "coverage_verdict": "not computed"
+      },
+      "vs_naive": {
+        "verdict": "not distinguishable",
+        "model": 0.8043,
+        "baseline": 0.8559
+      },
+      "vs_seasonal_naive": {
+        "verdict": "better",
+        "model": 0.8043,
+        "baseline": 1.0946
+      }
+    }
+  ]
+}

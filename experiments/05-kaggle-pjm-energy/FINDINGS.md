@@ -1,0 +1,24 @@
+# Experiment 05: findings
+
+AIDatasetKit commit `73bee55` (Gen II W8), statsmodels 0.15.0, run on 2026-12-10. Status values: OPEN, IN PROGRESS, FIXED (commit) or WONTFIX (reason).
+
+| ID | Kind | Finding | Status |
+|---|---|---|---|
+| T1 | bug (silent partial period) | `aggregate_by_period(..., frequency="month", missing_periods="complete")` keeps the last month, 2018-08, built from 49 of its 744 hours (1,927,258 MWh against 27,302,373 for July), and returns `warnings == ()`. The library knows the last timestamp (2018-08-03 00:00), so the period is known to be open. `fit_forecast` then takes the series as is: its evaluation MASE goes from 0.979 to 1.519, the naive forecast becomes 1.93 million, the 3-month forecast starts at 2018-09, and no caveat names the last point. `closed_periods_only=True` exists and fixes it, but it is opt-in. Warn by default when the first or last period is incomplete. | OPEN |
+| T2 | missing | Sub-daily series are not supported: `fit_forecast(..., frequency="hour")` raises "frequency must be one of ['day', 'month', 'quarter', 'week', 'year']", and a series over 100,000 rows is refused. A year of hourly data (8,760 rows) cannot be modelled at its own resolution. limitations.md mentions the 100,000 cap and the "Gen I vocabulary" but never says "no hourly data". | OPEN |
+| T3 | missing | Nothing checks completeness inside a period. A `count` aggregation shows 743 hours in 2002-01 and the 4 duplicated daylight-saving hours, but a `sum` silently absorbs gaps and doubles; no warning reports uneven sub-period coverage. | OPEN |
+| T4 | noise | For ETS(A,Ad,M) the caveats report "statsmodels raised 1 distinct warning(s) while fitting ... at 46 origin(s)": a statsmodels `FutureWarning` about passing an integer seed for the simulated intervals. It is caused by how the library passes the seed, not by the fit, yet it reads like a model problem. Pass a `numpy.random.Generator` (or filter this one warning). | OPEN |
+| T5 | friction | The audit does not recognize `Datetime` ("2002-12-31 01:00:00", ISO 8601 with a space) as a timestamp: date inference accepts only the `T` separator, so the column gets a `high_cardinality` warning and the verdict becomes "ready with warnings" because of the time axis. | OPEN |
+| T6 | correct | `rolling_backtest` reported "not distinguishable" from seasonal-naive for all three monthly models (best MASE 0.884 vs 1.010), "better" for the daily ETS, and flagged the damped multiplicative ETS intervals as too narrow (coverage 84% vs nominal 90%, binomial p = 0.032). | OK |
+| T7 | correct | The raw hourly series was refused with a concrete fix ("aggregate it to a coarser period first"), and `closed_periods_only=True` reported the dropped period (`closed_periods_only_dropped_open_period:2018-08`). | OK |
+
+## Evidence: the partial last month
+| Monthly series | last period | fit_forecast evaluation MASE (ETS(A,A,A)) | first forecast month |
+|---|---|---|---|
+| default aggregation | 2018-08, 49 hours, 1.93 M MWh | 1.519 | 2018-09 |
+| `closed_periods_only=True` | 2018-07, 744 hours, 27.3 M MWh | 0.979 | 2018-08 |
+
+## Re-runs after fixes
+| Date | AIDatasetKit commit | T1 | T2 | T3 | T4 | T5 | Notes |
+|---|---|---|---|---|---|---|---|
+| 2026-12-10 | 73bee55 | ❌ | ❌ | ❌ | ❌ | ❌ | first run |
