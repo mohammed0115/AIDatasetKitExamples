@@ -1,0 +1,878 @@
+{
+  "delimiter_detected": "\t",
+  "rows": 2240,
+  "columns": 29,
+  "load_warnings": [],
+  "dt_customer_dtype": "str",
+  "dt_customer_example": "04-09-2012",
+  "year_birth_min": 1893,
+  "income_max": 666666.0,
+  "income_missing": 24,
+  "marital_values": [
+    "Absurd",
+    "Alone",
+    "Divorced",
+    "Married",
+    "Single",
+    "Together",
+    "Widow",
+    "YOLO"
+  ],
+  "quality": [
+    [
+      "info",
+      "missing_values",
+      "Income"
+    ],
+    [
+      "warning",
+      "constant_column",
+      "Z_CostContact"
+    ],
+    [
+      "warning",
+      "constant_column",
+      "Z_Revenue"
+    ],
+    [
+      "warning",
+      "near_constant_column",
+      "AcceptedCmp2"
+    ],
+    [
+      "warning",
+      "near_constant_column",
+      "Complain"
+    ],
+    [
+      "warning",
+      "high_cardinality",
+      "Dt_Customer"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "Year_Birth"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "Income"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "MntWines"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "MntFruits"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "MntMeatProducts"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "MntFishProducts"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "MntSweetProducts"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "MntGoldProds"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "NumDealsPurchases"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "NumWebPurchases"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "NumCatalogPurchases"
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "NumWebVisitsMonth"
+    ],
+    [
+      "info",
+      "zero_values",
+      "ID"
+    ],
+    [
+      "info",
+      "zero_values",
+      "Kidhome"
+    ],
+    [
+      "info",
+      "zero_values",
+      "Teenhome"
+    ],
+    [
+      "info",
+      "zero_values",
+      "Recency"
+    ],
+    [
+      "info",
+      "zero_values",
+      "MntWines"
+    ],
+    [
+      "info",
+      "zero_values",
+      "MntFruits"
+    ],
+    [
+      "info",
+      "zero_values",
+      "MntMeatProducts"
+    ],
+    [
+      "info",
+      "zero_values",
+      "MntFishProducts"
+    ],
+    [
+      "info",
+      "zero_values",
+      "MntSweetProducts"
+    ],
+    [
+      "info",
+      "zero_values",
+      "MntGoldProds"
+    ],
+    [
+      "info",
+      "zero_values",
+      "NumDealsPurchases"
+    ],
+    [
+      "info",
+      "zero_values",
+      "NumWebPurchases"
+    ],
+    [
+      "info",
+      "zero_values",
+      "NumCatalogPurchases"
+    ],
+    [
+      "info",
+      "zero_values",
+      "NumStorePurchases"
+    ],
+    [
+      "info",
+      "zero_values",
+      "NumWebVisitsMonth"
+    ],
+    [
+      "info",
+      "zero_values",
+      "AcceptedCmp3"
+    ],
+    [
+      "info",
+      "zero_values",
+      "AcceptedCmp4"
+    ],
+    [
+      "info",
+      "zero_values",
+      "AcceptedCmp5"
+    ],
+    [
+      "info",
+      "zero_values",
+      "AcceptedCmp1"
+    ],
+    [
+      "info",
+      "zero_values",
+      "AcceptedCmp2"
+    ],
+    [
+      "info",
+      "zero_values",
+      "Complain"
+    ],
+    [
+      "info",
+      "zero_values",
+      "Response"
+    ]
+  ],
+  "runs": [
+    {
+      "run": "A: whole table",
+      "model": "kmeans",
+      "n_clusters": 2,
+      "verdict": "review_required",
+      "noise": 0,
+      "sizes": {
+        "0": 1360,
+        "1": 880
+      },
+      "metrics": {
+        "silhouette": 0.2474,
+        "davies_bouldin": 1.8227,
+        "calinski_harabasz": 588.1906
+      },
+      "seconds": 0.81,
+      "features_used": 29,
+      "excluded": [
+        "Z_CostContact",
+        "Z_Revenue"
+      ],
+      "held_back": [
+        "ID",
+        "Dt_Customer"
+      ],
+      "feature_names": [
+        "Year_Birth",
+        "Income",
+        "Kidhome",
+        "Teenhome",
+        "Recency",
+        "MntWines",
+        "MntFruits",
+        "MntMeatProducts",
+        "MntFishProducts",
+        "MntSweetProducts",
+        "MntGoldProds",
+        "NumDealsPurchases",
+        "NumWebPurchases",
+        "NumCatalogPurchases",
+        "NumStorePurchases",
+        "NumWebVisitsMonth",
+        "AcceptedCmp3",
+        "AcceptedCmp4",
+        "AcceptedCmp5",
+        "AcceptedCmp1",
+        "AcceptedCmp2",
+        "Complain",
+        "Response",
+        "Education_2n Cycle",
+        "Education_Basic",
+        "Education_Graduation",
+        "Education_Master",
+        "Education_PhD",
+        "Marital_Status_Absurd",
+        "Marital_Status_Alone",
+        "Marital_Status_Divorced",
+        "Marital_Status_Married",
+        "Marital_Status_Single",
+        "Marital_Status_Together",
+        "Marital_Status_Widow",
+        "Marital_Status_YOLO"
+      ]
+    },
+    {
+      "run": "A: whole table",
+      "model": "kmeans",
+      "n_clusters": 3,
+      "verdict": "review_required",
+      "noise": 0,
+      "sizes": {
+        "1": 1040,
+        "2": 653,
+        "0": 547
+      },
+      "metrics": {
+        "silhouette": 0.1701,
+        "davies_bouldin": 2.2173,
+        "calinski_harabasz": 421.6257
+      },
+      "seconds": 0.74,
+      "features_used": 29,
+      "excluded": [
+        "Z_CostContact",
+        "Z_Revenue"
+      ],
+      "held_back": [
+        "ID",
+        "Dt_Customer"
+      ],
+      "feature_names": [
+        "Year_Birth",
+        "Income",
+        "Kidhome",
+        "Teenhome",
+        "Recency",
+        "MntWines",
+        "MntFruits",
+        "MntMeatProducts",
+        "MntFishProducts",
+        "MntSweetProducts",
+        "MntGoldProds",
+        "NumDealsPurchases",
+        "NumWebPurchases",
+        "NumCatalogPurchases",
+        "NumStorePurchases",
+        "NumWebVisitsMonth",
+        "AcceptedCmp3",
+        "AcceptedCmp4",
+        "AcceptedCmp5",
+        "AcceptedCmp1",
+        "AcceptedCmp2",
+        "Complain",
+        "Response",
+        "Education_2n Cycle",
+        "Education_Basic",
+        "Education_Graduation",
+        "Education_Master",
+        "Education_PhD",
+        "Marital_Status_Absurd",
+        "Marital_Status_Alone",
+        "Marital_Status_Divorced",
+        "Marital_Status_Married",
+        "Marital_Status_Single",
+        "Marital_Status_Together",
+        "Marital_Status_Widow",
+        "Marital_Status_YOLO"
+      ]
+    },
+    {
+      "run": "A: whole table",
+      "model": "kmeans",
+      "n_clusters": 4,
+      "verdict": "review_required",
+      "noise": 0,
+      "sizes": {
+        "0": 1015,
+        "2": 603,
+        "3": 451,
+        "1": 171
+      },
+      "metrics": {
+        "silhouette": 0.172,
+        "davies_bouldin": 2.1528,
+        "calinski_harabasz": 351.6622
+      },
+      "seconds": 0.95,
+      "features_used": 29,
+      "excluded": [
+        "Z_CostContact",
+        "Z_Revenue"
+      ],
+      "held_back": [
+        "ID",
+        "Dt_Customer"
+      ],
+      "feature_names": [
+        "Year_Birth",
+        "Income",
+        "Kidhome",
+        "Teenhome",
+        "Recency",
+        "MntWines",
+        "MntFruits",
+        "MntMeatProducts",
+        "MntFishProducts",
+        "MntSweetProducts",
+        "MntGoldProds",
+        "NumDealsPurchases",
+        "NumWebPurchases",
+        "NumCatalogPurchases",
+        "NumStorePurchases",
+        "NumWebVisitsMonth",
+        "AcceptedCmp3",
+        "AcceptedCmp4",
+        "AcceptedCmp5",
+        "AcceptedCmp1",
+        "AcceptedCmp2",
+        "Complain",
+        "Response",
+        "Education_2n Cycle",
+        "Education_Basic",
+        "Education_Graduation",
+        "Education_Master",
+        "Education_PhD",
+        "Marital_Status_Absurd",
+        "Marital_Status_Alone",
+        "Marital_Status_Divorced",
+        "Marital_Status_Married",
+        "Marital_Status_Single",
+        "Marital_Status_Together",
+        "Marital_Status_Widow",
+        "Marital_Status_YOLO"
+      ]
+    },
+    {
+      "run": "A: whole table",
+      "model": "kmeans",
+      "n_clusters": 5,
+      "verdict": "review_required",
+      "noise": 0,
+      "sizes": {
+        "0": 1002,
+        "4": 599,
+        "1": 447,
+        "2": 171,
+        "3": 21
+      },
+      "metrics": {
+        "silhouette": 0.1795,
+        "davies_bouldin": 1.8626,
+        "calinski_harabasz": 313.8209
+      },
+      "seconds": 0.84,
+      "features_used": 29,
+      "excluded": [
+        "Z_CostContact",
+        "Z_Revenue"
+      ],
+      "held_back": [
+        "ID",
+        "Dt_Customer"
+      ],
+      "feature_names": [
+        "Year_Birth",
+        "Income",
+        "Kidhome",
+        "Teenhome",
+        "Recency",
+        "MntWines",
+        "MntFruits",
+        "MntMeatProducts",
+        "MntFishProducts",
+        "MntSweetProducts",
+        "MntGoldProds",
+        "NumDealsPurchases",
+        "NumWebPurchases",
+        "NumCatalogPurchases",
+        "NumStorePurchases",
+        "NumWebVisitsMonth",
+        "AcceptedCmp3",
+        "AcceptedCmp4",
+        "AcceptedCmp5",
+        "AcceptedCmp1",
+        "AcceptedCmp2",
+        "Complain",
+        "Response",
+        "Education_2n Cycle",
+        "Education_Basic",
+        "Education_Graduation",
+        "Education_Master",
+        "Education_PhD",
+        "Marital_Status_Absurd",
+        "Marital_Status_Alone",
+        "Marital_Status_Divorced",
+        "Marital_Status_Married",
+        "Marital_Status_Single",
+        "Marital_Status_Together",
+        "Marital_Status_Widow",
+        "Marital_Status_YOLO"
+      ]
+    },
+    {
+      "run": "A: whole table",
+      "model": "kmeans",
+      "n_clusters": 6,
+      "verdict": "review_required",
+      "noise": 0,
+      "sizes": {
+        "4": 572,
+        "1": 536,
+        "0": 513,
+        "2": 441,
+        "5": 148,
+        "3": 30
+      },
+      "metrics": {
+        "silhouette": 0.1077,
+        "davies_bouldin": 2.0934,
+        "calinski_harabasz": 278.4668
+      },
+      "seconds": 0.77,
+      "features_used": 29,
+      "excluded": [
+        "Z_CostContact",
+        "Z_Revenue"
+      ],
+      "held_back": [
+        "ID",
+        "Dt_Customer"
+      ],
+      "feature_names": [
+        "Year_Birth",
+        "Income",
+        "Kidhome",
+        "Teenhome",
+        "Recency",
+        "MntWines",
+        "MntFruits",
+        "MntMeatProducts",
+        "MntFishProducts",
+        "MntSweetProducts",
+        "MntGoldProds",
+        "NumDealsPurchases",
+        "NumWebPurchases",
+        "NumCatalogPurchases",
+        "NumStorePurchases",
+        "NumWebVisitsMonth",
+        "AcceptedCmp3",
+        "AcceptedCmp4",
+        "AcceptedCmp5",
+        "AcceptedCmp1",
+        "AcceptedCmp2",
+        "Complain",
+        "Response",
+        "Education_2n Cycle",
+        "Education_Basic",
+        "Education_Graduation",
+        "Education_Master",
+        "Education_PhD",
+        "Marital_Status_Absurd",
+        "Marital_Status_Alone",
+        "Marital_Status_Divorced",
+        "Marital_Status_Married",
+        "Marital_Status_Single",
+        "Marital_Status_Together",
+        "Marital_Status_Widow",
+        "Marital_Status_YOLO"
+      ]
+    },
+    {
+      "run": "B: chosen features",
+      "model": "kmeans",
+      "n_clusters": 2,
+      "verdict": "ready_with_warnings",
+      "noise": 0,
+      "sizes": {
+        "1": 1136,
+        "0": 1104
+      },
+      "metrics": {
+        "silhouette": 0.2895,
+        "davies_bouldin": 1.4065,
+        "calinski_harabasz": 1011.0779
+      },
+      "seconds": 0.42,
+      "features_used": 8,
+      "excluded": [],
+      "held_back": [],
+      "feature_names": [
+        "Income",
+        "Age",
+        "Spend",
+        "Purchases",
+        "Recency",
+        "NumWebVisitsMonth",
+        "Kidhome",
+        "Teenhome"
+      ]
+    },
+    {
+      "run": "B: chosen features",
+      "model": "kmeans",
+      "n_clusters": 3,
+      "verdict": "ready_with_warnings",
+      "noise": 0,
+      "sizes": {
+        "0": 958,
+        "1": 748,
+        "2": 534
+      },
+      "metrics": {
+        "silhouette": 0.2536,
+        "davies_bouldin": 1.5112,
+        "calinski_harabasz": 791.6432
+      },
+      "seconds": 0.87,
+      "features_used": 8,
+      "excluded": [],
+      "held_back": [],
+      "feature_names": [
+        "Income",
+        "Age",
+        "Spend",
+        "Purchases",
+        "Recency",
+        "NumWebVisitsMonth",
+        "Kidhome",
+        "Teenhome"
+      ]
+    },
+    {
+      "run": "B: chosen features",
+      "model": "kmeans",
+      "n_clusters": 4,
+      "verdict": "ready_with_warnings",
+      "noise": 0,
+      "sizes": {
+        "2": 601,
+        "0": 588,
+        "3": 533,
+        "1": 518
+      },
+      "metrics": {
+        "silhouette": 0.2313,
+        "davies_bouldin": 1.586,
+        "calinski_harabasz": 694.3566
+      },
+      "seconds": 1.36,
+      "features_used": 8,
+      "excluded": [],
+      "held_back": [],
+      "feature_names": [
+        "Income",
+        "Age",
+        "Spend",
+        "Purchases",
+        "Recency",
+        "NumWebVisitsMonth",
+        "Kidhome",
+        "Teenhome"
+      ]
+    },
+    {
+      "run": "B: chosen features",
+      "model": "kmeans",
+      "n_clusters": 5,
+      "verdict": "ready_with_warnings",
+      "noise": 0,
+      "sizes": {
+        "4": 565,
+        "1": 509,
+        "3": 491,
+        "2": 370,
+        "0": 305
+      },
+      "metrics": {
+        "silhouette": 0.2268,
+        "davies_bouldin": 1.6103,
+        "calinski_harabasz": 602.838
+      },
+      "seconds": 1.51,
+      "features_used": 8,
+      "excluded": [],
+      "held_back": [],
+      "feature_names": [
+        "Income",
+        "Age",
+        "Spend",
+        "Purchases",
+        "Recency",
+        "NumWebVisitsMonth",
+        "Kidhome",
+        "Teenhome"
+      ]
+    },
+    {
+      "run": "B: chosen features",
+      "model": "kmeans",
+      "n_clusters": 6,
+      "verdict": "ready_with_warnings",
+      "noise": 0,
+      "sizes": {
+        "2": 556,
+        "5": 461,
+        "0": 372,
+        "3": 320,
+        "1": 293,
+        "4": 238
+      },
+      "metrics": {
+        "silhouette": 0.2203,
+        "davies_bouldin": 1.6373,
+        "calinski_harabasz": 544.5692
+      },
+      "seconds": 0.95,
+      "features_used": 8,
+      "excluded": [],
+      "held_back": [],
+      "feature_names": [
+        "Income",
+        "Age",
+        "Spend",
+        "Purchases",
+        "Recency",
+        "NumWebVisitsMonth",
+        "Kidhome",
+        "Teenhome"
+      ]
+    },
+    {
+      "run": "B: chosen features",
+      "model": "dbscan",
+      "eps": 0.8,
+      "verdict": "ready_with_warnings",
+      "n_clusters": 20,
+      "noise": 730,
+      "sizes": {
+        "1": 436,
+        "2": 421,
+        "0": 289,
+        "3": 231,
+        "8": 37,
+        "7": 14,
+        "4": 9,
+        "5": 7,
+        "11": 7,
+        "12": 7,
+        "9": 6,
+        "10": 6,
+        "13": 6,
+        "6": 5,
+        "14": 5,
+        "15": 5,
+        "16": 5,
+        "17": 5,
+        "19": 5,
+        "18": 4
+      },
+      "metrics": {
+        "silhouette": 0.0336,
+        "davies_bouldin": 1.1375,
+        "calinski_harabasz": 145.4021
+      },
+      "seconds": 0.31,
+      "features_used": 8,
+      "excluded": [],
+      "held_back": [],
+      "feature_names": [
+        "Income",
+        "Age",
+        "Spend",
+        "Purchases",
+        "Recency",
+        "NumWebVisitsMonth",
+        "Kidhome",
+        "Teenhome"
+      ]
+    },
+    {
+      "run": "B: chosen features",
+      "model": "agglomerative",
+      "n_clusters": 4,
+      "verdict": "ready_with_warnings",
+      "noise": 0,
+      "sizes": {
+        "0": 880,
+        "1": 517,
+        "2": 482,
+        "3": 361
+      },
+      "metrics": {
+        "silhouette": 0.204,
+        "davies_bouldin": 1.5836,
+        "calinski_harabasz": 595.9211
+      },
+      "seconds": 0.65,
+      "features_used": 8,
+      "excluded": [],
+      "held_back": [],
+      "feature_names": [
+        "Income",
+        "Age",
+        "Spend",
+        "Purchases",
+        "Recency",
+        "NumWebVisitsMonth",
+        "Kidhome",
+        "Teenhome"
+      ]
+    }
+  ],
+  "segments_k4": [
+    {
+      "kind": "segment_profile",
+      "status": "ok",
+      "segment": "c0",
+      "row_count": 588,
+      "metrics": {
+        "duplicate_row_count": 52,
+        "total_missing_count": 5,
+        "Income.mean": 30342.186963979417,
+        "Spend.mean": 125.64455782312925,
+        "Age.mean": 35.566326530612244,
+        "Purchases.mean": 8.39795918367347
+      },
+      "assumptions": [
+        "Per-segment metrics are calculated in isolation."
+      ],
+      "limitations": [
+        "Empty segments report status=empty."
+      ]
+    },
+    {
+      "kind": "segment_profile",
+      "status": "ok",
+      "segment": "c1",
+      "row_count": 518,
+      "metrics": {
+        "duplicate_row_count": 48,
+        "total_missing_count": 6,
+        "Income.mean": 78281.361328125,
+        "Spend.mean": 1369.7992277992278,
+        "Age.mean": 45.084942084942085,
+        "Purchases.mean": 20.092664092664094
+      },
+      "assumptions": [
+        "Per-segment metrics are calculated in isolation."
+      ],
+      "limitations": [
+        "Empty segments report status=empty."
+      ]
+    },
+    {
+      "kind": "segment_profile",
+      "status": "ok",
+      "segment": "c2",
+      "row_count": 601,
+      "metrics": {
+        "duplicate_row_count": 53,
+        "total_missing_count": 6,
+        "Income.mean": 61156.184873949576,
+        "Spend.mean": 843.2712146422629,
+        "Age.mean": 50.00499168053245,
+        "Purchases.mean": 21.700499168053245
+      },
+      "assumptions": [
+        "Per-segment metrics are calculated in isolation."
+      ],
+      "limitations": [
+        "Empty segments report status=empty."
+      ]
+    },
+    {
+      "kind": "segment_profile",
+      "status": "ok",
+      "segment": "c3",
+      "row_count": 533,
+      "metrics": {
+        "duplicate_row_count": 52,
+        "total_missing_count": 7,
+        "Income.mean": 41107.27566539924,
+        "Spend.mean": 125.22889305816135,
+        "Age.mean": 50.49718574108818,
+        "Purchases.mean": 9.198874296435273
+      },
+      "assumptions": [
+        "Per-segment metrics are calculated in isolation."
+      ],
+      "limitations": [
+        "Empty segments report status=empty."
+      ]
+    }
+  ]
+}
