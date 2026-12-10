@@ -1,0 +1,329 @@
+{
+  "rows_full": 1048575,
+  "rows": 200000,
+  "sentinel_cells": {
+    "INTUBED": 163162,
+    "PNEUMONIA": 2961,
+    "PREGNANT": 100901,
+    "DIABETES": 629,
+    "COPD": 585,
+    "ASTHMA": 570,
+    "INMSUPR": 620,
+    "HIPERTENSION": 606,
+    "OTHER_DISEASE": 942,
+    "CARDIOVASCULAR": 596,
+    "OBESITY": 598,
+    "RENAL_CHRONIC": 593,
+    "TOBACCO": 629,
+    "ICU": 163194
+  },
+  "nan_cells": 0,
+  "died_share": 0.0734,
+  "quality_codes": {
+    "duplicate_rows": 1,
+    "near_constant_column": 2,
+    "high_cardinality": 1,
+    "possible_outliers": 1,
+    "zero_values": 1,
+    "possible_multicollinearity": 6,
+    "class_imbalance": 1,
+    "possible_target_leakage": 2
+  },
+  "quality": [
+    [
+      "warning",
+      "duplicate_rows",
+      null,
+      "133426 row(s) repeat an earlier row (66.7% of the dataset)."
+    ],
+    [
+      "warning",
+      "near_constant_column",
+      "COPD",
+      "Column 'COPD' holds the value 2 in 98.3% of non-missing rows, at or above the configured 98% threshold."
+    ],
+    [
+      "warning",
+      "near_constant_column",
+      "INMSUPR",
+      "Column 'INMSUPR' holds the value 2 in 98.3% of non-missing rows, at or above the configured 98% threshold."
+    ],
+    [
+      "warning",
+      "high_cardinality",
+      "DATE_DIED",
+      "Column 'DATE_DIED' has 285 distinct values, above the configured threshold of 50."
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "AGE",
+      "Column 'AGE' has 1025 value(s) outside the Tukey fences [-4.5, 87.5] (0.5% of finite values)."
+    ],
+    [
+      "warning",
+      "possible_multicollinearity",
+      "SEX",
+      "Column 'SEX' has a variance inflation factor of 59.6 against the other numeric features, at or above the configured threshold of 10. Most of its variation is redundant wi"
+    ],
+    [
+      "warning",
+      "possible_multicollinearity",
+      "PATIENT_TYPE",
+      "Column 'PATIENT_TYPE' has a variance inflation factor of 33 against the other numeric features, at or above the configured threshold of 10. Most of its variation is redun"
+    ],
+    [
+      "warning",
+      "possible_multicollinearity",
+      "INTUBED",
+      "Column 'INTUBED' has a variance inflation factor of 599 against the other numeric features, at or above the configured threshold of 10. Most of its variation is redundant"
+    ],
+    [
+      "warning",
+      "possible_multicollinearity",
+      "PREGNANT",
+      "Column 'PREGNANT' has a variance inflation factor of 59.6 against the other numeric features, at or above the configured threshold of 10. Most of its variation is redunda"
+    ],
+    [
+      "warning",
+      "possible_multicollinearity",
+      "ASTHMA",
+      "Column 'ASTHMA' has a variance inflation factor of 10.1 against the other numeric features, at or above the configured threshold of 10. Most of its variation is redundant"
+    ],
+    [
+      "warning",
+      "possible_multicollinearity",
+      "ICU",
+      "Column 'ICU' has a variance inflation factor of 567 against the other numeric features, at or above the configured threshold of 10. Most of its variation is redundant wit"
+    ],
+    [
+      "warning",
+      "class_imbalance",
+      "died",
+      "The rarest class 'yes' has 14679 row(s) (7.3%), 0.0792 times the 185321 row(s) of the largest class, below the configured minority-to-majority ratio of 0.2."
+    ],
+    [
+      "warning",
+      "possible_target_leakage",
+      "DATE_DIED",
+      "Column 'DATE_DIED' may contain information about the target 'died' that would not be available at prediction time (signals: deterministic_mapping, name_contains_target). "
+    ],
+    [
+      "warning",
+      "possible_target_leakage",
+      "CLASIFFICATION_FINAL",
+      "Column 'CLASIFFICATION_FINAL' may contain information about the target 'died' that would not be available at prediction time (signals: post_outcome_name). This is a heuri"
+    ]
+  ],
+  "profile_kinds": {
+    "INTUBED": "numeric",
+    "ICU": "numeric",
+    "PREGNANT": "numeric",
+    "DATE_DIED": "categorical",
+    "AGE": "numeric",
+    "CLASIFFICATION_FINAL": "numeric"
+  },
+  "cv": [
+    {
+      "run": "with DATE_DIED (the target's source)",
+      "model": "hist_gradient_boosting_classifier",
+      "seconds": 37.7,
+      "leakage_signals": [
+        "('possible_target_leakage', 'CLASIFFICATION_FINAL')",
+        "('possible_target_leakage', 'DATE_DIED')"
+      ],
+      "held_back": [
+        "DATE_DIED"
+      ],
+      "f1": 0.6104,
+      "f1_std": 0.009,
+      "f1_baseline": 0.0,
+      "recall": 0.5206,
+      "recall_std": 0.0082,
+      "recall_baseline": 0.0,
+      "precision": 0.7377,
+      "precision_std": 0.0114,
+      "precision_baseline": 0.0,
+      "roc_auc": 0.9674,
+      "roc_auc_std": 0.002,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "The rarest class is 7.3% of the rows (14679 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 146307 evaluation row(s) duplicated in training, 2 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Check whether ['CLASIFFICATION_FINAL', 'DATE_DIED'] are known only after the target; drop them if so.",
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "admission-time columns, codes as published",
+      "model": "hist_gradient_boosting_classifier",
+      "seconds": 32.6,
+      "leakage_signals": [
+        "('possible_target_leakage', 'CLASIFFICATION_FINAL')"
+      ],
+      "held_back": [],
+      "f1": 0.5294,
+      "f1_std": 0.003,
+      "f1_baseline": 0.0,
+      "recall": 0.4534,
+      "recall_std": 0.007,
+      "recall_baseline": 0.0,
+      "precision": 0.636,
+      "precision_std": 0.0095,
+      "precision_baseline": 0.0,
+      "roc_auc": 0.9593,
+      "roc_auc_std": 0.0019,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "The rarest class is 7.3% of the rows (14679 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 152170 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "admission-time columns, 97/98/99 -> NaN",
+      "model": "hist_gradient_boosting_classifier",
+      "seconds": 29.4,
+      "leakage_signals": [
+        "('possible_target_leakage', 'CLASIFFICATION_FINAL')"
+      ],
+      "held_back": [],
+      "f1": 0.528,
+      "f1_std": 0.0033,
+      "f1_baseline": 0.0,
+      "recall": 0.451,
+      "recall_std": 0.0059,
+      "recall_baseline": 0.0,
+      "precision": 0.637,
+      "precision_std": 0.0111,
+      "precision_baseline": 0.0,
+      "roc_auc": 0.9594,
+      "roc_auc_std": 0.002,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "The rarest class is 7.3% of the rows (14679 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 152170 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "admission-time columns, logistic regression, codes as published",
+      "model": "logistic_regression",
+      "seconds": 21.0,
+      "leakage_signals": [
+        "('possible_target_leakage', 'CLASIFFICATION_FINAL')"
+      ],
+      "held_back": [],
+      "f1": 0.4682,
+      "f1_std": 0.0055,
+      "f1_baseline": 0.0,
+      "recall": 0.3871,
+      "recall_std": 0.003,
+      "recall_baseline": 0.0,
+      "precision": 0.5926,
+      "precision_std": 0.0183,
+      "precision_baseline": 0.0,
+      "roc_auc": 0.9475,
+      "roc_auc_std": 0.0027,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "The rarest class is 7.3% of the rows (14679 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 152170 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "admission-time columns, logistic regression, 97/98/99 -> NaN",
+      "model": "logistic_regression",
+      "seconds": 18.3,
+      "leakage_signals": [
+        "('possible_target_leakage', 'CLASIFFICATION_FINAL')"
+      ],
+      "held_back": [],
+      "f1": 0.4979,
+      "f1_std": 0.0075,
+      "f1_baseline": 0.0,
+      "recall": 0.4287,
+      "recall_std": 0.0093,
+      "recall_baseline": 0.0,
+      "precision": 0.5941,
+      "precision_std": 0.0132,
+      "precision_baseline": 0.0,
+      "roc_auc": 0.9531,
+      "roc_auc_std": 0.0027,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "The rarest class is 7.3% of the rows (14679 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 152170 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "+ INTUBED and ICU (known only after admission)",
+      "model": "hist_gradient_boosting_classifier",
+      "seconds": 24.9,
+      "leakage_signals": [
+        "('possible_target_leakage', 'CLASIFFICATION_FINAL')"
+      ],
+      "held_back": [],
+      "f1": 0.6104,
+      "f1_std": 0.009,
+      "f1_baseline": 0.0,
+      "recall": 0.5206,
+      "recall_std": 0.0082,
+      "recall_baseline": 0.0,
+      "precision": 0.7377,
+      "precision_std": 0.0114,
+      "precision_baseline": 0.0,
+      "roc_auc": 0.9674,
+      "roc_auc_std": 0.002,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "The rarest class is 7.3% of the rows (14679 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 149329 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    }
+  ]
+}
