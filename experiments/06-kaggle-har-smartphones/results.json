@@ -1,0 +1,116 @@
+{
+  "duplicate_header_names": 42,
+  "load_table": "DuplicateHeadersError: train.csv has duplicate column headers ('fBodyAcc-bandsEnergy()-1,16', 'fBodyAcc-bandsEnergy()-1,24', 'fBodyAcc-bandsEnergy()-1,8', 'fBodyAcc-bandsEnergy()-17,2",
+  "rows": 10299,
+  "features": 561,
+  "subjects": 30,
+  "exact_duplicate_columns": 21,
+  "pairs_abs_r_gt_0_99": 207,
+  "pairs_abs_r_eq_1": 27,
+  "quality_seconds": 6.4,
+  "quality_codes": {
+    "possible_outliers": 507,
+    "negative_values": 561,
+    "zero_values": 6,
+    "multicollinearity_not_assessed": 1
+  },
+  "quality_subject": [],
+  "subject_profile": {
+    "kind": "numeric",
+    "id_like": false
+  },
+  "recommendation": {
+    "strategy": "stratified",
+    "reasons": [
+      "Classification with 6 classes; the smallest has 1406 rows (13.7%): stratify so every fold keeps the class proportions."
+    ]
+  },
+  "recommendation_with_group": {
+    "strategy": "group",
+    "reasons": [
+      "Rows belong to 30 groups in 'subject': keep each group on one side of every fold, so the score reflects unseen groups."
+    ]
+  },
+  "cv": [
+    {
+      "run": "auto strategy, subject kept as a feature",
+      "model": "logistic_regression",
+      "strategy": "stratified",
+      "seconds": 183.9,
+      "f1": 0.9856,
+      "f1_std": 0.0032,
+      "f1_baseline": 0.0529,
+      "accuracy": 0.9848,
+      "accuracy_std": 0.0033,
+      "accuracy_baseline": 0.1888,
+      "features_used": 562,
+      "caveats": [
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ]
+    },
+    {
+      "run": "auto strategy, subject dropped",
+      "model": "logistic_regression",
+      "strategy": "stratified",
+      "seconds": 195.6,
+      "f1": 0.9855,
+      "f1_std": 0.0029,
+      "f1_baseline": 0.0529,
+      "accuracy": 0.9847,
+      "accuracy_std": 0.003,
+      "accuracy_baseline": 0.1888,
+      "features_used": 561,
+      "caveats": [
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ]
+    },
+    {
+      "run": "group by subject",
+      "model": "logistic_regression",
+      "strategy": "group",
+      "seconds": 211.4,
+      "f1": 0.957,
+      "f1_std": 0.0153,
+      "f1_baseline": 0.0529,
+      "accuracy": 0.9578,
+      "accuracy_std": 0.0143,
+      "accuracy_baseline": 0.1888,
+      "features_used": 561,
+      "caveats": [
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ]
+    },
+    {
+      "run": "auto strategy, subject dropped",
+      "model": "random_forest_classifier",
+      "strategy": "stratified",
+      "seconds": 168.3,
+      "f1": 0.9782,
+      "f1_std": 0.0032,
+      "f1_baseline": 0.0529,
+      "accuracy": 0.9783,
+      "accuracy_std": 0.0031,
+      "accuracy_baseline": 0.1888,
+      "features_used": 561,
+      "caveats": [
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ]
+    },
+    {
+      "run": "group by subject",
+      "model": "random_forest_classifier",
+      "strategy": "group",
+      "seconds": 194.9,
+      "f1": 0.9345,
+      "f1_std": 0.0271,
+      "f1_baseline": 0.0529,
+      "accuracy": 0.9371,
+      "accuracy_std": 0.0256,
+      "accuracy_baseline": 0.1888,
+      "features_used": 561,
+      "caveats": [
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ]
+    }
+  ]
+}
