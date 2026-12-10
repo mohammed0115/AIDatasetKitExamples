@@ -1,0 +1,264 @@
+{
+  "rows": 119390,
+  "load_warnings": [
+    "Column 'children': 4 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'country': 488 cell(s) hold the text NULL, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'agent': 16340 cell(s) hold the text NULL, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'company': 112593 cell(s) hold the text NULL, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing."
+  ],
+  "cancel_share": 0.3704,
+  "exact_duplicate_rows": 31981,
+  "null_text": {
+    "agent": 16340,
+    "company": 112593,
+    "country": 488
+  },
+  "cancel_rate_room_changed": 0.0538,
+  "cancel_rate_room_same": 0.4156,
+  "quality": [
+    [
+      "warning",
+      "duplicate_rows",
+      null,
+      "31981 row(s) repeat an earlier row (26.8% of the dataset)."
+    ],
+    [
+      "warning",
+      "near_constant_column",
+      "babies",
+      "Column 'babies' holds the value 0 in 99.2% of non-missing rows, at or above the configured 98% threshold."
+    ],
+    [
+      "warning",
+      "possible_numeric_stored_as_text",
+      "children",
+      "Column 'children' is stored as Python objects, not a numeric dtype, but 100.0% of the inspected values parse as numbers."
+    ],
+    [
+      "warning",
+      "possible_numeric_stored_as_text",
+      "agent",
+      "Column 'agent' is stored as text but 90.4% of the inspected values parse as numbers."
+    ],
+    [
+      "info",
+      "negative_values",
+      "adr",
+      "Column 'adr' contains 1 negative value(s)."
+    ],
+    [
+      "info",
+      "negative_values",
+      "status_days_before_arrival",
+      "Column 'status_days_before_arrival' contains 74460 negative value(s)."
+    ],
+    [
+      "warning",
+      "possible_target_leakage",
+      "reservation_status",
+      "Column 'reservation_status' may contain information about the target 'is_canceled' that would not be available at prediction time (signals: deterministic_mapping). This is a heuristic and needs review"
+    ]
+  ],
+  "cv": [
+    {
+      "run": "all published columns",
+      "strategy": "stratified",
+      "seconds": 108.0,
+      "leakage_signals": [
+        "('possible_target_leakage', 'reservation_status')"
+      ],
+      "duplicates_across_folds": 38073,
+      "held_back": [
+        "children",
+        "country",
+        "agent",
+        "company",
+        "reservation_status_date"
+      ],
+      "f1": 1.0,
+      "f1_std": 0.0,
+      "f1_baseline": 0.0,
+      "roc_auc": 1.0,
+      "roc_auc_std": 0.0,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "Leakage signals: 38073 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Check whether ['reservation_status'] are known only after the target; drop them if so.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "without reservation_status",
+      "strategy": "stratified",
+      "seconds": 106.1,
+      "leakage_signals": [],
+      "duplicates_across_folds": 38076,
+      "held_back": [
+        "children",
+        "country",
+        "agent",
+        "company",
+        "reservation_status_date"
+      ],
+      "f1": 0.7647,
+      "f1_std": 0.0041,
+      "f1_baseline": 0.0,
+      "roc_auc": 0.9126,
+      "roc_auc_std": 0.0021,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "Leakage signals: 38076 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "+ status_days_before_arrival (from reservation_status_date)",
+      "strategy": "stratified",
+      "seconds": 92.5,
+      "leakage_signals": [],
+      "duplicates_across_folds": 39065,
+      "held_back": [
+        "children",
+        "country",
+        "agent",
+        "company"
+      ],
+      "f1": 0.9995,
+      "f1_std": 0.0002,
+      "f1_baseline": 0.0,
+      "roc_auc": 1.0,
+      "roc_auc_std": 0.0,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "Leakage signals: 39065 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "+ room_changed (assigned != reserved)",
+      "strategy": "stratified",
+      "seconds": 101.3,
+      "leakage_signals": [],
+      "duplicates_across_folds": 38614,
+      "held_back": [
+        "children",
+        "country",
+        "agent",
+        "company"
+      ],
+      "f1": 0.768,
+      "f1_std": 0.0047,
+      "f1_baseline": 0.0,
+      "roc_auc": 0.9143,
+      "roc_auc_std": 0.0022,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "Leakage signals: 38614 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "booking-time columns only (shuffled folds)",
+      "strategy": "stratified",
+      "seconds": 128.4,
+      "leakage_signals": [],
+      "duplicates_across_folds": 39320,
+      "held_back": [
+        "children",
+        "country",
+        "agent",
+        "company"
+      ],
+      "f1": 0.7556,
+      "f1_std": 0.0037,
+      "f1_baseline": 0.0,
+      "roc_auc": 0.906,
+      "roc_auc_std": 0.002,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "Leakage signals: 39320 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "booking-time columns only, deduplicated (shuffled folds)",
+      "strategy": "stratified",
+      "seconds": 103.9,
+      "leakage_signals": [],
+      "duplicates_across_folds": 26,
+      "held_back": [
+        "children",
+        "country",
+        "agent",
+        "company"
+      ],
+      "f1": 0.5956,
+      "f1_std": 0.0092,
+      "f1_baseline": 0.0,
+      "roc_auc": 0.8482,
+      "roc_auc_std": 0.0041,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "Leakage signals: 26 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "booking-time columns only, time-ordered folds on arrival date",
+      "strategy": "time_series",
+      "seconds": 106.1,
+      "leakage_signals": [],
+      "duplicates_across_folds": 0,
+      "held_back": [
+        "children",
+        "country",
+        "agent",
+        "company"
+      ],
+      "f1": 0.668,
+      "f1_std": 0.0356,
+      "f1_baseline": 0.0,
+      "roc_auc": 0.8467,
+      "roc_auc_std": 0.0121,
+      "roc_auc_baseline": 0.5,
+      "caveats": [
+        "Folds follow time order on 'arrival': each fold trains on the past and is scored on the period right after it. Early folds learn from less data, and a change in behaviour after the last period is not covered by any fold.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    }
+  ]
+}

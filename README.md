@@ -17,6 +17,7 @@ Real-world experiments with [AIDatasetKit](https://github.com/mohammed0115/AIDat
 | 05 | PJM East hourly load (energy) | Kaggle, CC0 | time series: ETS / SARIMA vs seasonal-naive, rolling backtest | done — 5 open findings |
 | 06 | Human Activity Recognition with Smartphones (health) | Kaggle, CC0 | wide (561 features) multiclass, grouped by 30 subjects | done — 6 open findings |
 | 07 | COVID-19 patients in Mexico (health) | Kaggle, CC0 | binary classification, 97/98/99 sentinel codes, 200k-row sample | done — 6 open findings |
+| 08 | Hotel booking demand (tourism) | Kaggle, CC BY 4.0 | binary classification, post-outcome columns, duplicates, time order | done — 6 open findings |
 | 09 | Air Quality Data in India (environment) | Kaggle, CC0 | drift 2019 vs 2020 lockdown, heavy missing data, time-ordered CV | done — 6 open findings |
 | 10 | Customer Personality Analysis (retail) | Kaggle, CC0 | clustering / customer segmentation | done — 6 open findings |
 | 11 | Dubai Land Department sales 2023 Q1, Arabic + English (MENA real estate) | Kaggle, CC0 | regression, Arabic/cp1256 handling, product leak | done — 5 open findings |
