@@ -1,0 +1,146 @@
+{
+  "rows_full": 284807,
+  "frauds_full": 492,
+  "rows": 142404,
+  "frauds": 243,
+  "exact_duplicate_rows": 333,
+  "recommendation": {
+    "strategy": "stratified",
+    "n_splits": 5,
+    "reasons": [
+      "Classification with 2 classes; the smallest has 243 rows (0.2%): stratify so every fold keeps the class proportions. Minority class below 10%: accuracy will mislead."
+    ]
+  },
+  "cv": [
+    {
+      "model": "logistic_regression",
+      "seconds": 125.6,
+      "f1": 0.6913,
+      "f1_std": 0.0301,
+      "f1_baseline": 0.0,
+      "precision": 0.8664,
+      "precision_std": 0.0578,
+      "precision_baseline": 0.0,
+      "recall": 0.5759,
+      "recall_std": 0.0271,
+      "recall_baseline": 0.0,
+      "roc_auc": 0.9675,
+      "roc_auc_std": 0.0129,
+      "roc_auc_baseline": 0.5,
+      "duplicates_across_folds": 506,
+      "caveats": [
+        "The rarest class is 0.2% of the rows (243 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 506 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "model": "logistic_regression",
+      "class_weight": "balanced",
+      "seconds": 104.7,
+      "f1": 0.1068,
+      "f1_std": 0.006,
+      "f1_baseline": 0.0,
+      "precision": 0.0569,
+      "precision_std": 0.0033,
+      "precision_baseline": 0.0,
+      "recall": 0.8851,
+      "recall_std": 0.0463,
+      "recall_baseline": 0.0,
+      "roc_auc": 0.9646,
+      "roc_auc_std": 0.0191,
+      "roc_auc_baseline": 0.5,
+      "duplicates_across_folds": 506,
+      "caveats": [
+        "The rarest class is 0.2% of the rows (243 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 506 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "model": "hist_gradient_boosting_classifier",
+      "seconds": 97.5,
+      "f1": 0.5861,
+      "f1_std": 0.0798,
+      "f1_baseline": 0.0,
+      "precision": 0.5479,
+      "precision_std": 0.1318,
+      "precision_baseline": 0.0,
+      "recall": 0.6505,
+      "recall_std": 0.0888,
+      "recall_baseline": 0.0,
+      "roc_auc": 0.774,
+      "roc_auc_std": 0.0541,
+      "roc_auc_baseline": 0.5,
+      "duplicates_across_folds": 506,
+      "caveats": [
+        "The f1 scores vary a lot between folds (std 0.0798 around a mean of 0.586, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
+        "The rarest class is 0.2% of the rows (243 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 506 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    }
+  ],
+  "calibration": {
+    "train_rows": 85442,
+    "val_rows": 28481,
+    "hold_rows": 28481,
+    "val_frauds": 30,
+    "hold_frauds": 35,
+    "ece_before": 0.00166,
+    "ece_after": 0.00119,
+    "brier_before": 0.001489,
+    "brier_after": 0.000554,
+    "brier_reference": 0.001052,
+    "summary_before": "On 28481 held-out rows, hist_gradient_boosting_classifier's probabilities of 1 are off by 0.002 on average (ECE; well calibrated). Brier score 0.001 against 0.001 for always predicting the base rate (lower is better).",
+    "summary_after": "On 28481 held-out rows, hist_gradient_boosting_classifier's probabilities of 1 are off by 0.001 on average (ECE; well calibrated). Brier score 0.001 against 0.001 for always predicting the base rate (lower is better).",
+    "seconds": 15.4
+  },
+  "threshold": {
+    "costs": {
+      "false_positive": 1,
+      "false_negative": 50
+    },
+    "threshold": 0.09817,
+    "bayes_threshold": 0.01961,
+    "val_cost_per_row": 0.01341,
+    "val_cost_at_half": 0.03160001404445069,
+    "predicts_no_positive": false,
+    "selection_summary": "Predict 1 when hist_gradient_boosting_classifier's probability is at least 0.09817: on 28481 validation rows that costs 0.01341 per row, against 0.0316 at the default 0.5. With perfectly calibrated probabilities the best threshold would be 0.01961.",
+    "selection_caveats": [
+      "The threshold was chosen on these rows, so their cost is optimistic; the honest cost is the one apply_threshold reports on a separate holdout."
+    ],
+    "holdout": {
+      "cost_per_row": 0.02725,
+      "precision": 0.21649484536082475,
+      "recall": 0.6,
+      "confusion": {
+        "true_positive": 21,
+        "false_positive": 76,
+        "false_negative": 14,
+        "true_negative": 28370
+      },
+      "summary": "At the threshold 0.09817 chosen on validation rows, the holdout (28481 rows) costs 0.02725 per row (validation: 0.01341); precision 0.216, recall 0.600.",
+      "caveats": [
+        "The holdout costs more per row than the validation rows did (0.02725 vs 0.01341); some of the validation result was luck of those rows."
+      ]
+    }
+  }
+}

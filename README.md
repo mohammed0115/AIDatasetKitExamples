@@ -11,6 +11,7 @@ Real-world experiments with [AIDatasetKit](https://github.com/mohammed0115/AIDat
 | # | Dataset | Source / licence | Task | Status |
 |---|---|---|---|---|
 | 01 | Santa 2026: Puzzle Structure Atlas | Kaggle, CC0 | regression and leakage detection | done: 3 open findings |
+| 02 | Credit Card Fraud Detection (finance) | Kaggle, ODbL | extreme imbalance (0.17%), calibration and cost threshold, 50% sample | done — 6 open findings |
 | 03 | Crop Recommendation (agriculture) | Kaggle, Apache 2.0 | multiclass (22 crops), tuning, nested CV | done — 3 open findings |
 | 04 | 100,000 UK used cars (transport) | Kaggle, CC0 | skewed regression, 195-level category, own sklearn estimator | done — 4 open findings |
 | 05 | PJM East hourly load (energy) | Kaggle, CC0 | time series: ETS / SARIMA vs seasonal-naive, rolling backtest | done — 5 open findings |
