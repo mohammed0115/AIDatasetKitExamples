@@ -1,0 +1,376 @@
+{
+  "rows": 32561,
+  "load_warnings": [],
+  "question_mark_cells": {
+    "workclass": 1836,
+    "occupation": 1843,
+    "native.country": 583
+  },
+  "positive_share": 0.2408,
+  "education_pairs": 16,
+  "education_levels": 16,
+  "quality": [
+    [
+      "warning",
+      "duplicate_rows",
+      null,
+      "24 row(s) repeat an earlier row (0.1% of the dataset)."
+    ],
+    [
+      "info",
+      "zero_values",
+      "capital.gain",
+      "Column 'capital.gain' contains 29849 zero value(s)."
+    ],
+    [
+      "info",
+      "zero_values",
+      "capital.loss",
+      "Column 'capital.loss' contains 31042 zero value(s)."
+    ]
+  ],
+  "cv": [
+    {
+      "run": "all columns",
+      "model": "logistic_regression",
+      "seconds": 22.9,
+      "f1": 0.6621,
+      "f1_std": 0.0125,
+      "f1_baseline": 0.0,
+      "roc_auc": 0.9068,
+      "roc_auc_std": 0.0037,
+      "roc_auc_baseline": 0.5,
+      "recall": 0.6017,
+      "recall_std": 0.0149,
+      "recall_baseline": 0.0,
+      "precision": 0.736,
+      "precision_std": 0.0095,
+      "precision_baseline": 0.0,
+      "duplicates_across_folds": 37,
+      "caveats": [
+        "Leakage signals: 37 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ]
+    },
+    {
+      "run": "all columns",
+      "model": "hist_gradient_boosting_classifier",
+      "seconds": 34.5,
+      "f1": 0.7128,
+      "f1_std": 0.0067,
+      "f1_baseline": 0.0,
+      "roc_auc": 0.9275,
+      "roc_auc_std": 0.0015,
+      "roc_auc_baseline": 0.5,
+      "recall": 0.6555,
+      "recall_std": 0.0076,
+      "recall_baseline": 0.0,
+      "precision": 0.7811,
+      "precision_std": 0.0102,
+      "precision_baseline": 0.0,
+      "duplicates_across_folds": 37,
+      "caveats": [
+        "Leakage signals: 37 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ]
+    },
+    {
+      "run": "sex and race removed",
+      "model": "hist_gradient_boosting_classifier",
+      "seconds": 28.2,
+      "f1": 0.712,
+      "f1_std": 0.0092,
+      "f1_baseline": 0.0,
+      "roc_auc": 0.9268,
+      "roc_auc_std": 0.0023,
+      "roc_auc_baseline": 0.5,
+      "recall": 0.6551,
+      "recall_std": 0.0106,
+      "recall_baseline": 0.0,
+      "precision": 0.7799,
+      "precision_std": 0.0124,
+      "precision_baseline": 0.0,
+      "duplicates_across_folds": 37,
+      "caveats": [
+        "Leakage signals: 37 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ]
+    }
+  ],
+  "fairness": [
+    {
+      "run": "all columns",
+      "sex": {
+        "sensitive_is_model_input": true,
+        "demographic_parity_difference": 0.1771,
+        "demographic_parity_ratio": 0.3227,
+        "equal_opportunity_difference": 0.0642,
+        "equalized_odds_difference": 0.0642,
+        "groups": [
+          {
+            "value": "Male",
+            "n_rows": 6616,
+            "small": false,
+            "true_positives": 1354,
+            "false_positives": 376,
+            "true_negatives": 4222,
+            "false_negatives": 664,
+            "selection_rate": 0.26148730350665056,
+            "true_positive_rate": 0.6709613478691774,
+            "false_positive_rate": 0.08177468464549804
+          },
+          {
+            "value": "Female",
+            "n_rows": 3152,
+            "small": false,
+            "true_positives": 196,
+            "false_positives": 70,
+            "true_negatives": 2759,
+            "false_negatives": 127,
+            "selection_rate": 0.08439086294416244,
+            "true_positive_rate": 0.6068111455108359,
+            "false_positive_rate": 0.024743725698126547
+          }
+        ],
+        "summary": "Across 2 value(s) of 'sex' (9768 rows, positive = '>50K'): selection-rate gap 0.177 (ratio 0.323), true-positive-rate gap 0.064, false-positive-rate gap 0.057.",
+        "caveats": [
+          "The selection-rate ratio 0.32 is under 0.8 (the 'four-fifths rule', a rule of thumb from US employment guidance, not a statistical test).",
+          "Groups are the values of 'sex' exactly as supplied; the library infers no sensitive attribute and no cause.",
+          "The metrics can conflict: when base rates differ between groups, equal selection rates and equal error rates cannot all hold at once. Which one matters is a decision for the people accountable for the model, not a library default.",
+          "The model reads this attribute directly as an input.",
+          "13 of the 9768 rows used for the fairness report are exact copies of training rows; on those the model is recalling, so the result is optimistic. Remove duplicates across the split if they are not genuine repeats."
+        ]
+      },
+      "race": {
+        "sensitive_is_model_input": true,
+        "demographic_parity_difference": 0.1788,
+        "demographic_parity_ratio": 0.2371,
+        "equal_opportunity_difference": 0.1712,
+        "equalized_odds_difference": 0.1712,
+        "groups": [
+          {
+            "value": "White",
+            "n_rows": 8358,
+            "small": false,
+            "true_positives": 1423,
+            "false_positives": 415,
+            "true_negatives": 5823,
+            "false_negatives": 697,
+            "selection_rate": 0.2199090691553003,
+            "true_positive_rate": 0.6712264150943397,
+            "false_positive_rate": 0.06652773324783584
+          },
+          {
+            "value": "Black",
+            "n_rows": 920,
+            "small": false,
+            "true_positives": 60,
+            "false_positives": 13,
+            "true_negatives": 795,
+            "false_negatives": 52,
+            "selection_rate": 0.07934782608695652,
+            "true_positive_rate": 0.5357142857142857,
+            "false_positive_rate": 0.01608910891089109
+          },
+          {
+            "value": "Asian-Pac-Islander",
+            "n_rows": 303,
+            "small": false,
+            "true_positives": 55,
+            "false_positives": 16,
+            "true_negatives": 200,
+            "false_negatives": 32,
+            "selection_rate": 0.23432343234323433,
+            "true_positive_rate": 0.632183908045977,
+            "false_positive_rate": 0.07407407407407407
+          },
+          {
+            "value": "Amer-Indian-Eskimo",
+            "n_rows": 97,
+            "small": false,
+            "true_positives": 7,
+            "false_positives": 2,
+            "true_negatives": 83,
+            "false_negatives": 5,
+            "selection_rate": 0.09278350515463918,
+            "true_positive_rate": 0.5833333333333334,
+            "false_positive_rate": 0.023529411764705882
+          },
+          {
+            "value": "Other",
+            "n_rows": 90,
+            "small": false,
+            "true_positives": 5,
+            "false_positives": 0,
+            "true_negatives": 80,
+            "false_negatives": 5,
+            "selection_rate": 0.05555555555555555,
+            "true_positive_rate": 0.5,
+            "false_positive_rate": 0.0
+          }
+        ],
+        "summary": "Across 5 value(s) of 'race' (9768 rows, positive = '>50K'): selection-rate gap 0.179 (ratio 0.237), true-positive-rate gap 0.171, false-positive-rate gap 0.074.",
+        "caveats": [
+          "The selection-rate ratio 0.24 is under 0.8 (the 'four-fifths rule', a rule of thumb from US employment guidance, not a statistical test).",
+          "Groups are the values of 'race' exactly as supplied; the library infers no sensitive attribute and no cause.",
+          "The metrics can conflict: when base rates differ between groups, equal selection rates and equal error rates cannot all hold at once. Which one matters is a decision for the people accountable for the model, not a library default.",
+          "The model reads this attribute directly as an input.",
+          "13 of the 9768 rows used for the fairness report are exact copies of training rows; on those the model is recalling, so the result is optimistic. Remove duplicates across the split if they are not genuine repeats."
+        ]
+      },
+      "subgroups_by_sex": {
+        "summary": "hist_gradient_boosting_classifier scores f1 0.715 on all 9768 rows; across the 2 values of 'sex' it ranges from 0.666 ('Female', worst) to 0.723 ('Male', best), a gap of 0.057.",
+        "groups": [
+          {
+            "value": "Male",
+            "rows": 6616,
+            "f1": 0.7225,
+            "recall": 0.671
+          },
+          {
+            "value": "Female",
+            "rows": 3152,
+            "f1": 0.6655,
+            "recall": 0.6068
+          }
+        ]
+      }
+    },
+    {
+      "run": "sex and race removed",
+      "sex": {
+        "sensitive_is_model_input": false,
+        "demographic_parity_difference": 0.1708,
+        "demographic_parity_ratio": 0.3365,
+        "equal_opportunity_difference": 0.0308,
+        "equalized_odds_difference": 0.0543,
+        "groups": [
+          {
+            "value": "Male",
+            "n_rows": 6616,
+            "small": false,
+            "true_positives": 1343,
+            "false_positives": 360,
+            "true_negatives": 4238,
+            "false_negatives": 675,
+            "selection_rate": 0.2574062877871826,
+            "true_positive_rate": 0.6655104063429138,
+            "false_positive_rate": 0.078294910830796
+          },
+          {
+            "value": "Female",
+            "n_rows": 3152,
+            "small": false,
+            "true_positives": 205,
+            "false_positives": 68,
+            "true_negatives": 2761,
+            "false_negatives": 118,
+            "selection_rate": 0.08661167512690356,
+            "true_positive_rate": 0.6346749226006192,
+            "false_positive_rate": 0.024036762106751503
+          }
+        ],
+        "summary": "Across 2 value(s) of 'sex' (9768 rows, positive = '>50K'): selection-rate gap 0.171 (ratio 0.336), true-positive-rate gap 0.031, false-positive-rate gap 0.054.",
+        "caveats": [
+          "The selection-rate ratio 0.34 is under 0.8 (the 'four-fifths rule', a rule of thumb from US employment guidance, not a statistical test).",
+          "Groups are the values of 'sex' exactly as supplied; the library infers no sensitive attribute and no cause.",
+          "The metrics can conflict: when base rates differ between groups, equal selection rates and equal error rates cannot all hold at once. Which one matters is a decision for the people accountable for the model, not a library default.",
+          "13 of the 9768 rows used for the fairness report are exact copies of training rows; on those the model is recalling, so the result is optimistic. Remove duplicates across the split if they are not genuine repeats."
+        ]
+      },
+      "race": {
+        "sensitive_is_model_input": false,
+        "demographic_parity_difference": 0.1677,
+        "demographic_parity_ratio": 0.2845,
+        "equal_opportunity_difference": 0.0818,
+        "equalized_odds_difference": 0.0818,
+        "groups": [
+          {
+            "value": "White",
+            "n_rows": 8358,
+            "small": false,
+            "true_positives": 1410,
+            "false_positives": 390,
+            "true_negatives": 5848,
+            "false_negatives": 710,
+            "selection_rate": 0.21536252692031588,
+            "true_positive_rate": 0.6650943396226415,
+            "false_positive_rate": 0.06252003847386983
+          },
+          {
+            "value": "Black",
+            "n_rows": 920,
+            "small": false,
+            "true_positives": 71,
+            "false_positives": 18,
+            "true_negatives": 790,
+            "false_negatives": 41,
+            "selection_rate": 0.0967391304347826,
+            "true_positive_rate": 0.6339285714285714,
+            "false_positive_rate": 0.022277227722772276
+          },
+          {
+            "value": "Asian-Pac-Islander",
+            "n_rows": 303,
+            "small": false,
+            "true_positives": 54,
+            "false_positives": 17,
+            "true_negatives": 199,
+            "false_negatives": 33,
+            "selection_rate": 0.23432343234323433,
+            "true_positive_rate": 0.6206896551724138,
+            "false_positive_rate": 0.0787037037037037
+          },
+          {
+            "value": "Amer-Indian-Eskimo",
+            "n_rows": 97,
+            "small": false,
+            "true_positives": 7,
+            "false_positives": 3,
+            "true_negatives": 82,
+            "false_negatives": 5,
+            "selection_rate": 0.10309278350515463,
+            "true_positive_rate": 0.5833333333333334,
+            "false_positive_rate": 0.03529411764705882
+          },
+          {
+            "value": "Other",
+            "n_rows": 90,
+            "small": false,
+            "true_positives": 6,
+            "false_positives": 0,
+            "true_negatives": 80,
+            "false_negatives": 4,
+            "selection_rate": 0.06666666666666667,
+            "true_positive_rate": 0.6,
+            "false_positive_rate": 0.0
+          }
+        ],
+        "summary": "Across 5 value(s) of 'race' (9768 rows, positive = '>50K'): selection-rate gap 0.168 (ratio 0.285), true-positive-rate gap 0.082, false-positive-rate gap 0.079.",
+        "caveats": [
+          "The selection-rate ratio 0.28 is under 0.8 (the 'four-fifths rule', a rule of thumb from US employment guidance, not a statistical test).",
+          "Groups are the values of 'race' exactly as supplied; the library infers no sensitive attribute and no cause.",
+          "The metrics can conflict: when base rates differ between groups, equal selection rates and equal error rates cannot all hold at once. Which one matters is a decision for the people accountable for the model, not a library default.",
+          "13 of the 9768 rows used for the fairness report are exact copies of training rows; on those the model is recalling, so the result is optimistic. Remove duplicates across the split if they are not genuine repeats."
+        ]
+      },
+      "subgroups_by_sex": {
+        "summary": "hist_gradient_boosting_classifier scores f1 0.717 on all 9768 rows; across the 2 values of 'sex' it ranges from 0.688 ('Female', worst) to 0.722 ('Male', best), a gap of 0.034.",
+        "groups": [
+          {
+            "value": "Male",
+            "rows": 6616,
+            "f1": 0.7218,
+            "recall": 0.6655
+          },
+          {
+            "value": "Female",
+            "rows": 3152,
+            "f1": 0.6879,
+            "recall": 0.6347
+          }
+        ]
+      }
+    }
+  ]
+}
