@@ -10,7 +10,7 @@ Real-world experiments with [AIDatasetKit](https://github.com/mohammed0115/AIDat
 ## Experiments
 | # | Dataset | Source / licence | Task | Status |
 |---|---|---|---|---|
-| 01 | Santa 2026: Puzzle Structure Atlas | Kaggle, CC0 | regression and leakage detection | done: 3 open findings |
+| 01 | Santa 2026: Puzzle Structure Atlas | Kaggle, CC0 | regression and leakage detection | done — 6 open findings |
 | 02 | Credit Card Fraud Detection (finance) | Kaggle, ODbL | extreme imbalance (0.17%), calibration and cost threshold, 50% sample | done — 6 open findings |
 | 03 | Crop Recommendation (agriculture) | Kaggle, Apache 2.0 | multiclass (22 crops), tuning, nested CV | done — 3 open findings |
 | 04 | 100,000 UK used cars (transport) | Kaggle, CC0 | skewed regression, 195-level category, own sklearn estimator | done — 4 open findings |
@@ -23,6 +23,8 @@ Real-world experiments with [AIDatasetKit](https://github.com/mohammed0115/AIDat
 | 11 | Dubai Land Department sales 2023 Q1, Arabic + English (MENA real estate) | Kaggle, CC0 | regression, Arabic/cp1256 handling, product leak | done — 5 open findings |
 | 12 | Adult Census Income (economics) | Kaggle, CC0 | binary classification, fairness_report and subgroups | done — 4 open findings |
 | 13 | UAE new-car price list, DriveArabia (MENA automotive) | Kaggle, CC0 | regression on dirty strings: ranges, units, markers | done — 6 open findings |
+
+All open findings, grouped by theme and ranked by impact: [FINDINGS_INDEX.md](FINDINGS_INDEX.md).
 
 ## Run an experiment
 ```bash
