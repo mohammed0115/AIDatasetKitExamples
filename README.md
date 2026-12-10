@@ -13,6 +13,7 @@ Real-world experiments with [AIDatasetKit](https://github.com/mohammed0115/AIDat
 | 01 | Santa 2026: Puzzle Structure Atlas | Kaggle, CC0 | regression and leakage detection | done: 3 open findings |
 | 03 | Crop Recommendation (agriculture) | Kaggle, Apache 2.0 | multiclass (22 crops), tuning, nested CV | done — 3 open findings |
 | 05 | PJM East hourly load (energy) | Kaggle, CC0 | time series: ETS / SARIMA vs seasonal-naive, rolling backtest | done — 5 open findings |
+| 09 | Air Quality Data in India (environment) | Kaggle, CC0 | drift 2019 vs 2020 lockdown, heavy missing data, time-ordered CV | done — 6 open findings |
 
 ## Run an experiment
 ```bash

@@ -1,0 +1,581 @@
+{
+  "rows": 29531,
+  "cities": 26,
+  "missing_share": {
+    "City": 0.0,
+    "Date": 0.0,
+    "PM2.5": 0.156,
+    "PM10": 0.377,
+    "NO": 0.121,
+    "NO2": 0.121,
+    "NOx": 0.142,
+    "NH3": 0.35,
+    "CO": 0.07,
+    "SO2": 0.131,
+    "O3": 0.136,
+    "Benzene": 0.19,
+    "Toluene": 0.272,
+    "Xylene": 0.613,
+    "AQI": 0.159,
+    "AQI_Bucket": 0.159
+  },
+  "target_missing_rows": 4681,
+  "quality": [
+    [
+      "info",
+      "missing_values",
+      "PM2.5",
+      "Column 'PM2.5' has 4598 missing value(s) (15.6% of rows)."
+    ],
+    [
+      "warning",
+      "missing_values",
+      "PM10",
+      "Column 'PM10' has 11140 missing value(s) (37.7% of rows)."
+    ],
+    [
+      "info",
+      "missing_values",
+      "NO",
+      "Column 'NO' has 3582 missing value(s) (12.1% of rows)."
+    ],
+    [
+      "info",
+      "missing_values",
+      "NO2",
+      "Column 'NO2' has 3585 missing value(s) (12.1% of rows)."
+    ],
+    [
+      "info",
+      "missing_values",
+      "NOx",
+      "Column 'NOx' has 4185 missing value(s) (14.2% of rows)."
+    ],
+    [
+      "warning",
+      "missing_values",
+      "NH3",
+      "Column 'NH3' has 10328 missing value(s) (35.0% of rows)."
+    ],
+    [
+      "info",
+      "missing_values",
+      "CO",
+      "Column 'CO' has 2059 missing value(s) (7.0% of rows)."
+    ],
+    [
+      "info",
+      "missing_values",
+      "SO2",
+      "Column 'SO2' has 3854 missing value(s) (13.1% of rows)."
+    ],
+    [
+      "info",
+      "missing_values",
+      "O3",
+      "Column 'O3' has 4022 missing value(s) (13.6% of rows)."
+    ],
+    [
+      "info",
+      "missing_values",
+      "Benzene",
+      "Column 'Benzene' has 5623 missing value(s) (19.0% of rows)."
+    ],
+    [
+      "warning",
+      "missing_values",
+      "Toluene",
+      "Column 'Toluene' has 8041 missing value(s) (27.2% of rows)."
+    ],
+    [
+      "warning",
+      "missing_values",
+      "Xylene",
+      "Column 'Xylene' has 18109 missing value(s) (61.3% of rows)."
+    ],
+    [
+      "info",
+      "missing_values",
+      "AQI",
+      "Column 'AQI' has 4681 missing value(s) (15.9% of rows)."
+    ],
+    [
+      "info",
+      "missing_values",
+      "AQI_Bucket",
+      "Column 'AQI_Bucket' has 4681 missing value(s) (15.9% of rows)."
+    ],
+    [
+      "warning",
+      "high_cardinality",
+      "Date",
+      "Column 'Date' has 2009 distinct values, above the configured threshold of 50."
+    ],
+    [
+      "warning",
+      "possible_multicollinearity",
+      "AQI",
+      "Column 'AQI' has a variance inflation factor of 11.3 against the other numeric features, at or above the configured threshold of 10. Most of its variation is redundant with feature"
+    ],
+    [
+      "warning",
+      "class_imbalance",
+      "AQI_Bucket",
+      "The rarest class 'Severe' has 1338 row(s) (5.4%), 0.152 times the 8829 row(s) of the largest class, below the configured minority-to-majority ratio of 0.2."
+    ],
+    [
+      "warning",
+      "possible_target_leakage",
+      "AQI",
+      "Column 'AQI' may contain information about the target 'AQI_Bucket' that would not be available at prediction time (signals: deterministic_mapping). This is a heuristic and needs re"
+    ]
+  ],
+  "cv": [
+    {
+      "run": "missing target rows left in",
+      "error": "CrossValidationError: The target 'AQI_Bucket' has 4681 missing value(s); those rows can neither train nor be scored. Drop or fill them deliberately first."
+    },
+    {
+      "run": "labelled rows, pollutants + City, auto folds",
+      "model": "hist_gradient_boosting_classifier",
+      "strategy": "stratified",
+      "seconds": 29.8,
+      "f1": 0.7864,
+      "f1_std": 0.0064,
+      "f1_baseline": 0.0874,
+      "accuracy": 0.8124,
+      "accuracy_std": 0.0054,
+      "accuracy_baseline": 0.3553,
+      "leakage_signals": [],
+      "caveats": [
+        "The rarest class is 5.4% of the rows (1338 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 27 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [
+        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 6 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently.",
+        "27 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
+      ]
+    },
+    {
+      "run": "same, with AQI kept (deterministic leak)",
+      "model": "hist_gradient_boosting_classifier",
+      "strategy": "stratified",
+      "seconds": 20.8,
+      "f1": 0.9949,
+      "f1_std": 0.0027,
+      "f1_baseline": 0.0874,
+      "accuracy": 0.997,
+      "accuracy_std": 0.0015,
+      "accuracy_baseline": 0.3553,
+      "leakage_signals": [
+        "('possible_target_leakage', 'AQI')"
+      ],
+      "caveats": [
+        "The rarest class is 5.4% of the rows (1338 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Leakage signals: 0 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [
+        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 6 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently.",
+        "Possible target leakage (possible_target_leakage) in column 'AQI'."
+      ]
+    },
+    {
+      "run": "labelled rows, time-ordered folds on Date",
+      "error": "CrossValidationError: time_column='Date' has dtype str, which has no reliable time order. Convert it first (pandas.to_datetime for dates, or a numeric period index)."
+    },
+    {
+      "run": "labelled rows, time-ordered folds on Date (converted with pandas.to_datetime)",
+      "model": "hist_gradient_boosting_classifier",
+      "strategy": "time_series",
+      "seconds": 24.8,
+      "f1": 0.661,
+      "f1_std": 0.0859,
+      "f1_baseline": 0.0871,
+      "accuracy": 0.7326,
+      "accuracy_std": 0.068,
+      "accuracy_baseline": 0.355,
+      "leakage_signals": [],
+      "caveats": [
+        "The f1 scores vary a lot between folds (std 0.0859 around a mean of 0.661, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
+        "The rarest class is 5.4% of the rows (1338 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "Folds follow time order on 'Date': each fold trains on the past and is scored on the period right after it. Early folds learn from less data, and a change in behaviour after the last period is not covered by any fold.",
+        "Leakage signals: 14 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [
+        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 6 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently.",
+        "14 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
+      ]
+    }
+  ],
+  "drift": [
+    {
+      "run": "2019 vs 2020",
+      "ref_rows": 7446,
+      "cur_rows": 4646,
+      "severity": "high",
+      "top_features": [
+        "City",
+        "Xylene",
+        "NOx",
+        "NO",
+        "AQI"
+      ],
+      "recommendation": "collect labels",
+      "detail": "Inputs or outputs moved (start with ['City', 'Xylene', 'NOx', 'NO', 'AQI']). Collect labels for a sample of current rows and run check_performance: drift alone does not show the model got worse.",
+      "features": {
+        "City": {
+          "level": "major",
+          "psi": 0.648,
+          "missing_ref": 0.0,
+          "missing_cur": 0.0,
+          "test": "chi2_contingency"
+        },
+        "PM2.5": {
+          "level": "moderate",
+          "psi": 0.123,
+          "missing_ref": 0.041633091592801506,
+          "missing_cur": 0.036160137752905726,
+          "test": "ks_2samp"
+        },
+        "PM10": {
+          "level": "moderate",
+          "psi": 0.09,
+          "missing_ref": 0.17445608380338437,
+          "missing_cur": 0.07813172621609987,
+          "test": "ks_2samp"
+        },
+        "NO": {
+          "level": "moderate",
+          "psi": 0.199,
+          "missing_ref": 0.029143164114961054,
+          "missing_cur": 0.048643994834266034,
+          "test": "ks_2samp"
+        },
+        "NO2": {
+          "level": "moderate",
+          "psi": 0.152,
+          "missing_ref": 0.0362610797743755,
+          "missing_cur": 0.04950495049504951,
+          "test": "ks_2samp"
+        },
+        "NOx": {
+          "level": "moderate",
+          "psi": 0.216,
+          "missing_ref": 0.06728444802578566,
+          "missing_cur": 0.05897546276366767,
+          "test": "ks_2samp"
+        },
+        "NH3": {
+          "level": "moderate",
+          "psi": 0.091,
+          "missing_ref": 0.20185334407735697,
+          "missing_cur": 0.11343090830822213,
+          "test": "ks_2samp"
+        },
+        "CO": {
+          "level": "moderate",
+          "psi": 0.173,
+          "missing_ref": 0.045796400752081655,
+          "missing_cur": 0.039603960396039604,
+          "test": "ks_2samp"
+        },
+        "SO2": {
+          "level": "moderate",
+          "psi": 0.184,
+          "missing_ref": 0.0440504969110932,
+          "missing_cur": 0.04024967714162721,
+          "test": "ks_2samp"
+        },
+        "O3": {
+          "level": "minor",
+          "psi": 0.043,
+          "missing_ref": 0.031829170024174055,
+          "missing_cur": 0.07339647008179079,
+          "test": "ks_2samp"
+        },
+        "Benzene": {
+          "level": "minor",
+          "psi": 0.03,
+          "missing_ref": 0.13524039752887457,
+          "missing_cur": 0.17133017649591045,
+          "test": "ks_2samp"
+        },
+        "Toluene": {
+          "level": "moderate",
+          "psi": 0.155,
+          "missing_ref": 0.32003760408272897,
+          "missing_cur": 0.2845458458889367,
+          "test": "ks_2samp"
+        },
+        "Xylene": {
+          "level": "major",
+          "psi": 0.464,
+          "missing_ref": 0.6304055868922912,
+          "missing_cur": 0.5981489453293155,
+          "test": "ks_2samp"
+        },
+        "AQI": {
+          "level": "moderate",
+          "psi": 0.195,
+          "missing_ref": 0.050362610797743755,
+          "missing_cur": 0.04842875591907017,
+          "test": "ks_2samp"
+        }
+      }
+    },
+    {
+      "run": "Mar 25-May 31: 2019 vs 2020 (lockdown)",
+      "ref_rows": 1292,
+      "cur_rows": 1768,
+      "severity": "high",
+      "top_features": [
+        "City",
+        "Xylene",
+        "AQI",
+        "PM10",
+        "PM2.5"
+      ],
+      "recommendation": "collect labels",
+      "detail": "Inputs or outputs moved (start with ['City', 'Xylene', 'AQI', 'PM10', 'PM2.5']). Collect labels for a sample of current rows and run check_performance: drift alone does not show the model got worse.",
+      "features": {
+        "City": {
+          "level": "major",
+          "psi": 1.683,
+          "missing_ref": 0.0,
+          "missing_cur": 0.0,
+          "test": "chi2_contingency"
+        },
+        "PM2.5": {
+          "level": "major",
+          "psi": 0.991,
+          "missing_ref": 0.048761609907120744,
+          "missing_cur": 0.041289592760180995,
+          "test": "ks_2samp"
+        },
+        "PM10": {
+          "level": "major",
+          "psi": 1.102,
+          "missing_ref": 0.21052631578947367,
+          "missing_cur": 0.09841628959276018,
+          "test": "ks_2samp"
+        },
+        "NO": {
+          "level": "major",
+          "psi": 0.348,
+          "missing_ref": 0.02786377708978328,
+          "missing_cur": 0.06843891402714933,
+          "test": "ks_2samp"
+        },
+        "NO2": {
+          "level": "major",
+          "psi": 0.646,
+          "missing_ref": 0.02863777089783282,
+          "missing_cur": 0.08540723981900453,
+          "test": "ks_2samp"
+        },
+        "NOx": {
+          "level": "major",
+          "psi": 0.834,
+          "missing_ref": 0.06424148606811146,
+          "missing_cur": 0.0673076923076923,
+          "test": "ks_2samp"
+        },
+        "NH3": {
+          "level": "major",
+          "psi": 0.356,
+          "missing_ref": 0.23993808049535603,
+          "missing_cur": 0.11255656108597285,
+          "test": "ks_2samp"
+        },
+        "CO": {
+          "level": "major",
+          "psi": 0.641,
+          "missing_ref": 0.034055727554179564,
+          "missing_cur": 0.03902714932126697,
+          "test": "ks_2samp"
+        },
+        "SO2": {
+          "level": "major",
+          "psi": 0.518,
+          "missing_ref": 0.05959752321981424,
+          "missing_cur": 0.07748868778280543,
+          "test": "ks_2samp"
+        },
+        "O3": {
+          "level": "moderate",
+          "psi": 0.025,
+          "missing_ref": 0.02863777089783282,
+          "missing_cur": 0.09389140271493213,
+          "test": "ks_2samp"
+        },
+        "Benzene": {
+          "level": "moderate",
+          "psi": 0.149,
+          "missing_ref": 0.11687306501547988,
+          "missing_cur": 0.17024886877828055,
+          "test": "ks_2samp"
+        },
+        "Toluene": {
+          "level": "major",
+          "psi": 0.638,
+          "missing_ref": 0.31811145510835914,
+          "missing_cur": 0.27828054298642535,
+          "test": "ks_2samp"
+        },
+        "Xylene": {
+          "level": "major",
+          "psi": 1.184,
+          "missing_ref": 0.6331269349845201,
+          "missing_cur": 0.6029411764705882,
+          "test": "ks_2samp"
+        },
+        "AQI": {
+          "level": "major",
+          "psi": 1.108,
+          "missing_ref": 0.03637770897832817,
+          "missing_cur": 0.05656108597285068,
+          "test": "ks_2samp"
+        }
+      }
+    },
+    {
+      "run": "2019 H1 vs 2019 H2 (same year, seasonal)",
+      "ref_rows": 3412,
+      "cur_rows": 4034,
+      "severity": "high",
+      "top_features": [
+        "City",
+        "Xylene",
+        "PM10",
+        "AQI",
+        "PM2.5"
+      ],
+      "recommendation": "collect labels",
+      "detail": "Inputs or outputs moved (start with ['City', 'Xylene', 'PM10', 'AQI', 'PM2.5']). Collect labels for a sample of current rows and run check_performance: drift alone does not show the model got worse.",
+      "features": {
+        "City": {
+          "level": "major",
+          "psi": 0.602,
+          "missing_ref": 0.0,
+          "missing_cur": 0.0,
+          "test": "chi2_contingency"
+        },
+        "PM2.5": {
+          "level": "major",
+          "psi": 0.28,
+          "missing_ref": 0.03634232121922626,
+          "missing_cur": 0.04610808130887457,
+          "test": "ks_2samp"
+        },
+        "PM10": {
+          "level": "major",
+          "psi": 0.526,
+          "missing_ref": 0.22215709261430247,
+          "missing_cur": 0.13411006445215667,
+          "test": "ks_2samp"
+        },
+        "NO": {
+          "level": "minor",
+          "psi": 0.043,
+          "missing_ref": 0.02432590855803048,
+          "missing_cur": 0.033217649975210706,
+          "test": "ks_2samp"
+        },
+        "NO2": {
+          "level": "minor",
+          "psi": 0.083,
+          "missing_ref": 0.038100820633059786,
+          "missing_cur": 0.03470500743678731,
+          "test": "ks_2samp"
+        },
+        "NOx": {
+          "level": "minor",
+          "psi": 0.046,
+          "missing_ref": 0.0627198124267292,
+          "missing_cur": 0.07114526524541398,
+          "test": "ks_2samp"
+        },
+        "NH3": {
+          "level": "moderate",
+          "psi": 0.1,
+          "missing_ref": 0.2283118405627198,
+          "missing_cur": 0.17947446703024295,
+          "test": "ks_2samp"
+        },
+        "CO": {
+          "level": "minor",
+          "psi": 0.042,
+          "missing_ref": 0.0354630715123095,
+          "missing_cur": 0.05453644025780863,
+          "test": "ks_2samp"
+        },
+        "SO2": {
+          "level": "moderate",
+          "psi": 0.248,
+          "missing_ref": 0.05861664712778429,
+          "missing_cur": 0.03173029251363411,
+          "test": "ks_2samp"
+        },
+        "O3": {
+          "level": "moderate",
+          "psi": 0.241,
+          "missing_ref": 0.023153575615474795,
+          "missing_cur": 0.039167079821517105,
+          "test": "ks_2samp"
+        },
+        "Benzene": {
+          "level": "moderate",
+          "psi": 0.122,
+          "missing_ref": 0.11400937866354044,
+          "missing_cur": 0.15319781854238967,
+          "test": "ks_2samp"
+        },
+        "Toluene": {
+          "level": "minor",
+          "psi": 0.094,
+          "missing_ref": 0.30685814771395076,
+          "missing_cur": 0.33118492811105604,
+          "test": "ks_2samp"
+        },
+        "Xylene": {
+          "level": "major",
+          "psi": 0.538,
+          "missing_ref": 0.6295427901524033,
+          "missing_cur": 0.6311353495290035,
+          "test": "ks_2samp"
+        },
+        "AQI": {
+          "level": "major",
+          "psi": 0.357,
+          "missing_ref": 0.036635404454865184,
+          "missing_cur": 0.061973227565691624,
+          "test": "ks_2samp"
+        }
+      }
+    }
+  ],
+  "monitoring": {
+    "train_rows": 20429,
+    "new_rows": 4421,
+    "cv_f1": 0.7734,
+    "prediction_drift": [
+      [
+        "predicted_label",
+        "major"
+      ]
+    ],
+    "performance": {
+      "decision": "improved",
+      "current": 0.7969,
+      "baseline": 0.7734,
+      "interval": [
+        0.774,
+        0.8194
+      ],
+      "summary": "hist_gradient_boosting_classifier scores f1 0.797 on 4421 newly labelled rows (95% interval 0.774 to 0.819) against a baseline of 0.773; the whole interval is better than the baseline."
+    }
+  }
+}
