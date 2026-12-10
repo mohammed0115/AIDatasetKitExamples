@@ -1,0 +1,183 @@
+{
+  "rows": 2200,
+  "classes": 22,
+  "min_class_rows": 100,
+  "max_class_rows": 100,
+  "recommendation": {
+    "strategy": "stratified",
+    "n_splits": 5,
+    "reasons": [
+      "Classification with 22 classes; the smallest has 100 rows (4.5%): stratify so every fold keeps the class proportions. Minority class below 10%: accuracy will mislead."
+    ]
+  },
+  "cv": [
+    {
+      "model": "logistic_regression",
+      "seconds": 3.1,
+      "f1": 0.9707,
+      "f1_baseline": 0.004,
+      "accuracy": 0.9709,
+      "accuracy_baseline": 0.0455,
+      "roc_auc": null,
+      "roc_auc_baseline": null,
+      "warnings": [
+        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 22 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently."
+      ],
+      "caveats": [
+        "The rarest class is 4.5% of the rows (100 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "model": "knn_classifier",
+      "seconds": 1.1,
+      "f1": 0.9712,
+      "f1_baseline": 0.004,
+      "accuracy": 0.9714,
+      "accuracy_baseline": 0.0455,
+      "roc_auc": null,
+      "roc_auc_baseline": null,
+      "warnings": [
+        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 22 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently."
+      ],
+      "caveats": [
+        "The rarest class is 4.5% of the rows (100 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "model": "gaussian_nb",
+      "seconds": 1.5,
+      "f1": 0.9945,
+      "f1_baseline": 0.004,
+      "accuracy": 0.9945,
+      "accuracy_baseline": 0.0455,
+      "roc_auc": null,
+      "roc_auc_baseline": null,
+      "warnings": [
+        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 22 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently."
+      ],
+      "caveats": [
+        "The rarest class is 4.5% of the rows (100 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "model": "random_forest_classifier",
+      "seconds": 4.5,
+      "f1": 0.9954,
+      "f1_baseline": 0.004,
+      "accuracy": 0.9955,
+      "accuracy_baseline": 0.0455,
+      "roc_auc": null,
+      "roc_auc_baseline": null,
+      "warnings": [
+        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 22 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently."
+      ],
+      "caveats": [
+        "The rarest class is 4.5% of the rows (100 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "The rarest class is under 10% of the rows: run again with class_weight='balanced' (or a cost per class) and compare recall and f1 with this run on the same folds.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "model": "logistic_regression",
+      "class_weight": "balanced",
+      "seconds": 2.9,
+      "f1": 0.9707,
+      "f1_baseline": 0.004,
+      "accuracy": 0.9709,
+      "accuracy_baseline": 0.0455,
+      "roc_auc": null,
+      "roc_auc_baseline": null,
+      "warnings": [
+        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 22 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently."
+      ],
+      "caveats": [
+        "The rarest class is 4.5% of the rows (100 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "next_steps": [
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    }
+  ],
+  "tune_knn_default_space": {
+    "seconds": 25.5,
+    "trials": 16,
+    "best_params": {
+      "n_neighbors": 3,
+      "weights": "distance"
+    },
+    "best_f1": 0.9782,
+    "stop": "exhausted",
+    "summary": "grid search over 2 parameter(s) of knn_classifier: 16 trial(s), 16 scored, stopped because every planned configuration was tried. Best mean f1 0.9782 (fold std 0.0106) with {'n_neighbors': 3, 'weights': 'distance'}. The default parameters scored 0.9712. The baseline dummy_classifier scored 0.003953.",
+    "caveats": [
+      "The best n_neighbors=3 sits at the lower end of its range {'kind': 'int', 'low': 3, 'high': 31, 'step': 4}; unless that end is the parameter's own limit, the optimum may lie beyond it.",
+      "The tuned f1 beats the default parameters by 0.00695, not more than the fold-to-fold std (0.0106): the difference is within noise.",
+      "The best score is optimistic: the same folds that measured each configuration also chose the winner. For an honest estimate of the tuned model use nested_cross_validate, or select_then_evaluate with a holdout."
+    ]
+  },
+  "nested_knn": {
+    "seconds": 63.5,
+    "f1": 0.9782,
+    "std": 0.0106,
+    "stability": [
+      {
+        "name": "n_neighbors",
+        "chosen": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "distinct": 1,
+        "most_common": 3,
+        "most_common_share": 1.0,
+        "stable": true
+      },
+      {
+        "name": "weights",
+        "chosen": [
+          "distance",
+          "distance",
+          "distance",
+          "distance",
+          "distance"
+        ],
+        "distinct": 1,
+        "most_common": "distance",
+        "most_common_share": 1.0,
+        "stable": true
+      }
+    ],
+    "summary": "Nested cross-validation of knn_classifier over 5 outer folds: mean f1 0.9782 (std 0.0106; 95% bootstrap interval 0.9704 to 0.986). Each outer score comes from parameters chosen without that fold's test rows, so this estimates the whole procedure: search, then fit. The baseline dummy_classifier scored 0.003953."
+  },
+  "explanation_stability_rf": {
+    "seconds": 8.2,
+    "mean_rank_correlation": 0.943,
+    "unstable": false,
+    "summary": "Across 5 folds, the importance ranking of random_forest_classifier agrees with a mean Spearman correlation of 0.94 (lowest pair 0.86); at or above the 0.70 line, so it is stable."
+  }
+}

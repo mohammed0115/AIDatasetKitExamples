@@ -11,6 +11,7 @@ Real-world experiments with [AIDatasetKit](https://github.com/mohammed0115/AIDat
 | # | Dataset | Source / licence | Task | Status |
 |---|---|---|---|---|
 | 01 | Santa 2026: Puzzle Structure Atlas | Kaggle, CC0 | regression and leakage detection | done: 3 open findings |
+| 03 | Crop Recommendation (agriculture) | Kaggle, Apache 2.0 | multiclass (22 crops), tuning, nested CV | done — 3 open findings |
 
 ## Run an experiment
 ```bash
