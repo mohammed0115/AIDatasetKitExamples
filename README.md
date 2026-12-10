@@ -17,6 +17,7 @@ Real-world experiments with [AIDatasetKit](https://github.com/mohammed0115/AIDat
 | 10 | Customer Personality Analysis (retail) | Kaggle, CC0 | clustering / customer segmentation | done — 6 open findings |
 | 11 | Dubai Land Department sales 2023 Q1, Arabic + English (MENA real estate) | Kaggle, CC0 | regression, Arabic/cp1256 handling, product leak | done — 5 open findings |
 | 12 | Adult Census Income (economics) | Kaggle, CC0 | binary classification, fairness_report and subgroups | done — 4 open findings |
+| 13 | UAE new-car price list, DriveArabia (MENA automotive) | Kaggle, CC0 | regression on dirty strings: ranges, units, markers | done — 6 open findings |
 
 ## Run an experiment
 ```bash

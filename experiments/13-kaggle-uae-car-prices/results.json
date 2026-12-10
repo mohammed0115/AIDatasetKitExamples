@@ -1,0 +1,253 @@
+{
+  "rows_raw": 7648,
+  "rows_with_price": 7540,
+  "price_markers": {
+    "Not Sold Here": 42,
+    "Coming Soon": 21,
+    "Not Sold in UAE": 17,
+    "Not Sold in UAE.": 12,
+    "Not sold in UAE": 8,
+    "Not sold here": 3,
+    "Not sold": 2,
+    "GAC 78,900 - 80,000": 1,
+    "Not Sold": 1,
+    "Coming soon": 1
+  },
+  "load_warnings": [
+    "Column 'Origin Country': 5 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Additional Type': 1 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Weight': 59 cell(s) hold the text NA, n/a, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Power (hp)': 1 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Torque (Nm)': 1 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Fuel Econ (L/100km)': 12 cell(s) hold the text NA, n/a, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Fuel Econ (km/L)': 12 cell(s) hold the text NA, n/a, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Performance 0-100 kph (sec)': 3 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing."
+  ],
+  "plain_number_share": {
+    "Weight": 0.3308,
+    "Power (hp)": 0.9996,
+    "Torque (Nm)": 0.9992,
+    "Fuel Econ (L/100km)": 0.7218,
+    "Fuel Econ (km/L)": 0.992,
+    "Performance 0-100 kph (sec)": 0.6973,
+    "Top speed (kph)": 0.6357
+  },
+  "dash_cells": {
+    "Weight": 12,
+    "Power (hp)": 2,
+    "Torque (Nm)": 3,
+    "Fuel Econ (L/100km)": 49,
+    "Fuel Econ (km/L)": 49,
+    "Performance 0-100 kph (sec)": 16,
+    "Top speed (kph)": 1
+  },
+  "mojibake_rows_overview": 74,
+  "link_unique": true,
+  "quality": [
+    [
+      "info",
+      "missing_values",
+      "price_aed_high",
+      "Column 'price_aed_high' has 2 missing value(s) (0.0% of rows)."
+    ],
+    [
+      "warning",
+      "constant_column",
+      "Sale Country",
+      "Column 'Sale Country' holds the single value 'uae' in every non-missing row, so it carries no information."
+    ],
+    [
+      "warning",
+      "possible_numeric_stored_as_text",
+      "Power (hp)",
+      "Column 'Power (hp)' is stored as text but 100.0% of the inspected values parse as numbers."
+    ],
+    [
+      "warning",
+      "possible_numeric_stored_as_text",
+      "Torque (Nm)",
+      "Column 'Torque (Nm)' is stored as text but 99.9% of the inspected values parse as numbers."
+    ],
+    [
+      "warning",
+      "possible_numeric_stored_as_text",
+      "Fuel Econ (km/L)",
+      "Column 'Fuel Econ (km/L)' is stored as text but 99.5% of the inspected values parse as numbers."
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "Model Year",
+      "Column 'Model Year' has 27 value(s) outside the Tukey fences [1998, 2030] (0.4% of finite values)."
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "price_aed",
+      "Column 'price_aed' has 793 value(s) outside the Tukey fences [-1.242e+05, 2.586e+05] (10.5% of finite values)."
+    ],
+    [
+      "info",
+      "possible_outliers",
+      "price_aed_high",
+      "Column 'price_aed_high' has 818 value(s) outside the Tukey fences [-1.33e+05, 2.837e+05] (10.9% of finite values)."
+    ],
+    [
+      "info",
+      "zero_values",
+      "price_aed_high",
+      "Column 'price_aed_high' contains 5 zero value(s)."
+    ],
+    [
+      "warning",
+      "possible_target_leakage",
+      "price_aed_high",
+      "Column 'price_aed_high' may contain information about the target 'price_aed' that would not be available at prediction time (signals: extreme_association, name_contains_target). This is a heuristic an"
+    ]
+  ],
+  "high_cardinality_columns": [
+    "Link",
+    "Approx Cost",
+    "Manufacturer",
+    "Brand",
+    "Body Type",
+    "Additional Type",
+    "Weight",
+    "Gear box",
+    "Power (hp)",
+    "Torque (Nm)",
+    "Fuel Econ (L/100km)",
+    "Fuel Econ (km/L)",
+    "Performance 0-100 kph (sec)",
+    "Top speed (kph)",
+    "Overview"
+  ],
+  "id_like": null,
+  "cv": [
+    {
+      "run": "A: as loaded, defaults",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 7.9,
+      "features_in": 13,
+      "features_used": 2,
+      "held_back": [
+        "Manufacturer",
+        "Body Type",
+        "Additional Type",
+        "Gear box",
+        "Weight",
+        "Power (hp)",
+        "Torque (Nm)",
+        "Fuel Econ (L/100km)",
+        "Fuel Econ (km/L)",
+        "Performance 0-100 kph (sec)",
+        "Top speed (kph)"
+      ],
+      "excluded": [],
+      "leakage_signals": [],
+      "mae": 117156.875,
+      "mae_std": 4599.903,
+      "mae_baseline": 153712.446,
+      "r2": 0.033,
+      "r2_std": 0.073,
+      "r2_baseline": -0.0,
+      "caveats": [
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [],
+      "next_steps": [
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "B: as loaded, numeric_text=convert + high-cardinality one-hot",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 154.2,
+      "features_in": 13,
+      "features_used": 13,
+      "held_back": [],
+      "excluded": [],
+      "leakage_signals": [],
+      "mae": 34471.019,
+      "mae_std": 3981.416,
+      "mae_baseline": 153712.446,
+      "r2": 0.865,
+      "r2_std": 0.077,
+      "r2_baseline": -0.0,
+      "caveats": [
+        "The mae scores vary a lot between folds (std 3.98e+03 around a mean of 3.45e+04, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [],
+      "next_steps": [
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "C: explicit cleaning",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 8.9,
+      "features_in": 14,
+      "features_used": 11,
+      "held_back": [
+        "manufacturer",
+        "body",
+        "extra_type"
+      ],
+      "excluded": [],
+      "leakage_signals": [],
+      "mae": 32357.262,
+      "mae_std": 3647.16,
+      "mae_baseline": 153712.446,
+      "r2": 0.88,
+      "r2_std": 0.052,
+      "r2_baseline": -0.0,
+      "caveats": [
+        "The mae scores vary a lot between folds (std 3.65e+03 around a mean of 3.24e+04, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [],
+      "next_steps": [
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    },
+    {
+      "run": "D: explicit cleaning + upper price bound (deliberate leak)",
+      "model": "hist_gradient_boosting_regressor",
+      "seconds": 8.1,
+      "features_in": 15,
+      "features_used": 12,
+      "held_back": [
+        "manufacturer",
+        "body",
+        "extra_type"
+      ],
+      "excluded": [],
+      "leakage_signals": [
+        "('possible_target_leakage', 'price_aed_high')"
+      ],
+      "mae": 23176.111,
+      "mae_std": 3911.658,
+      "mae_baseline": 153712.446,
+      "r2": 0.88,
+      "r2_std": 0.055,
+      "r2_baseline": -0.0,
+      "caveats": [
+        "The mae scores vary a lot between folds (std 3.91e+03 around a mean of 2.32e+04, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
+        "Leakage signals: 0 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [
+        "Possible target leakage (possible_target_leakage) in column 'price_aed_high'."
+      ],
+      "next_steps": [
+        "Check whether ['price_aed_high'] are known only after the target; drop them if so.",
+        "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+        "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+      ]
+    }
+  ]
+}
