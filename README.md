@@ -10,7 +10,7 @@ Real-world experiments with [AIDatasetKit](https://github.com/mohammed0115/AIDat
 ## Experiments
 | # | Dataset | Source / licence | Task | Status |
 |---|---|---|---|---|
-| 01 | Santa 2026: Puzzle Structure Atlas | Kaggle, CC0 | regression: steps above the lower bound; leakage detection | in progress |
+| 01 | Santa 2026: Puzzle Structure Atlas | Kaggle, CC0 | regression and leakage detection | done: 3 open findings |
 
 ## Run an experiment
 ```bash

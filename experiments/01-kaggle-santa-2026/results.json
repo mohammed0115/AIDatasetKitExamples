@@ -1,0 +1,34 @@
+[
+  {
+    "features": "clean",
+    "model": "dummy_regressor",
+    "mae_mean": 50.367,
+    "mae_std": 2.594,
+    "r2_mean": -0.0065,
+    "seconds": 7.4
+  },
+  {
+    "features": "clean",
+    "model": "random_forest_regressor",
+    "mae_mean": 5.048,
+    "mae_std": 0.456,
+    "r2_mean": 0.983,
+    "seconds": 17.3
+  },
+  {
+    "features": "clean",
+    "model": "hist_gradient_boosting_regressor",
+    "mae_mean": 5.154,
+    "mae_std": 0.297,
+    "r2_mean": 0.9814,
+    "seconds": 17.4
+  },
+  {
+    "features": "with_leaky",
+    "model": "hist_gradient_boosting_regressor",
+    "mae_mean": 0.683,
+    "mae_std": 0.052,
+    "r2_mean": 0.9995,
+    "seconds": 21.2
+  }
+]
