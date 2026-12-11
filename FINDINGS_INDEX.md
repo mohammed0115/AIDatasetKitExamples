@@ -2,6 +2,23 @@
 
 All 69 OPEN findings from the 13 experiments in this repository, against AIDatasetKit `73bee55`. IDs are `<experiment>-<finding>`; the evidence is in each experiment's `FINDINGS.md`. Findings are grouped by theme and ranked by impact inside each theme (the first rows change results the most). Findings marked OK in the experiment files (things the library did right) are not listed here.
 
+## Reconciliation against gen2-w10 (2026-12-11)
+
+Every finding was checked against the W10 decisions (D-112..D-118) and the W10 re-run (`RERUN_W10.md`, each `results.json`). The status column of each `FINDINGS.md` now carries one of the statuses below, with the decision and the evidence. Rows that only record correct behaviour are `CORRECT (no action)`. Of the 69 findings listed below as OPEN against `73bee55`, 41 are still open; the theme tables below are kept as the original ranking.
+
+| Status | Count | IDs |
+|---|---|---|
+| OPEN-BUG | 1 | 08-B1 |
+| OPEN-MISSING | 18 | 02-F2, 02-F4, 03-M2, 04-C2, 04-C3, 04-C4, 05-T2, 05-T3, 06-H3, 07-S3, 08-B6, 10-K2, 10-K3, 11-A3, 11-A4, 12-R4, 13-D2, 13-D5 |
+| OPEN-NOISE | 9 | 01-L2, 02-F8, 03-M3, 05-T4, 06-H4, 09-Q5, 10-K4, 12-R2, 13-D4 |
+| OPEN-FRICTION | 12 | 01-F1, 01-F2, 02-F5, 05-T5, 06-H5, 06-H6, 07-S5, 09-Q2, 09-Q6, 10-K5, 10-K6, 13-D6 |
+| OPEN-DOCS | 1 | 01-F3 |
+| FIXED-BY-W10 | 21 | 02-F1, 02-F3, 04-C1, 06-H1, 06-H2, 07-S1, 07-S2, 07-S4, 07-S7, 08-B2, 08-B3, 08-B4, 08-B5, 09-Q1, 09-Q3, 09-Q4, 11-A1, 11-A2, 11-A5, 13-D1, 13-D3 |
+| FIXED | 6 | 01-L1, 03-M1, 05-T1, 10-K1, 12-R1, 12-R3 |
+| WONTFIX | 1 | 01-L3 |
+| CORRECT | 22 | 01-L4, 01-L5, 02-F6, 02-F7, 03-M4, 03-M5, 03-M6, 04-C5, 04-C6, 05-T6, 05-T7, 06-H7, 07-S6, 08-B7, 09-Q7, 09-Q8, 10-K7, 11-A6, 11-A7, 12-R5, 12-R6, 13-D7 |
+| **Total** | 91 | |
+
 ## Top 10 across all experiments
 | Rank | ID | Theme | Finding | Measured effect |
 |---|---|---|---|---|
