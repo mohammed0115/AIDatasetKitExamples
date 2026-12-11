@@ -124,3 +124,7 @@ All 69 OPEN findings from the 13 experiments in this repository, against AIDatas
 | Rank | ID | Finding |
 |---|---|---|
 | 1 | 01-F3 | Readiness thresholds and leakage checks are unverified for regression. |
+
+## Re-run on gen2-w10
+
+See [RERUN_W10.md](RERUN_W10.md). The re-run found one new defect, G-W10-01 (an attribute such as `customer_type` was taken as a group key), and it is fixed on gen2-w10.

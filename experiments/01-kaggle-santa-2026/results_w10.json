@@ -1,0 +1,135 @@
+{
+  "leakage_issues": [
+    {
+      "severity": "warning",
+      "column": "min_target",
+      "signals": [
+        "post_outcome_name",
+        "supported_by_correlation"
+      ],
+      "certain": [],
+      "name_only": false
+    },
+    {
+      "severity": "warning",
+      "column": "max_target",
+      "signals": [
+        "post_outcome_name",
+        "supported_by_correlation"
+      ],
+      "certain": [],
+      "name_only": false
+    },
+    {
+      "severity": "warning",
+      "column": "log10_min_target",
+      "signals": [
+        "post_outcome_name",
+        "supported_by_correlation"
+      ],
+      "certain": [],
+      "name_only": false
+    },
+    {
+      "severity": "warning",
+      "column": "log10_q25_target",
+      "signals": [
+        "post_outcome_name",
+        "supported_by_correlation"
+      ],
+      "certain": [],
+      "name_only": false
+    },
+    {
+      "severity": "warning",
+      "column": "log10_median_target",
+      "signals": [
+        "post_outcome_name",
+        "supported_by_correlation"
+      ],
+      "certain": [],
+      "name_only": false
+    },
+    {
+      "severity": "warning",
+      "column": "log10_max_target",
+      "signals": [
+        "post_outcome_name",
+        "supported_by_correlation"
+      ],
+      "certain": [],
+      "name_only": false
+    },
+    {
+      "severity": "info",
+      "column": "target_span_log10",
+      "signals": [
+        "post_outcome_name"
+      ],
+      "certain": [],
+      "name_only": true
+    },
+    {
+      "severity": "info",
+      "column": "max_target_gcd",
+      "signals": [
+        "post_outcome_name"
+      ],
+      "certain": [],
+      "name_only": true
+    },
+    {
+      "severity": "info",
+      "column": "predicted_family",
+      "signals": [
+        "post_outcome_name"
+      ],
+      "certain": [],
+      "name_only": true
+    },
+    {
+      "severity": "warning",
+      "column": "verified_steps",
+      "signals": [
+        "extreme_association",
+        "strong_association"
+      ],
+      "certain": [],
+      "name_only": false
+    },
+    {
+      "severity": "warning",
+      "column": "steps_per_target",
+      "signals": [
+        "strong_association",
+        "post_outcome_name"
+      ],
+      "certain": [],
+      "name_only": false
+    },
+    {
+      "severity": "warning",
+      "column": "overhead_ratio",
+      "signals": [
+        "strong_association"
+      ],
+      "certain": [],
+      "name_only": false
+    }
+  ],
+  "cv_mae": 0.683,
+  "cv_leakage_signals": [
+    "('possible_target_leakage', 'log10_max_target')",
+    "('possible_target_leakage', 'log10_median_target')",
+    "('possible_target_leakage', 'log10_min_target')",
+    "('possible_target_leakage', 'log10_q25_target')",
+    "('possible_target_leakage', 'max_target')",
+    "('possible_target_leakage', 'min_target')",
+    "('possible_target_leakage', 'overhead_ratio')",
+    "('possible_target_leakage', 'steps_per_target')",
+    "('possible_target_leakage', 'verified_steps')"
+  ],
+  "cv_deterministic_columns": [],
+  "summary": "hist_gradient_boosting_regressor scored a mean mae of 0.683 over 5 kfold folds (std 0.052; 95% bootstrap interval of the mean 0.642 to 0.724). The baseline dummy_regressor scored 50.367; the model is better by 49.684.",
+  "first_caveat": "9 column(s) flagged as possible target leakage (['log10_max_target', 'log10_median_target', 'log10_min_target', 'log10_q25_target', 'max_target', 'min_target', 'overhead_ratio', 'steps_per_target', 'verified_steps']); the scores may be optimistic."
+}

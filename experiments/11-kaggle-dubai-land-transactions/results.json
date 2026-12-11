@@ -42,6 +42,12 @@
   "quality": [
     [
       "warning",
+      "possible_duplicates_behind_identifier",
+      null,
+      "791 row(s) (3.1%) repeat an earlier row in every column except the identifier(s) ['transaction_id'] (1366 rows involved). The identifier makes them look unique; they may "
+    ],
+    [
+      "warning",
       "constant_column",
       "trans_group_id",
       "Column 'trans_group_id' holds the single value 1 in every non-missing row, so it carries no information."
@@ -65,10 +71,22 @@
       "Column 'no_of_parties_role_3' holds the value 0 in 99.6% of non-missing rows, at or above the configured 98% threshold."
     ],
     [
-      "warning",
+      "error",
+      "possible_target_leakage",
+      "procedure_area",
+      "Column 'procedure_area' determines the target 'actual_worth' on these rows (product_or_ratio_of_inputs; signals: product_or_ratio_of_inputs). A model given it reproduces "
+    ],
+    [
+      "error",
+      "possible_target_leakage",
+      "meter_sale_price",
+      "Column 'meter_sale_price' determines the target 'actual_worth' on these rows (product_or_ratio_of_inputs; signals: product_or_ratio_of_inputs). A model given it reproduce"
+    ],
+    [
+      "error",
       "possible_target_leakage",
       "log_worth",
-      "Column 'log_worth' may contain information about the target 'actual_worth' that would not be available at prediction time (signals: deterministic_mapping). This is a heur"
+      "Column 'log_worth' determines the target 'actual_worth' on these rows (monotone_function; signals: deterministic_mapping, strong_association, monotone_function). A model "
     ]
   ],
   "quality_counts": {
@@ -77,8 +95,9 @@
     "possible_outliers": 7,
     "zero_values": 5,
     "constant_column": 3,
-    "near_constant_column": 1,
-    "possible_target_leakage": 1
+    "possible_target_leakage": 3,
+    "possible_duplicates_behind_identifier": 1,
+    "near_constant_column": 1
   },
   "date_kind": "categorical",
   "cv": [
@@ -86,7 +105,7 @@
       "run": "English columns, defaults",
       "target": "log_worth",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 25.9,
+      "seconds": 23.7,
       "held_back": [
         "area_name_en"
       ],
@@ -109,7 +128,7 @@
       "run": "English columns, one-hot",
       "target": "log_worth",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 39.5,
+      "seconds": 32.7,
       "held_back": [],
       "transformed_features": 241,
       "feature_names_sample": [
@@ -130,7 +149,7 @@
       "run": "Arabic columns, one-hot",
       "target": "log_worth",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 43.0,
+      "seconds": 35.3,
       "held_back": [],
       "transformed_features": 241,
       "feature_names_sample": [
@@ -151,7 +170,7 @@
       "run": "Arabic columns and Arabic headers, one-hot",
       "target": "لوغاريتم_القيمة",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 41.9,
+      "seconds": 35.0,
       "held_back": [],
       "transformed_features": 241,
       "feature_names_sample": [
@@ -172,7 +191,7 @@
       "run": "raw price + meter_sale_price (product leak)",
       "target": "actual_worth",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 36.1,
+      "seconds": 29.8,
       "held_back": [],
       "transformed_features": 242,
       "feature_names_sample": [
@@ -181,7 +200,10 @@
         "no_of_parties_role_1",
         "no_of_parties_role_2"
       ],
-      "leakage_signals": [],
+      "leakage_signals": [
+        "('possible_target_leakage', 'meter_sale_price')",
+        "('possible_target_leakage', 'procedure_area')"
+      ],
       "mae": 154689.7696,
       "mae_std": 12521.9526,
       "mae_baseline": 2033069.1175,
@@ -193,7 +215,7 @@
       "run": "log price + meter_sale_price (product leak)",
       "target": "log_worth",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 40.3,
+      "seconds": 32.9,
       "held_back": [],
       "transformed_features": 242,
       "feature_names_sample": [

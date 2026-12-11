@@ -1,6 +1,10 @@
 {
   "rows": 32561,
-  "load_warnings": [],
+  "load_warnings": [
+    "Column 'workclass': 1836 cell(s) hold the text ?, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'occupation': 1843 cell(s) hold the text ?, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'native.country': 583 cell(s) hold the text ?, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing."
+  ],
   "question_mark_cells": {
     "workclass": 1836,
     "occupation": 1843,
@@ -10,6 +14,24 @@
   "education_pairs": 16,
   "education_levels": 16,
   "quality": [
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "workclass",
+      "Column 'workclass' has 1836 cell(s) (5.6% of rows) holding text that usually means a missing value ('?' x1836). Counted with the 0 empty cell(s), 1836 value(s) "
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "occupation",
+      "Column 'occupation' has 1843 cell(s) (5.7% of rows) holding text that usually means a missing value ('?' x1843). Counted with the 0 empty cell(s), 1843 value(s)"
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "native.country",
+      "Column 'native.country' has 583 cell(s) (1.8% of rows) holding text that usually means a missing value ('?' x583). Counted with the 0 empty cell(s), 583 value(s"
+    ],
     [
       "warning",
       "duplicate_rows",
@@ -33,7 +55,7 @@
     {
       "run": "all columns",
       "model": "logistic_regression",
-      "seconds": 22.9,
+      "seconds": 20.4,
       "f1": 0.6621,
       "f1_std": 0.0125,
       "f1_baseline": 0.0,
@@ -48,14 +70,14 @@
       "precision_baseline": 0.0,
       "duplicates_across_folds": 37,
       "caveats": [
-        "Leakage signals: 37 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "37 evaluation row(s) are exact copies of a training row (24 of 32561 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ]
     },
     {
       "run": "all columns",
       "model": "hist_gradient_boosting_classifier",
-      "seconds": 34.5,
+      "seconds": 28.2,
       "f1": 0.7128,
       "f1_std": 0.0067,
       "f1_baseline": 0.0,
@@ -70,14 +92,14 @@
       "precision_baseline": 0.0,
       "duplicates_across_folds": 37,
       "caveats": [
-        "Leakage signals: 37 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "37 evaluation row(s) are exact copies of a training row (24 of 32561 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ]
     },
     {
       "run": "sex and race removed",
       "model": "hist_gradient_boosting_classifier",
-      "seconds": 28.2,
+      "seconds": 22.5,
       "f1": 0.712,
       "f1_std": 0.0092,
       "f1_baseline": 0.0,
@@ -92,7 +114,7 @@
       "precision_baseline": 0.0,
       "duplicates_across_folds": 37,
       "caveats": [
-        "Leakage signals: 37 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "37 evaluation row(s) are exact copies of a training row (24 of 32561 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ]
     }
@@ -272,6 +294,7 @@
         ],
         "summary": "Across 2 value(s) of 'sex' (9768 rows, positive = '>50K'): selection-rate gap 0.171 (ratio 0.336), true-positive-rate gap 0.031, false-positive-rate gap 0.054.",
         "caveats": [
+          "The model does not read 'sex', but its input(s) 'relationship' (V 0.64) are strongly associated with it (Cramer's V >= 0.5): the model can carry the attribute through them, so leaving the attribute out does not by itself remove the gaps.",
           "The selection-rate ratio 0.34 is under 0.8 (the 'four-fifths rule', a rule of thumb from US employment guidance, not a statistical test).",
           "Groups are the values of 'sex' exactly as supplied; the library infers no sensitive attribute and no cause.",
           "The metrics can conflict: when base rates differ between groups, equal selection rates and equal error rates cannot all hold at once. Which one matters is a decision for the people accountable for the model, not a library default.",

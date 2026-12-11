@@ -1,0 +1,13 @@
+{
+  "warnings": [
+    "partial_last_period:2018-08:coverage=0.066"
+  ],
+  "partial_edge_periods": null,
+  "last_row": [
+    {
+      "period": "2018-08",
+      "mwh": 1927258.0,
+      "hours": 49
+    }
+  ]
+}

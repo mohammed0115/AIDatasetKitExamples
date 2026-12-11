@@ -1,0 +1,47 @@
+{
+  "load_warnings_with_question_mark": [
+    "Column 'workclass': 1836 cell(s) hold the text ?, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'occupation': 1843 cell(s) hold the text ?, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'native.country': 583 cell(s) hold the text ?, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing."
+  ],
+  "marker_findings": [
+    [
+      "workclass",
+      {
+        "?": 1836
+      },
+      1836
+    ],
+    [
+      "occupation",
+      {
+        "?": 1843
+      },
+      1843
+    ],
+    [
+      "native.country",
+      {
+        "?": 583
+      },
+      583
+    ]
+  ],
+  "sex": {
+    "demographic_parity_difference": 0.1708,
+    "proxy_columns": [
+      [
+        "relationship",
+        0.6389860423170084
+      ]
+    ],
+    "first_caveat": "The model does not read 'sex', but its input(s) 'relationship' (V 0.64) are strongly associated with it (Cramer's V >= 0.5): the model can carry the attribute through them, so leaving the attribute out does not by itself remove the gaps.",
+    "first_step": "Compare the gaps with and without ['relationship']; dropping a proxy can cost accuracy, and that trade-off is a decision for the people accountable for the model."
+  },
+  "race": {
+    "demographic_parity_difference": 0.1677,
+    "proxy_columns": [],
+    "first_caveat": "The selection-rate ratio 0.28 is under 0.8 (the 'four-fifths rule', a rule of thumb from US employment guidance, not a statistical test).",
+    "first_step": "Collect more rows for small groups before drawing conclusions."
+  }
+}

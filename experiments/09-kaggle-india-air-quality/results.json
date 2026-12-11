@@ -124,10 +124,10 @@
       "The rarest class 'Severe' has 1338 row(s) (5.4%), 0.152 times the 8829 row(s) of the largest class, below the configured minority-to-majority ratio of 0.2."
     ],
     [
-      "warning",
+      "error",
       "possible_target_leakage",
       "AQI",
-      "Column 'AQI' may contain information about the target 'AQI_Bucket' that would not be available at prediction time (signals: deterministic_mapping). This is a heuristic and needs re"
+      "Column 'AQI' determines the target 'AQI_Bucket' on these rows (deterministic_mapping; signals: deterministic_mapping). A model given it reproduces the target instead of predicting "
     ]
   ],
   "cv": [
@@ -139,7 +139,7 @@
       "run": "labelled rows, pollutants + City, auto folds",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "stratified",
-      "seconds": 29.8,
+      "seconds": 20.9,
       "f1": 0.7864,
       "f1_std": 0.0064,
       "f1_baseline": 0.0874,
@@ -148,12 +148,11 @@
       "accuracy_baseline": 0.3553,
       "leakage_signals": [],
       "caveats": [
-        "The rarest class is 5.4% of the rows (1338 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
-        "Leakage signals: 27 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "The rarest class is 5.38% of the rows (1338 rows), 0.152 times the largest class (below 0.2). Accuracy rewards ignoring it; read f1, precision and recall.",
+        "27 evaluation row(s) are exact copies of a training row (17 of 24850 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "warnings": [
-        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 6 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently.",
         "27 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
       ]
     },
@@ -161,7 +160,7 @@
       "run": "same, with AQI kept (deterministic leak)",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "stratified",
-      "seconds": 20.8,
+      "seconds": 15.4,
       "f1": 0.9949,
       "f1_std": 0.0027,
       "f1_baseline": 0.0874,
@@ -172,24 +171,19 @@
         "('possible_target_leakage', 'AQI')"
       ],
       "caveats": [
-        "The rarest class is 5.4% of the rows (1338 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
-        "Leakage signals: 0 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "Column(s) ['AQI'] determine the target (an error-level leakage finding: an exact copy, a deterministic mapping or a product/ratio of inputs). The scores measure that leak, not the model; do not report them.",
+        "The rarest class is 5.38% of the rows (1338 rows), 0.152 times the largest class (below 0.2). Accuracy rewards ignoring it; read f1, precision and recall.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "warnings": [
-        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 6 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently.",
-        "Possible target leakage (possible_target_leakage) in column 'AQI'."
+        "Target leakage: column 'AQI' determines the target (error-level finding); the scores measure the leak."
       ]
     },
     {
       "run": "labelled rows, time-ordered folds on Date",
-      "error": "CrossValidationError: time_column='Date' has dtype str, which has no reliable time order. Convert it first (pandas.to_datetime for dates, or a numeric period index)."
-    },
-    {
-      "run": "labelled rows, time-ordered folds on Date (converted with pandas.to_datetime)",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "time_series",
-      "seconds": 24.8,
+      "seconds": 23.4,
       "f1": 0.661,
       "f1_std": 0.0859,
       "f1_baseline": 0.0871,
@@ -199,13 +193,35 @@
       "leakage_signals": [],
       "caveats": [
         "The f1 scores vary a lot between folds (std 0.0859 around a mean of 0.661, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
-        "The rarest class is 5.4% of the rows (1338 rows), below 10%. Accuracy rewards ignoring it; read f1, precision and recall, and keep the folds stratified.",
+        "The rarest class is 5.38% of the rows (1338 rows), 0.152 times the largest class (below 0.2). Accuracy rewards ignoring it; read f1, precision and recall.",
         "Folds follow time order on 'Date': each fold trains on the past and is scored on the period right after it. Early folds learn from less data, and a change in behaviour after the last period is not covered by any fold.",
-        "Leakage signals: 14 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "14 evaluation row(s) are exact copies of a training row (17 of 24850 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "warnings": [
-        "roc_auc was unavailable in 5 of 5 folds: ROC-AUC over 6 classes needs an explicit one-vs-rest or one-vs-one policy, and every class present in the evaluation rows. This version publishes no such policy rather than picking one silently.",
+        "14 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
+      ]
+    },
+    {
+      "run": "labelled rows, time-ordered folds on Date (converted with pandas.to_datetime)",
+      "model": "hist_gradient_boosting_classifier",
+      "strategy": "time_series",
+      "seconds": 33.0,
+      "f1": 0.661,
+      "f1_std": 0.0859,
+      "f1_baseline": 0.0871,
+      "accuracy": 0.7326,
+      "accuracy_std": 0.068,
+      "accuracy_baseline": 0.355,
+      "leakage_signals": [],
+      "caveats": [
+        "The f1 scores vary a lot between folds (std 0.0859 around a mean of 0.661, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
+        "The rarest class is 5.38% of the rows (1338 rows), 0.152 times the largest class (below 0.2). Accuracy rewards ignoring it; read f1, precision and recall.",
+        "Folds follow time order on 'Date': each fold trains on the past and is scored on the period right after it. Early folds learn from less data, and a change in behaviour after the last period is not covered by any fold.",
+        "14 evaluation row(s) are exact copies of a training row (17 of 24850 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
+        "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+      ],
+      "warnings": [
         "14 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
       ]
     }

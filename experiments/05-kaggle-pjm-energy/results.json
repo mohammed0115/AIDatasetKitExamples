@@ -9,7 +9,9 @@
   "raw_hourly_last_year_fit_forecast": "ForecastingError: frequency must be one of ['day', 'month', 'quarter', 'week', 'year'] or None, got 'hour'.",
   "monthly_default": {
     "periods": 200,
-    "warnings": [],
+    "warnings": [
+      "partial_last_period:2018-08:coverage=0.066"
+    ],
     "last_row": [
       {
         "period": "2018-08",
@@ -41,7 +43,7 @@
   "monthly_backtests": [
     {
       "run": "monthly closed: ETS(A,A,A)",
-      "seconds": 9.9,
+      "seconds": 6.6,
       "summary": "Over 46 rolling origins (horizon 3, expanding window), ETS(A,A,A) scored MASE 0.937 against 1.858 for the naive forecast, 1.010 for the seasonal-naive forecast. It does not beat every available baseline beyond noise.",
       "caveats": [
         "ETS(A,A,A) beats the naive forecast beyond noise (MASE 0.937 vs 1.858; the 95% interval of the per-origin improvement, 0.726 to 1.13, is above zero).",
@@ -82,7 +84,7 @@
     },
     {
       "run": "monthly closed: ETS(A,Ad,M)",
-      "seconds": 15.1,
+      "seconds": 9.0,
       "summary": "Over 46 rolling origins (horizon 3, expanding window), ETS(A,Ad,M) scored MASE 0.884 against 1.858 for the naive forecast, 1.010 for the seasonal-naive forecast. It does not beat every available baseline beyond noise.",
       "caveats": [
         "ETS(A,Ad,M) beats the naive forecast beyond noise (MASE 0.884 vs 1.858; the 95% interval of the per-origin improvement, 0.795 to 1.15, is above zero).",
@@ -128,7 +130,7 @@
     },
     {
       "run": "monthly closed: SARIMA(1,0,0)(0,1,1)",
-      "seconds": 43.0,
+      "seconds": 26.1,
       "summary": "Over 46 rolling origins (horizon 3, expanding window), ARIMA(1,0,0)(0,1,1) scored MASE 0.987 against 1.858 for the naive forecast, 1.010 for the seasonal-naive forecast. It does not beat every available baseline beyond noise.",
       "caveats": [
         "ARIMA(1,0,0)(0,1,1) beats the naive forecast beyond noise (MASE 0.987 vs 1.858; the 95% interval of the per-origin improvement, 0.674 to 1.08, is above zero).",
@@ -172,7 +174,7 @@
     },
     {
       "run": "monthly default (partial last month kept): ETS(A,A,A)",
-      "seconds": 9.3,
+      "seconds": 5.8,
       "summary": "Over 46 rolling origins (horizon 3, expanding window), ETS(A,A,A) scored MASE 0.937 against 1.858 for the naive forecast, 1.010 for the seasonal-naive forecast. It does not beat every available baseline beyond noise.",
       "caveats": [
         "ETS(A,A,A) beats the naive forecast beyond noise (MASE 0.937 vs 1.858; the 95% interval of the per-origin improvement, 0.726 to 1.13, is above zero).",
@@ -284,7 +286,7 @@
   "daily_backtests": [
     {
       "run": "daily: ETS(A,N,A) s=7",
-      "seconds": 5.0,
+      "seconds": 2.8,
       "summary": "Over 26 rolling origins (horizon 7, expanding window), ETS(A,N,A) scored MASE 0.804 against 0.856 for the naive forecast, 1.095 for the seasonal-naive forecast. It does not beat every available baseline beyond noise.",
       "caveats": [
         "ETS(A,N,A) does not beat the naive forecast beyond noise (MASE 0.804 vs 0.856; the 95% interval of the per-origin improvement, -0.0842 to 0.187, contains zero).",

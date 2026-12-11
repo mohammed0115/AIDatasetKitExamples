@@ -108,7 +108,7 @@
     {
       "run": "ridge, defaults",
       "model": "ridge_regression",
-      "seconds": 37.6,
+      "seconds": 23.2,
       "mae": 2965.123,
       "mae_std": 29.822,
       "mae_baseline": 7096.8,
@@ -125,17 +125,19 @@
       "transformed_feature_count": 24,
       "duplicates_across_folds": 2092,
       "caveats": [
-        "Leakage signals: 2092 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "1 of 10 input column(s) were not used by the model: 'model' (high_cardinality).",
+        "2092 evaluation row(s) are exact copies of a training row (1475 of 99187 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "warnings": [
-        "2092 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
+        "2092 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic.",
+        "Column 'model' was not used by the model (high_cardinality)."
       ]
     },
     {
       "run": "hgb, defaults",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 32.5,
+      "seconds": 32.6,
       "mae": 1655.094,
       "mae_std": 19.161,
       "mae_baseline": 7096.8,
@@ -152,17 +154,19 @@
       "transformed_feature_count": 24,
       "duplicates_across_folds": 2092,
       "caveats": [
-        "Leakage signals: 2092 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "1 of 10 input column(s) were not used by the model: 'model' (high_cardinality).",
+        "2092 evaluation row(s) are exact copies of a training row (1475 of 99187 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "warnings": [
-        "2092 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic."
+        "2092 evaluation row(s) across all folds have an exact copy (same features and target) in their training fold; those scores are optimistic.",
+        "Column 'model' was not used by the model (high_cardinality)."
       ]
     },
     {
       "run": "hgb, model one-hot",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 62.7,
+      "seconds": 71.4,
       "mae": 1432.396,
       "mae_std": 19.876,
       "mae_baseline": 7096.8,
@@ -177,7 +181,7 @@
       "transformed_feature_count": 216,
       "duplicates_across_folds": 2092,
       "caveats": [
-        "Leakage signals: 2092 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "2092 evaluation row(s) are exact copies of a training row (1475 of 99187 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "warnings": [
@@ -187,7 +191,7 @@
     {
       "run": "own estimator: log-target hgb, model one-hot",
       "model": "external_TransformedTargetRegressor",
-      "seconds": 64.9,
+      "seconds": 81.2,
       "mae": 1436.048,
       "mae_std": 21.773,
       "mae_baseline": 7096.8,
@@ -202,7 +206,7 @@
       "transformed_feature_count": 216,
       "duplicates_across_folds": 2092,
       "caveats": [
-        "Leakage signals: 2092 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "2092 evaluation row(s) are exact copies of a training row (1475 of 99187 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "warnings": [

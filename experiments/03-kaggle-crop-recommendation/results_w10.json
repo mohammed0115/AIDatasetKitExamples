@@ -1,0 +1,14 @@
+{
+  "reasons": [
+    "Classification with 22 classes; the smallest has 100 rows (4.5%): stratify so every fold keeps the class proportions."
+  ],
+  "caveats": [
+    "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
+  ],
+  "next_steps": [
+    "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
+    "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
+  ],
+  "imbalance_advice": false,
+  "f1": 0.9707
+}

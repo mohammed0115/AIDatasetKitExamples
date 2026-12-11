@@ -1,0 +1,11 @@
+{
+  "copies_except_id": 182,
+  "findings": [
+    [
+      "warning",
+      "possible_duplicates_behind_identifier",
+      null,
+      "182 row(s) (8.1%) repeat an earlier row in every column except the identifier(s) ['ID'] (358 rows involved). The identifier makes them look unique; they may be the same record entered twice."
+    ]
+  ]
+}

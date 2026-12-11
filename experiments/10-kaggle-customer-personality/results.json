@@ -26,6 +26,11 @@
     ],
     [
       "warning",
+      "possible_duplicates_behind_identifier",
+      null
+    ],
+    [
+      "warning",
       "constant_column",
       "Z_CostContact"
     ],
@@ -236,7 +241,7 @@
         "davies_bouldin": 1.8227,
         "calinski_harabasz": 588.1906
       },
-      "seconds": 0.81,
+      "seconds": 0.72,
       "features_used": 29,
       "excluded": [
         "Z_CostContact",
@@ -301,7 +306,7 @@
         "davies_bouldin": 2.2173,
         "calinski_harabasz": 421.6257
       },
-      "seconds": 0.74,
+      "seconds": 0.69,
       "features_used": 29,
       "excluded": [
         "Z_CostContact",
@@ -367,7 +372,7 @@
         "davies_bouldin": 2.1528,
         "calinski_harabasz": 351.6622
       },
-      "seconds": 0.95,
+      "seconds": 0.71,
       "features_used": 29,
       "excluded": [
         "Z_CostContact",
@@ -434,7 +439,7 @@
         "davies_bouldin": 1.8626,
         "calinski_harabasz": 313.8209
       },
-      "seconds": 0.84,
+      "seconds": 0.79,
       "features_used": 29,
       "excluded": [
         "Z_CostContact",
@@ -502,7 +507,7 @@
         "davies_bouldin": 2.0934,
         "calinski_harabasz": 278.4668
       },
-      "seconds": 0.77,
+      "seconds": 0.82,
       "features_used": 29,
       "excluded": [
         "Z_CostContact",
@@ -566,7 +571,7 @@
         "davies_bouldin": 1.4065,
         "calinski_harabasz": 1011.0779
       },
-      "seconds": 0.42,
+      "seconds": 0.31,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -597,7 +602,7 @@
         "davies_bouldin": 1.5112,
         "calinski_harabasz": 791.6432
       },
-      "seconds": 0.87,
+      "seconds": 0.33,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -629,7 +634,7 @@
         "davies_bouldin": 1.586,
         "calinski_harabasz": 694.3566
       },
-      "seconds": 1.36,
+      "seconds": 0.31,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -662,7 +667,7 @@
         "davies_bouldin": 1.6103,
         "calinski_harabasz": 602.838
       },
-      "seconds": 1.51,
+      "seconds": 0.28,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -696,7 +701,7 @@
         "davies_bouldin": 1.6373,
         "calinski_harabasz": 544.5692
       },
-      "seconds": 0.95,
+      "seconds": 0.36,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -745,7 +750,7 @@
         "davies_bouldin": 1.1375,
         "calinski_harabasz": 145.4021
       },
-      "seconds": 0.31,
+      "seconds": 0.2,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -777,7 +782,7 @@
         "davies_bouldin": 1.5836,
         "calinski_harabasz": 595.9211
       },
-      "seconds": 0.65,
+      "seconds": 0.45,
       "features_used": 8,
       "excluded": [],
       "held_back": [],

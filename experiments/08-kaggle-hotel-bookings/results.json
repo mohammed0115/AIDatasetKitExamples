@@ -18,6 +18,30 @@
   "quality": [
     [
       "warning",
+      "possible_missing_value_markers",
+      "children",
+      "Column 'children' has 4 cell(s) (0.0% of rows) holding text that usually means a missing value ('NA' x4). Counted with the 0 empty cell(s), 4 value(s) (0.0%) are probably missing."
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "country",
+      "Column 'country' has 488 cell(s) (0.4% of rows) holding text that usually means a missing value ('NULL' x488). Counted with the 0 empty cell(s), 488 value(s) (0.4%) are probably missing."
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "agent",
+      "Column 'agent' has 16340 cell(s) (13.7% of rows) holding text that usually means a missing value ('NULL' x16340). Counted with the 0 empty cell(s), 16340 value(s) (13.7%) are probably missing."
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "company",
+      "Column 'company' has 112593 cell(s) (94.3% of rows) holding text that usually means a missing value ('NULL' x112593). Counted with the 0 empty cell(s), 112593 value(s) (94.3%) are probably missing."
+    ],
+    [
+      "warning",
       "duplicate_rows",
       null,
       "31981 row(s) repeat an earlier row (26.8% of the dataset)."
@@ -38,7 +62,13 @@
       "warning",
       "possible_numeric_stored_as_text",
       "agent",
-      "Column 'agent' is stored as text but 90.4% of the inspected values parse as numbers."
+      "Column 'agent' is stored as text but 100.0% of the inspected values parse as numbers."
+    ],
+    [
+      "warning",
+      "possible_numeric_stored_as_text",
+      "company",
+      "Column 'company' is stored as text but 100.0% of the inspected values parse as numbers."
     ],
     [
       "info",
@@ -53,17 +83,23 @@
       "Column 'status_days_before_arrival' contains 74460 negative value(s)."
     ],
     [
-      "warning",
+      "error",
       "possible_target_leakage",
       "reservation_status",
-      "Column 'reservation_status' may contain information about the target 'is_canceled' that would not be available at prediction time (signals: deterministic_mapping). This is a heuristic and needs review"
+      "Column 'reservation_status' determines the target 'is_canceled' on these rows (deterministic_mapping; signals: deterministic_mapping). A model given it reproduces the target instead of predicting it, "
+    ],
+    [
+      "warning",
+      "possible_target_leakage",
+      "status_days_before_arrival",
+      "Column 'status_days_before_arrival' may contain information about the target 'is_canceled' that would not be available at prediction time (signals: near_perfect_separation). This is a heuristic and ne"
     ]
   ],
   "cv": [
     {
       "run": "all published columns",
       "strategy": "stratified",
-      "seconds": 108.0,
+      "seconds": 111.8,
       "leakage_signals": [
         "('possible_target_leakage', 'reservation_status')"
       ],
@@ -71,8 +107,6 @@
       "held_back": [
         "children",
         "country",
-        "agent",
-        "company",
         "reservation_status_date"
       ],
       "f1": 1.0,
@@ -82,12 +116,16 @@
       "roc_auc_std": 0.0,
       "roc_auc_baseline": 0.5,
       "caveats": [
-        "Leakage signals: 38073 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "Column(s) ['reservation_status'] determine the target (an error-level leakage finding: an exact copy, a deterministic mapping or a product/ratio of inputs). The scores measure that leak, not the model; do not report them.",
+        "3 of 31 input column(s) were not used by the model: 'children' (categorical_type_collision), 'country' (high_cardinality), 'reservation_status_date' (high_cardinality). Text column(s) ['agent', 'company'] were converted to numbers because nearly every value parses; the values that do not parse became missing.",
+        "Date-like column(s) ['reservation_status_date', 'arrival_date (split over year/month columns)'] were not used to order the folds; if the rows are a sequence in time, these shuffled scores are optimistic. Pass time_column= to validate forward in time.",
+        "38073 evaluation row(s) are exact copies of a training row (31994 of 119390 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "next_steps": [
-        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
-        "Check whether ['reservation_status'] are known only after the target; drop them if so.",
+        "Drop ['reservation_status'] (they determine the target) and run again; only that score estimates the model.",
+        "Run again on frame.drop_duplicates() (or keep copies together with strategy='group' on a record id) and compare: the gap between the two scores is what the copies were worth.",
+        "['country', 'reservation_status_date'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -95,28 +133,29 @@
     {
       "run": "without reservation_status",
       "strategy": "stratified",
-      "seconds": 106.1,
+      "seconds": 125.3,
       "leakage_signals": [],
       "duplicates_across_folds": 38076,
       "held_back": [
         "children",
         "country",
-        "agent",
-        "company",
         "reservation_status_date"
       ],
-      "f1": 0.7647,
-      "f1_std": 0.0041,
+      "f1": 0.7759,
+      "f1_std": 0.0048,
       "f1_baseline": 0.0,
-      "roc_auc": 0.9126,
-      "roc_auc_std": 0.0021,
+      "roc_auc": 0.9177,
+      "roc_auc_std": 0.0015,
       "roc_auc_baseline": 0.5,
       "caveats": [
-        "Leakage signals: 38076 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "3 of 30 input column(s) were not used by the model: 'children' (categorical_type_collision), 'country' (high_cardinality), 'reservation_status_date' (high_cardinality). Text column(s) ['agent', 'company'] were converted to numbers because nearly every value parses; the values that do not parse became missing.",
+        "Date-like column(s) ['reservation_status_date', 'arrival_date (split over year/month columns)'] were not used to order the folds; if the rows are a sequence in time, these shuffled scores are optimistic. Pass time_column= to validate forward in time.",
+        "38076 evaluation row(s) are exact copies of a training row (31996 of 119390 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "next_steps": [
-        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Run again on frame.drop_duplicates() (or keep copies together with strategy='group' on a record id) and compare: the gap between the two scores is what the copies were worth.",
+        "['country', 'reservation_status_date'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -124,14 +163,14 @@
     {
       "run": "+ status_days_before_arrival (from reservation_status_date)",
       "strategy": "stratified",
-      "seconds": 92.5,
-      "leakage_signals": [],
+      "seconds": 93.2,
+      "leakage_signals": [
+        "('possible_target_leakage', 'status_days_before_arrival')"
+      ],
       "duplicates_across_folds": 39065,
       "held_back": [
         "children",
-        "country",
-        "agent",
-        "company"
+        "country"
       ],
       "f1": 0.9995,
       "f1_std": 0.0002,
@@ -140,11 +179,15 @@
       "roc_auc_std": 0.0,
       "roc_auc_baseline": 0.5,
       "caveats": [
-        "Leakage signals: 39065 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "2 of 29 input column(s) were not used by the model: 'children' (categorical_type_collision), 'country' (high_cardinality). Text column(s) ['agent', 'company'] were converted to numbers because nearly every value parses; the values that do not parse became missing.",
+        "Date-like column(s) ['arrival_date (split over year/month columns)'] were not used to order the folds; if the rows are a sequence in time, these shuffled scores are optimistic. Pass time_column= to validate forward in time.",
+        "39065 evaluation row(s) are exact copies of a training row (32981 of 119390 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic. 1 column(s) flagged as possible target leakage (['status_days_before_arrival']); the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "next_steps": [
-        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Run again on frame.drop_duplicates() (or keep copies together with strategy='group' on a record id) and compare: the gap between the two scores is what the copies were worth.",
+        "Check whether ['status_days_before_arrival'] are known only after the target; drop them if so.",
+        "['country'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -152,27 +195,28 @@
     {
       "run": "+ room_changed (assigned != reserved)",
       "strategy": "stratified",
-      "seconds": 101.3,
+      "seconds": 105.4,
       "leakage_signals": [],
       "duplicates_across_folds": 38614,
       "held_back": [
         "children",
-        "country",
-        "agent",
-        "company"
+        "country"
       ],
-      "f1": 0.768,
-      "f1_std": 0.0047,
+      "f1": 0.7784,
+      "f1_std": 0.0043,
       "f1_baseline": 0.0,
-      "roc_auc": 0.9143,
-      "roc_auc_std": 0.0022,
+      "roc_auc": 0.9199,
+      "roc_auc_std": 0.0015,
       "roc_auc_baseline": 0.5,
       "caveats": [
-        "Leakage signals: 38614 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "2 of 29 input column(s) were not used by the model: 'children' (categorical_type_collision), 'country' (high_cardinality). Text column(s) ['agent', 'company'] were converted to numbers because nearly every value parses; the values that do not parse became missing.",
+        "Date-like column(s) ['arrival_date (split over year/month columns)'] were not used to order the folds; if the rows are a sequence in time, these shuffled scores are optimistic. Pass time_column= to validate forward in time.",
+        "38614 evaluation row(s) are exact copies of a training row (32518 of 119390 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "next_steps": [
-        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Run again on frame.drop_duplicates() (or keep copies together with strategy='group' on a record id) and compare: the gap between the two scores is what the copies were worth.",
+        "['country'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -180,27 +224,28 @@
     {
       "run": "booking-time columns only (shuffled folds)",
       "strategy": "stratified",
-      "seconds": 128.4,
+      "seconds": 105.4,
       "leakage_signals": [],
       "duplicates_across_folds": 39320,
       "held_back": [
         "children",
-        "country",
-        "agent",
-        "company"
+        "country"
       ],
-      "f1": 0.7556,
-      "f1_std": 0.0037,
+      "f1": 0.7684,
+      "f1_std": 0.0041,
       "f1_baseline": 0.0,
-      "roc_auc": 0.906,
-      "roc_auc_std": 0.002,
+      "roc_auc": 0.9127,
+      "roc_auc_std": 0.0011,
       "roc_auc_baseline": 0.5,
       "caveats": [
-        "Leakage signals: 39320 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "2 of 28 input column(s) were not used by the model: 'children' (categorical_type_collision), 'country' (high_cardinality). Text column(s) ['agent', 'company'] were converted to numbers because nearly every value parses; the values that do not parse became missing.",
+        "Date-like column(s) ['arrival_date (split over year/month columns)'] were not used to order the folds; if the rows are a sequence in time, these shuffled scores are optimistic. Pass time_column= to validate forward in time.",
+        "39320 evaluation row(s) are exact copies of a training row (33241 of 119390 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "next_steps": [
-        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Run again on frame.drop_duplicates() (or keep copies together with strategy='group' on a record id) and compare: the gap between the two scores is what the copies were worth.",
+        "['country'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -208,27 +253,28 @@
     {
       "run": "booking-time columns only, deduplicated (shuffled folds)",
       "strategy": "stratified",
-      "seconds": 103.9,
+      "seconds": 73.7,
       "leakage_signals": [],
       "duplicates_across_folds": 26,
       "held_back": [
         "children",
-        "country",
-        "agent",
-        "company"
+        "country"
       ],
-      "f1": 0.5956,
-      "f1_std": 0.0092,
+      "f1": 0.6144,
+      "f1_std": 0.0081,
       "f1_baseline": 0.0,
-      "roc_auc": 0.8482,
-      "roc_auc_std": 0.0041,
+      "roc_auc": 0.8588,
+      "roc_auc_std": 0.0029,
       "roc_auc_baseline": 0.5,
       "caveats": [
-        "Leakage signals: 26 evaluation row(s) duplicated in training, 0 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "2 of 28 input column(s) were not used by the model: 'children' (categorical_type_collision), 'country' (high_cardinality). Text column(s) ['agent', 'company'] were converted to numbers because nearly every value parses; the values that do not parse became missing.",
+        "Date-like column(s) ['arrival_date (split over year/month columns)'] were not used to order the folds; if the rows are a sequence in time, these shuffled scores are optimistic. Pass time_column= to validate forward in time.",
+        "26 evaluation row(s) are exact copies of a training row (16 of 86165 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "next_steps": [
-        "Remove exact duplicate rows, or keep copies together with strategy='group', and run again.",
+        "Run again on frame.drop_duplicates() (or keep copies together with strategy='group' on a record id) and compare: the gap between the two scores is what the copies were worth.",
+        "['country'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -236,26 +282,26 @@
     {
       "run": "booking-time columns only, time-ordered folds on arrival date",
       "strategy": "time_series",
-      "seconds": 106.1,
+      "seconds": 59.4,
       "leakage_signals": [],
       "duplicates_across_folds": 0,
       "held_back": [
         "children",
-        "country",
-        "agent",
-        "company"
+        "country"
       ],
-      "f1": 0.668,
-      "f1_std": 0.0356,
+      "f1": 0.6736,
+      "f1_std": 0.0271,
       "f1_baseline": 0.0,
-      "roc_auc": 0.8467,
-      "roc_auc_std": 0.0121,
+      "roc_auc": 0.8553,
+      "roc_auc_std": 0.0116,
       "roc_auc_baseline": 0.5,
       "caveats": [
+        "3 of 28 input column(s) were not used by the model: 'arrival_date_year' (constant_feature), 'children' (categorical_type_collision), 'country' (high_cardinality). Text column(s) ['agent', 'company'] were converted to numbers because nearly every value parses; the values that do not parse became missing.",
         "Folds follow time order on 'arrival': each fold trains on the past and is scored on the period right after it. Early folds learn from less data, and a change in behaviour after the last period is not covered by any fold.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "next_steps": [
+        "['country'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]

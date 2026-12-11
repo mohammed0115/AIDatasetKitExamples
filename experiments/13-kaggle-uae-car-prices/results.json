@@ -16,12 +16,14 @@
   "load_warnings": [
     "Column 'Origin Country': 5 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
     "Column 'Additional Type': 1 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
-    "Column 'Weight': 59 cell(s) hold the text NA, n/a, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
-    "Column 'Power (hp)': 1 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
-    "Column 'Torque (Nm)': 1 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
-    "Column 'Fuel Econ (L/100km)': 12 cell(s) hold the text NA, n/a, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
-    "Column 'Fuel Econ (km/L)': 12 cell(s) hold the text NA, n/a, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
-    "Column 'Performance 0-100 kph (sec)': 3 cell(s) hold the text NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing."
+    "Column 'Weight': 71 cell(s) hold the text -, NA, n/a, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Gear box': 1 cell(s) hold the text -, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Power (hp)': 3 cell(s) hold the text -, NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Torque (Nm)': 4 cell(s) hold the text -, NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Fuel Econ (L/100km)': 61 cell(s) hold the text -, NA, n/a, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Fuel Econ (km/L)': 61 cell(s) hold the text -, NA, n/a, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Performance 0-100 kph (sec)': 19 cell(s) hold the text -, NA, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing.",
+    "Column 'Top speed (kph)': 1 cell(s) hold the text -, which some tools read as a missing value. Only empty cells are missing here, so it was kept as text; pass LoadOptions(na_values=(...)) to read it as missing."
   ],
   "plain_number_share": {
     "Weight": 0.3308,
@@ -52,6 +54,48 @@
     ],
     [
       "warning",
+      "possible_missing_value_markers",
+      "Origin Country",
+      "Column 'Origin Country' has 5 cell(s) (0.1% of rows) holding text that usually means a missing value ('NA' x5). Counted with the 0 empty cell(s), 5 value(s) (0.1%) are probably missing."
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "Additional Type",
+      "Column 'Additional Type' has 1 cell(s) (0.0% of rows) holding text that usually means a missing value ('NA' x1). Counted with the 0 empty cell(s), 1 value(s) (0.0%) are probably missing."
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "Weight",
+      "Column 'Weight' has 63 cell(s) (0.8% of rows) holding text that usually means a missing value ('NA' x40, 'n/a' x16, '-' x7). Counted with the 0 empty cell(s), 63 value(s) (0.8%) are probably missing."
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "Torque (Nm)",
+      "Column 'Torque (Nm)' has 1 cell(s) (0.0% of rows) holding text that usually means a missing value ('-' x1). Counted with the 0 empty cell(s), 1 value(s) (0.0%) are probably missing."
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "Fuel Econ (L/100km)",
+      "Column 'Fuel Econ (L/100km)' has 52 cell(s) (0.7% of rows) holding text that usually means a missing value ('-' x43, 'NA' x6, 'n/a' x3). Counted with the 0 empty cell(s), 52 value(s) (0.7%) are probab"
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "Fuel Econ (km/L)",
+      "Column 'Fuel Econ (km/L)' has 52 cell(s) (0.7% of rows) holding text that usually means a missing value ('-' x43, 'NA' x6, 'n/a' x3). Counted with the 0 empty cell(s), 52 value(s) (0.7%) are probably "
+    ],
+    [
+      "warning",
+      "possible_missing_value_markers",
+      "Performance 0-100 kph (sec)",
+      "Column 'Performance 0-100 kph (sec)' has 12 cell(s) (0.2% of rows) holding text that usually means a missing value ('-' x12). Counted with the 0 empty cell(s), 12 value(s) (0.2%) are probably missing."
+    ],
+    [
+      "warning",
       "constant_column",
       "Sale Country",
       "Column 'Sale Country' holds the single value 'uae' in every non-missing row, so it carries no information."
@@ -66,13 +110,13 @@
       "warning",
       "possible_numeric_stored_as_text",
       "Torque (Nm)",
-      "Column 'Torque (Nm)' is stored as text but 99.9% of the inspected values parse as numbers."
+      "Column 'Torque (Nm)' is stored as text but 100.0% of the inspected values parse as numbers."
     ],
     [
       "warning",
       "possible_numeric_stored_as_text",
       "Fuel Econ (km/L)",
-      "Column 'Fuel Econ (km/L)' is stored as text but 99.5% of the inspected values parse as numbers."
+      "Column 'Fuel Econ (km/L)' is stored as text but 100.0% of the inspected values parse as numbers."
     ],
     [
       "info",
@@ -102,7 +146,7 @@
       "warning",
       "possible_target_leakage",
       "price_aed_high",
-      "Column 'price_aed_high' may contain information about the target 'price_aed' that would not be available at prediction time (signals: extreme_association, name_contains_target). This is a heuristic an"
+      "Column 'price_aed_high' may contain information about the target 'price_aed' that would not be available at prediction time (signals: extreme_association, strong_association, name_contains_target). Th"
     ]
   ],
   "high_cardinality_columns": [
@@ -127,35 +171,45 @@
     {
       "run": "A: as loaded, defaults",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 7.9,
+      "seconds": 7.6,
       "features_in": 13,
-      "features_used": 2,
+      "features_used": 5,
       "held_back": [
         "Manufacturer",
         "Body Type",
         "Additional Type",
         "Gear box",
         "Weight",
-        "Power (hp)",
-        "Torque (Nm)",
         "Fuel Econ (L/100km)",
-        "Fuel Econ (km/L)",
         "Performance 0-100 kph (sec)",
         "Top speed (kph)"
       ],
       "excluded": [],
       "leakage_signals": [],
-      "mae": 117156.875,
-      "mae_std": 4599.903,
+      "mae": 40228.687,
+      "mae_std": 4063.846,
       "mae_baseline": 153712.446,
-      "r2": 0.033,
-      "r2_std": 0.073,
+      "r2": 0.844,
+      "r2_std": 0.065,
       "r2_baseline": -0.0,
       "caveats": [
+        "8 of 13 input column(s) were not used by the model: 'Manufacturer' (high_cardinality), 'Body Type' (high_cardinality), 'Additional Type' (high_cardinality), 'Gear box' (high_cardinality), 'Weight' (high_cardinality), 'Fuel Econ (L/100km)' (high_cardinality), 'Performance 0-100 kph (sec)' (high_cardinality), 'Top speed (kph)' (high_cardinality). Text column(s) ['Power (hp)', 'Torque (Nm)', 'Fuel Econ (km/L)'] were converted to numbers because nearly every value parses; the values that do not parse became missing.",
+        "The mae scores vary a lot between folds (std 4.06e+03 around a mean of 4.02e+04, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
-      "warnings": [],
+      "warnings": [
+        "Column 'Manufacturer' was not used by the model (high_cardinality).",
+        "Column 'Body Type' was not used by the model (high_cardinality).",
+        "Column 'Additional Type' was not used by the model (high_cardinality).",
+        "Column 'Gear box' was not used by the model (high_cardinality).",
+        "Column 'Weight' was not used by the model (high_cardinality).",
+        "Column 'Fuel Econ (L/100km)' was not used by the model (high_cardinality).",
+        "Column 'Performance 0-100 kph (sec)' was not used by the model (high_cardinality).",
+        "Column 'Top speed (kph)' was not used by the model (high_cardinality).",
+        "Text column(s) ['Power (hp)', 'Torque (Nm)', 'Fuel Econ (km/L)'] were converted to numbers; the values that do not parse became missing."
+      ],
       "next_steps": [
+        "['Manufacturer', 'Body Type', 'Additional Type', 'Gear box', 'Weight', 'Fuel Econ (L/100km)', 'Performance 0-100 kph (sec)', 'Top speed (kph)'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -163,20 +217,20 @@
     {
       "run": "B: as loaded, numeric_text=convert + high-cardinality one-hot",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 154.2,
+      "seconds": 108.9,
       "features_in": 13,
       "features_used": 13,
       "held_back": [],
       "excluded": [],
       "leakage_signals": [],
-      "mae": 34471.019,
-      "mae_std": 3981.416,
+      "mae": 34722.512,
+      "mae_std": 4365.597,
       "mae_baseline": 153712.446,
-      "r2": 0.865,
-      "r2_std": 0.077,
+      "r2": 0.855,
+      "r2_std": 0.089,
       "r2_baseline": -0.0,
       "caveats": [
-        "The mae scores vary a lot between folds (std 3.98e+03 around a mean of 3.45e+04, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
+        "The mae scores vary a lot between folds (std 4.37e+03 around a mean of 3.47e+04, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "warnings": [],
@@ -188,7 +242,7 @@
     {
       "run": "C: explicit cleaning",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 8.9,
+      "seconds": 6.0,
       "features_in": 14,
       "features_used": 11,
       "held_back": [
@@ -205,11 +259,17 @@
       "r2_std": 0.052,
       "r2_baseline": -0.0,
       "caveats": [
+        "3 of 14 input column(s) were not used by the model: 'manufacturer' (high_cardinality), 'body' (high_cardinality), 'extra_type' (high_cardinality).",
         "The mae scores vary a lot between folds (std 3.65e+03 around a mean of 3.24e+04, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
-      "warnings": [],
+      "warnings": [
+        "Column 'manufacturer' was not used by the model (high_cardinality).",
+        "Column 'body' was not used by the model (high_cardinality).",
+        "Column 'extra_type' was not used by the model (high_cardinality)."
+      ],
       "next_steps": [
+        "['manufacturer', 'body', 'extra_type'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -217,7 +277,7 @@
     {
       "run": "D: explicit cleaning + upper price bound (deliberate leak)",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 8.1,
+      "seconds": 6.7,
       "features_in": 15,
       "features_used": 12,
       "held_back": [
@@ -236,15 +296,20 @@
       "r2_std": 0.055,
       "r2_baseline": -0.0,
       "caveats": [
+        "3 of 15 input column(s) were not used by the model: 'manufacturer' (high_cardinality), 'body' (high_cardinality), 'extra_type' (high_cardinality).",
         "The mae scores vary a lot between folds (std 3.91e+03 around a mean of 2.32e+04, more than 10% of the mean). The mean alone hides this; look at the per-fold scores before trusting it.",
-        "Leakage signals: 0 evaluation row(s) duplicated in training, 1 column(s) flagged as possible target leakage. The scores may be optimistic.",
+        "1 column(s) flagged as possible target leakage (['price_aed_high']); the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "warnings": [
-        "Possible target leakage (possible_target_leakage) in column 'price_aed_high'."
+        "Possible target leakage (possible_target_leakage) in column 'price_aed_high'.",
+        "Column 'manufacturer' was not used by the model (high_cardinality).",
+        "Column 'body' was not used by the model (high_cardinality).",
+        "Column 'extra_type' was not used by the model (high_cardinality)."
       ],
       "next_steps": [
         "Check whether ['price_aed_high'] are known only after the target; drop them if so.",
+        "['manufacturer', 'body', 'extra_type'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]

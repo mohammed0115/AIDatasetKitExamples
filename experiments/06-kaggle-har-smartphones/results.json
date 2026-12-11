@@ -7,7 +7,7 @@
   "exact_duplicate_columns": 21,
   "pairs_abs_r_gt_0_99": 207,
   "pairs_abs_r_eq_1": 27,
-  "quality_seconds": 6.4,
+  "quality_seconds": 6.7,
   "quality_codes": {
     "possible_outliers": 507,
     "negative_values": 561,
@@ -20,9 +20,9 @@
     "id_like": false
   },
   "recommendation": {
-    "strategy": "stratified",
+    "strategy": "group",
     "reasons": [
-      "Classification with 6 classes; the smallest has 1406 rows (13.7%): stratify so every fold keeps the class proportions."
+      "Rows belong to 30 groups in 'subject': keep each group on one side of every fold, so the score reflects unseen groups. It was not passed as group_column; it was chosen because its name identifies an entity and its values repeat (pass strategy= explicitly to override)."
     ]
   },
   "recommendation_with_group": {
@@ -35,16 +35,17 @@
     {
       "run": "auto strategy, subject kept as a feature",
       "model": "logistic_regression",
-      "strategy": "stratified",
-      "seconds": 183.9,
-      "f1": 0.9856,
-      "f1_std": 0.0032,
+      "strategy": "group",
+      "seconds": 175.2,
+      "f1": 0.957,
+      "f1_std": 0.0153,
       "f1_baseline": 0.0529,
-      "accuracy": 0.9848,
-      "accuracy_std": 0.0033,
+      "accuracy": 0.9578,
+      "accuracy_std": 0.0143,
       "accuracy_baseline": 0.1888,
-      "features_used": 562,
+      "features_used": 561,
       "caveats": [
+        "Folds were grouped by 'subject', detected as a group key (its name identifies an entity and its values repeat); it is not used as a feature. Pass strategy= explicitly to choose otherwise.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ]
     },
@@ -52,7 +53,7 @@
       "run": "auto strategy, subject dropped",
       "model": "logistic_regression",
       "strategy": "stratified",
-      "seconds": 195.6,
+      "seconds": 216.5,
       "f1": 0.9855,
       "f1_std": 0.0029,
       "f1_baseline": 0.0529,
@@ -68,7 +69,7 @@
       "run": "group by subject",
       "model": "logistic_regression",
       "strategy": "group",
-      "seconds": 211.4,
+      "seconds": 256.5,
       "f1": 0.957,
       "f1_std": 0.0153,
       "f1_baseline": 0.0529,
@@ -84,7 +85,7 @@
       "run": "auto strategy, subject dropped",
       "model": "random_forest_classifier",
       "strategy": "stratified",
-      "seconds": 168.3,
+      "seconds": 177.5,
       "f1": 0.9782,
       "f1_std": 0.0032,
       "f1_baseline": 0.0529,
@@ -100,7 +101,7 @@
       "run": "group by subject",
       "model": "random_forest_classifier",
       "strategy": "group",
-      "seconds": 194.9,
+      "seconds": 162.8,
       "f1": 0.9345,
       "f1_std": 0.0271,
       "f1_baseline": 0.0529,
