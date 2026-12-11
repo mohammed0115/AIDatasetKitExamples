@@ -147,10 +147,39 @@
       "possible_target_leakage",
       "price_aed_high",
       "Column 'price_aed_high' may contain information about the target 'price_aed' that would not be available at prediction time (signals: extreme_association, strong_association, name_contains_target). Th"
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "Origin Country",
+      "Column 'Origin Country' has 22 of its 44 levels on fewer than 0.5% of the rows (223 row(s) in all)."
+    ],
+    [
+      "info",
+      "url_column",
+      "Link",
+      "Column 'Link' holds URLs: 7540 distinct value(s)."
+    ],
+    [
+      "info",
+      "free_text_column",
+      "Overview",
+      "Column 'Overview' holds free text (sentences, not labels): 2441 distinct value(s)."
+    ],
+    [
+      "warning",
+      "possible_mojibake",
+      "Fuel Econ (L/100km)",
+      "Column 'Fuel Econ (L/100km)' has 4 cell(s) with character sequences such as '\u00c3\u00a9' or '\u00e2\u20ac\u2122' that appear when UTF-8 text is read as Latin-1."
+    ],
+    [
+      "warning",
+      "possible_mojibake",
+      "Overview",
+      "Column 'Overview' has 87 cell(s) with character sequences such as '\u00c3\u00a9' or '\u00e2\u20ac\u2122' that appear when UTF-8 text is read as Latin-1."
     ]
   ],
   "high_cardinality_columns": [
-    "Link",
     "Approx Cost",
     "Manufacturer",
     "Brand",
@@ -163,15 +192,14 @@
     "Fuel Econ (L/100km)",
     "Fuel Econ (km/L)",
     "Performance 0-100 kph (sec)",
-    "Top speed (kph)",
-    "Overview"
+    "Top speed (kph)"
   ],
   "id_like": null,
   "cv": [
     {
       "run": "A: as loaded, defaults",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 7.6,
+      "seconds": 11.3,
       "features_in": 13,
       "features_used": 5,
       "held_back": [
@@ -217,7 +245,7 @@
     {
       "run": "B: as loaded, numeric_text=convert + high-cardinality one-hot",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 108.9,
+      "seconds": 140.3,
       "features_in": 13,
       "features_used": 13,
       "held_back": [],
@@ -242,7 +270,7 @@
     {
       "run": "C: explicit cleaning",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 6.0,
+      "seconds": 9.6,
       "features_in": 14,
       "features_used": 11,
       "held_back": [
@@ -277,7 +305,7 @@
     {
       "run": "D: explicit cleaning + upper price bound (deliberate leak)",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 6.7,
+      "seconds": 10.9,
       "features_in": 15,
       "features_used": 12,
       "held_back": [

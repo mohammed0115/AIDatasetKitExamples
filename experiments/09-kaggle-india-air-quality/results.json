@@ -128,6 +128,12 @@
       "possible_target_leakage",
       "AQI",
       "Column 'AQI' determines the target 'AQI_Bucket' on these rows (deterministic_mapping; signals: deterministic_mapping). A model given it reproduces the target instead of predicting "
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "City",
+      "Column 'City' has 1 of its 26 levels on fewer than 0.5% of the rows (113 row(s) in all)."
     ]
   ],
   "cv": [
@@ -139,7 +145,7 @@
       "run": "labelled rows, pollutants + City, auto folds",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "stratified",
-      "seconds": 20.9,
+      "seconds": 22.0,
       "f1": 0.7864,
       "f1_std": 0.0064,
       "f1_baseline": 0.0874,
@@ -160,7 +166,7 @@
       "run": "same, with AQI kept (deterministic leak)",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "stratified",
-      "seconds": 15.4,
+      "seconds": 16.2,
       "f1": 0.9949,
       "f1_std": 0.0027,
       "f1_baseline": 0.0874,
@@ -183,7 +189,7 @@
       "run": "labelled rows, time-ordered folds on Date",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "time_series",
-      "seconds": 23.4,
+      "seconds": 17.3,
       "f1": 0.661,
       "f1_std": 0.0859,
       "f1_baseline": 0.0871,
@@ -206,7 +212,7 @@
       "run": "labelled rows, time-ordered folds on Date (converted with pandas.to_datetime)",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "time_series",
-      "seconds": 33.0,
+      "seconds": 16.6,
       "f1": 0.661,
       "f1_std": 0.0859,
       "f1_baseline": 0.0871,

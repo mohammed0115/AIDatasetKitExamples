@@ -83,21 +83,127 @@
       "Column 'meter_sale_price' determines the target 'actual_worth' on these rows (product_or_ratio_of_inputs; signals: product_or_ratio_of_inputs). A model given it reproduce"
     ],
     [
-      "error",
+      "warning",
       "possible_target_leakage",
       "log_worth",
-      "Column 'log_worth' determines the target 'actual_worth' on these rows (monotone_function; signals: deterministic_mapping, strong_association, monotone_function). A model "
+      "Column 'log_worth' may contain information about the target 'actual_worth' that would not be available at prediction time (signals: deterministic_mapping, strong_associat"
+    ],
+    [
+      "info",
+      "possible_date_text",
+      "instance_date",
+      "Column 'instance_date' looks like dates written day-month-year (%d-%m-%Y, 100.0% parse). It was not parsed."
+    ],
+    [
+      "warning",
+      "duplicate_columns",
+      null,
+      "1 column(s) are exact copies of an earlier column (first: 'meter_rent_price' = 'rent_value')."
+    ],
+    [
+      "info",
+      "one_to_one_columns",
+      null,
+      "19 pair(s) of columns are one-to-one relabellings of each other (first: 'procedure_id' and 'procedure_name_ar'): each level of one has exactly one level in the other."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "procedure_name_ar",
+      "Column 'procedure_name_ar' has 8 of its 13 levels on fewer than 0.5% of the rows (252 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "procedure_name_en",
+      "Column 'procedure_name_en' has 8 of its 13 levels on fewer than 0.5% of the rows (252 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "property_type_ar",
+      "Column 'property_type_ar' has 1 of its 4 levels on fewer than 0.5% of the rows (105 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "property_type_en",
+      "Column 'property_type_en' has 1 of its 4 levels on fewer than 0.5% of the rows (105 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "property_sub_type_ar",
+      "Column 'property_sub_type_ar' has 1 of its 7 levels on fewer than 0.5% of the rows (4 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "property_sub_type_en",
+      "Column 'property_sub_type_en' has 1 of its 7 levels on fewer than 0.5% of the rows (4 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "property_usage_ar",
+      "Column 'property_usage_ar' has 5 of its 9 levels on fewer than 0.5% of the rows (122 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "property_usage_en",
+      "Column 'property_usage_en' has 5 of its 9 levels on fewer than 0.5% of the rows (122 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "nearest_landmark_ar",
+      "Column 'nearest_landmark_ar' has 3 of its 13 levels on fewer than 0.5% of the rows (214 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "nearest_landmark_en",
+      "Column 'nearest_landmark_en' has 3 of its 13 levels on fewer than 0.5% of the rows (214 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "nearest_metro_ar",
+      "Column 'nearest_metro_ar' has 32 of its 49 levels on fewer than 0.5% of the rows (1274 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "nearest_metro_en",
+      "Column 'nearest_metro_en' has 32 of its 49 levels on fewer than 0.5% of the rows (1274 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "rooms_ar",
+      "Column 'rooms_ar' has 2 of its 10 levels on fewer than 0.5% of the rows (16 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "rooms_en",
+      "Column 'rooms_en' has 2 of its 10 levels on fewer than 0.5% of the rows (16 row(s) in all)."
     ]
   ],
   "quality_counts": {
     "missing_values": 20,
+    "rare_category_levels": 14,
     "high_cardinality": 9,
     "possible_outliers": 7,
-    "zero_values": 5,
     "constant_column": 3,
+    "zero_values": 3,
     "possible_target_leakage": 3,
     "possible_duplicates_behind_identifier": 1,
-    "near_constant_column": 1
+    "near_constant_column": 1,
+    "possible_date_text": 1,
+    "duplicate_columns": 1,
+    "one_to_one_columns": 1
   },
   "date_kind": "categorical",
   "cv": [
@@ -105,7 +211,7 @@
       "run": "English columns, defaults",
       "target": "log_worth",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 23.7,
+      "seconds": 28.2,
       "held_back": [
         "area_name_en"
       ],
@@ -128,7 +234,7 @@
       "run": "English columns, one-hot",
       "target": "log_worth",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 32.7,
+      "seconds": 41.1,
       "held_back": [],
       "transformed_features": 241,
       "feature_names_sample": [
@@ -149,7 +255,7 @@
       "run": "Arabic columns, one-hot",
       "target": "log_worth",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 35.3,
+      "seconds": 49.7,
       "held_back": [],
       "transformed_features": 241,
       "feature_names_sample": [
@@ -170,7 +276,7 @@
       "run": "Arabic columns and Arabic headers, one-hot",
       "target": "لوغاريتم_القيمة",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 35.0,
+      "seconds": 49.7,
       "held_back": [],
       "transformed_features": 241,
       "feature_names_sample": [
@@ -191,7 +297,7 @@
       "run": "raw price + meter_sale_price (product leak)",
       "target": "actual_worth",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 29.8,
+      "seconds": 41.9,
       "held_back": [],
       "transformed_features": 242,
       "feature_names_sample": [
@@ -215,7 +321,7 @@
       "run": "log price + meter_sale_price (product leak)",
       "target": "log_worth",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 32.9,
+      "seconds": 46.5,
       "held_back": [],
       "transformed_features": 242,
       "feature_names_sample": [

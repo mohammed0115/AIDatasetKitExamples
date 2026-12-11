@@ -91,17 +91,66 @@
     [
       "warning",
       "possible_target_leakage",
+      "reservation_status_date",
+      "Column 'reservation_status_date' may contain information about the target 'is_canceled' that would not be available at prediction time (signals: date_difference). This is a heuristic and needs review."
+    ],
+    [
+      "warning",
+      "possible_target_leakage",
       "status_days_before_arrival",
       "Column 'status_days_before_arrival' may contain information about the target 'is_canceled' that would not be available at prediction time (signals: near_perfect_separation). This is a heuristic and ne"
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "children",
+      "Column 'children' has 6 of its 10 levels on fewer than 0.5% of the rows (1154 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "market_segment",
+      "Column 'market_segment' has 2 of its 8 levels on fewer than 0.5% of the rows (239 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "distribution_channel",
+      "Column 'distribution_channel' has 2 of its 5 levels on fewer than 0.5% of the rows (198 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "reserved_room_type",
+      "Column 'reserved_room_type' has 2 of its 10 levels on fewer than 0.5% of the rows (18 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "assigned_room_type",
+      "Column 'assigned_room_type' has 4 of its 12 levels on fewer than 0.5% of the rows (655 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "deposit_type",
+      "Column 'deposit_type' has 1 of its 3 levels on fewer than 0.5% of the rows (162 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "customer_type",
+      "Column 'customer_type' has 1 of its 4 levels on fewer than 0.5% of the rows (577 row(s) in all)."
     ]
   ],
   "cv": [
     {
       "run": "all published columns",
       "strategy": "stratified",
-      "seconds": 111.8,
+      "seconds": 141.9,
       "leakage_signals": [
-        "('possible_target_leakage', 'reservation_status')"
+        "('possible_target_leakage', 'reservation_status')",
+        "('possible_target_leakage', 'reservation_status_date')"
       ],
       "duplicates_across_folds": 38073,
       "held_back": [
@@ -119,12 +168,13 @@
         "Column(s) ['reservation_status'] determine the target (an error-level leakage finding: an exact copy, a deterministic mapping or a product/ratio of inputs). The scores measure that leak, not the model; do not report them.",
         "3 of 31 input column(s) were not used by the model: 'children' (categorical_type_collision), 'country' (high_cardinality), 'reservation_status_date' (high_cardinality). Text column(s) ['agent', 'company'] were converted to numbers because nearly every value parses; the values that do not parse became missing.",
         "Date-like column(s) ['reservation_status_date', 'arrival_date (split over year/month columns)'] were not used to order the folds; if the rows are a sequence in time, these shuffled scores are optimistic. Pass time_column= to validate forward in time.",
-        "38073 evaluation row(s) are exact copies of a training row (31994 of 119390 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
+        "38073 evaluation row(s) are exact copies of a training row (31994 of 119390 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic. 1 column(s) flagged as possible target leakage (['reservation_status_date']); the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "next_steps": [
         "Drop ['reservation_status'] (they determine the target) and run again; only that score estimates the model.",
         "Run again on frame.drop_duplicates() (or keep copies together with strategy='group' on a record id) and compare: the gap between the two scores is what the copies were worth.",
+        "Check whether ['reservation_status_date'] are known only after the target; drop them if so.",
         "['country', 'reservation_status_date'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
@@ -133,8 +183,10 @@
     {
       "run": "without reservation_status",
       "strategy": "stratified",
-      "seconds": 125.3,
-      "leakage_signals": [],
+      "seconds": 135.5,
+      "leakage_signals": [
+        "('possible_target_leakage', 'reservation_status_date')"
+      ],
       "duplicates_across_folds": 38076,
       "held_back": [
         "children",
@@ -150,11 +202,12 @@
       "caveats": [
         "3 of 30 input column(s) were not used by the model: 'children' (categorical_type_collision), 'country' (high_cardinality), 'reservation_status_date' (high_cardinality). Text column(s) ['agent', 'company'] were converted to numbers because nearly every value parses; the values that do not parse became missing.",
         "Date-like column(s) ['reservation_status_date', 'arrival_date (split over year/month columns)'] were not used to order the folds; if the rows are a sequence in time, these shuffled scores are optimistic. Pass time_column= to validate forward in time.",
-        "38076 evaluation row(s) are exact copies of a training row (31996 of 119390 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic.",
+        "38076 evaluation row(s) are exact copies of a training row (31996 of 119390 rows repeat another row; about 0 would by chance if the columns were independent): far more than chance, so they look like real copies and the scores may be optimistic. 1 column(s) flagged as possible target leakage (['reservation_status_date']); the scores may be optimistic.",
         "The interval is of the mean fold score. Folds share training rows, so their scores are not independent and the interval is likely narrower than the true uncertainty; treat it as optimistic, not exact."
       ],
       "next_steps": [
         "Run again on frame.drop_duplicates() (or keep copies together with strategy='group' on a record id) and compare: the gap between the two scores is what the copies were worth.",
+        "Check whether ['reservation_status_date'] are known only after the target; drop them if so.",
         "['country', 'reservation_status_date'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
@@ -163,7 +216,7 @@
     {
       "run": "+ status_days_before_arrival (from reservation_status_date)",
       "strategy": "stratified",
-      "seconds": 93.2,
+      "seconds": 112.3,
       "leakage_signals": [
         "('possible_target_leakage', 'status_days_before_arrival')"
       ],
@@ -195,7 +248,7 @@
     {
       "run": "+ room_changed (assigned != reserved)",
       "strategy": "stratified",
-      "seconds": 105.4,
+      "seconds": 107.6,
       "leakage_signals": [],
       "duplicates_across_folds": 38614,
       "held_back": [
@@ -224,7 +277,7 @@
     {
       "run": "booking-time columns only (shuffled folds)",
       "strategy": "stratified",
-      "seconds": 105.4,
+      "seconds": 120.0,
       "leakage_signals": [],
       "duplicates_across_folds": 39320,
       "held_back": [
@@ -253,7 +306,7 @@
     {
       "run": "booking-time columns only, deduplicated (shuffled folds)",
       "strategy": "stratified",
-      "seconds": 73.7,
+      "seconds": 84.2,
       "leakage_signals": [],
       "duplicates_across_folds": 26,
       "held_back": [
@@ -282,7 +335,7 @@
     {
       "run": "booking-time columns only, time-ordered folds on arrival date",
       "strategy": "time_series",
-      "seconds": 59.4,
+      "seconds": 70.3,
       "leakage_signals": [],
       "duplicates_across_folds": 0,
       "held_back": [

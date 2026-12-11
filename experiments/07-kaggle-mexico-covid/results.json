@@ -152,7 +152,7 @@
     {
       "run": "with DATE_DIED (the target's source)",
       "model": "hist_gradient_boosting_classifier",
-      "seconds": 39.2,
+      "seconds": 42.1,
       "leakage_signals": [
         "('possible_target_leakage', 'CLASIFFICATION_FINAL')",
         "('possible_target_leakage', 'DATE_DIED')"
@@ -184,7 +184,7 @@
         "Run again on frame.drop_duplicates() (or keep copies together with strategy='group' on a record id) and compare: the gap between the two scores is what the copies were worth.",
         "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
         "['DATE_DIED'] were held back as many-levelled categories. To use them, pass preprocessing_config=PreprocessingConfig(high_cardinality_policy='top_levels') (one-hot of the most frequent levels, the rest pooled; fitted on training rows only) or 'onehot' (every level), and compare.",
-        "The rarest class is rare: compare this run with class_weight='balanced' (or a cost per class) on the same folds, reading precision, recall and f1, or tune the decision threshold with select_threshold.",
+        "The rarest class is rare: tune the decision threshold first (select_threshold on validation rows, with your costs). class_weight='balanced' (or a cost per class) trades precision for recall at the default threshold and shifts the probabilities; if you compare it on the same folds, read precision as well as recall and f1.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -192,7 +192,7 @@
     {
       "run": "admission-time columns, codes as published",
       "model": "hist_gradient_boosting_classifier",
-      "seconds": 32.3,
+      "seconds": 32.6,
       "leakage_signals": [
         "('possible_target_leakage', 'CLASIFFICATION_FINAL')"
       ],
@@ -217,7 +217,7 @@
       "next_steps": [
         "Do not delete the equal rows: they look like different records with equal values. If several rows are the same entity, pass its identifier as group_column.",
         "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
-        "The rarest class is rare: compare this run with class_weight='balanced' (or a cost per class) on the same folds, reading precision, recall and f1, or tune the decision threshold with select_threshold.",
+        "The rarest class is rare: tune the decision threshold first (select_threshold on validation rows, with your costs). class_weight='balanced' (or a cost per class) trades precision for recall at the default threshold and shifts the probabilities; if you compare it on the same folds, read precision as well as recall and f1.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -225,7 +225,7 @@
     {
       "run": "admission-time columns, 97/98/99 -> NaN",
       "model": "hist_gradient_boosting_classifier",
-      "seconds": 34.7,
+      "seconds": 26.5,
       "leakage_signals": [
         "('possible_target_leakage', 'CLASIFFICATION_FINAL')"
       ],
@@ -250,7 +250,7 @@
       "next_steps": [
         "Do not delete the equal rows: they look like different records with equal values. If several rows are the same entity, pass its identifier as group_column.",
         "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
-        "The rarest class is rare: compare this run with class_weight='balanced' (or a cost per class) on the same folds, reading precision, recall and f1, or tune the decision threshold with select_threshold.",
+        "The rarest class is rare: tune the decision threshold first (select_threshold on validation rows, with your costs). class_weight='balanced' (or a cost per class) trades precision for recall at the default threshold and shifts the probabilities; if you compare it on the same folds, read precision as well as recall and f1.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -258,7 +258,7 @@
     {
       "run": "admission-time columns, logistic regression, codes as published",
       "model": "logistic_regression",
-      "seconds": 24.9,
+      "seconds": 27.8,
       "leakage_signals": [
         "('possible_target_leakage', 'CLASIFFICATION_FINAL')"
       ],
@@ -283,7 +283,7 @@
       "next_steps": [
         "Do not delete the equal rows: they look like different records with equal values. If several rows are the same entity, pass its identifier as group_column.",
         "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
-        "The rarest class is rare: compare this run with class_weight='balanced' (or a cost per class) on the same folds, reading precision, recall and f1, or tune the decision threshold with select_threshold.",
+        "The rarest class is rare: tune the decision threshold first (select_threshold on validation rows, with your costs). class_weight='balanced' (or a cost per class) trades precision for recall at the default threshold and shifts the probabilities; if you compare it on the same folds, read precision as well as recall and f1.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -291,7 +291,7 @@
     {
       "run": "admission-time columns, logistic regression, 97/98/99 -> NaN",
       "model": "logistic_regression",
-      "seconds": 24.3,
+      "seconds": 21.0,
       "leakage_signals": [
         "('possible_target_leakage', 'CLASIFFICATION_FINAL')"
       ],
@@ -316,7 +316,7 @@
       "next_steps": [
         "Do not delete the equal rows: they look like different records with equal values. If several rows are the same entity, pass its identifier as group_column.",
         "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
-        "The rarest class is rare: compare this run with class_weight='balanced' (or a cost per class) on the same folds, reading precision, recall and f1, or tune the decision threshold with select_threshold.",
+        "The rarest class is rare: tune the decision threshold first (select_threshold on validation rows, with your costs). class_weight='balanced' (or a cost per class) trades precision for recall at the default threshold and shifts the probabilities; if you compare it on the same folds, read precision as well as recall and f1.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]
@@ -324,7 +324,7 @@
     {
       "run": "+ INTUBED and ICU (known only after admission)",
       "model": "hist_gradient_boosting_classifier",
-      "seconds": 29.0,
+      "seconds": 36.3,
       "leakage_signals": [
         "('possible_target_leakage', 'CLASIFFICATION_FINAL')"
       ],
@@ -349,7 +349,7 @@
       "next_steps": [
         "Do not delete the equal rows: they look like different records with equal values. If several rows are the same entity, pass its identifier as group_column.",
         "Check whether ['CLASIFFICATION_FINAL'] are known only after the target; drop them if so.",
-        "The rarest class is rare: compare this run with class_weight='balanced' (or a cost per class) on the same folds, reading precision, recall and f1, or tune the decision threshold with select_threshold.",
+        "The rarest class is rare: tune the decision threshold first (select_threshold on validation rows, with your costs). class_weight='balanced' (or a cost per class) trades precision for recall at the default threshold and shifts the probabilities; if you compare it on the same folds, read precision as well as recall and f1.",
         "Compare other models with the same strategy, n_splits and random_state; the fold fingerprints show whether two runs used identical folds.",
         "Keep a final holdout untouched: cross-validation helps choose, the holdout gives the final estimate."
       ]

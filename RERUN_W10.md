@@ -28,3 +28,14 @@ Fix:
 - a column with fewer than 10 values is never a group key.
 
 After the fix, 07 is back to F1 0.61, with `DATE_DIED` flagged, and 08 uses stratified folds.
+
+## After the Gate 8 corrections (D-126, gen2-w11)
+
+An independent review found that a perfect statistical split alone was raised as a *certain* leak:
+the iris petal measurements were blocked. Since D-126, a statistical signal is an error only with
+corroboration.
+
+The real leaks were re-run on gen2-w11:
+- **Still errors:** `DATE_DIED` (07), `reservation_status` (08), `AQI` (09), and `meter_sale_price` and `procedure_area` (11).
+- **Now warnings:** `log_worth` (11) and `status_days_before_arrival` (08). Both are still flagged and reported.
+- **Unchanged:** experiment 13 keeps R² 0.84 to 0.88.
