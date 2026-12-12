@@ -1,0 +1,107 @@
+{
+  "rows": 142404,
+  "frauds": 243,
+  "anomaly": [
+    {
+      "method": "isolation_forest",
+      "seconds": 4.8,
+      "roc_auc": 0.9457,
+      "average_precision": 0.1408,
+      "recall_top_1pct": 0.5514,
+      "precision_top_1pct": 0.0941,
+      "top_columns_of_flagged_frauds": {
+        "V17": 79,
+        "V14": 27,
+        "V3": 9,
+        "V7": 5,
+        "V23": 4
+      }
+    },
+    {
+      "method": "autoencoder",
+      "seconds": 177.2,
+      "roc_auc": 0.9147,
+      "average_precision": 0.0746,
+      "recall_top_1pct": 0.4198,
+      "precision_top_1pct": 0.0716,
+      "top_columns_of_flagged_frauds": {
+        "V27": 16,
+        "V8": 16,
+        "V14": 13,
+        "V23": 9,
+        "V17": 8
+      }
+    }
+  ],
+  "supervised": [
+    {
+      "run": "logistic regression",
+      "model": "logistic_regression",
+      "seconds": 17.0,
+      "f1": 0.7021,
+      "f1_std": 0.0131,
+      "average_precision": 0.7247,
+      "average_precision_std": 0.0116,
+      "roc_auc": 0.9688,
+      "roc_auc_std": 0.01
+    },
+    {
+      "run": "HGB defaults",
+      "model": "hist_gradient_boosting_classifier",
+      "seconds": 14.7,
+      "f1": 0.4761,
+      "f1_std": 0.0552,
+      "average_precision": 0.3411,
+      "average_precision_std": 0.0523,
+      "roc_auc": 0.642,
+      "roc_auc_std": 0.0879
+    },
+    {
+      "run": "HGB tuned (lr 0.05, 15 leaves, balanced)",
+      "model": "hist_gradient_boosting_classifier",
+      "seconds": 17.1,
+      "f1": 0.4189,
+      "f1_std": 0.114,
+      "average_precision": 0.7048,
+      "average_precision_std": 0.0179,
+      "roc_auc": 0.963,
+      "roc_auc_std": 0.0165
+    },
+    {
+      "run": "XGBoost",
+      "model": "xgboost_classifier",
+      "seconds": 20.7,
+      "f1": 0.8353,
+      "f1_std": 0.0203,
+      "average_precision": 0.8301,
+      "average_precision_std": 0.007,
+      "roc_auc": 0.9733,
+      "roc_auc_std": 0.0123
+    },
+    {
+      "run": "LightGBM",
+      "model": "lightgbm_classifier",
+      "seconds": 22.9,
+      "f1": 0.1115,
+      "f1_std": 0.036,
+      "average_precision": 0.0366,
+      "average_precision_std": 0.0168,
+      "roc_auc": 0.4535,
+      "roc_auc_std": 0.085
+    },
+    {
+      "run": "CatBoost",
+      "model": "catboost_classifier",
+      "seconds": 26.4,
+      "f1": 0.8397,
+      "f1_std": 0.0344,
+      "average_precision": 0.833,
+      "average_precision_std": 0.0137,
+      "roc_auc": 0.9744,
+      "roc_auc_std": 0.0069
+    }
+  ],
+  "advice_after_defaults": [
+    "hist_gradient_boosting_classifier scored ROC-AUC 0.642, 0.327 below logistic_regression (0.969). Boosting at its defaults often trails on strong class imbalance; before dropping it, tune learning_rate, max_leaf_nodes and class_weight with optimize() (e.g. learning_rate 0.01-0.3, max_leaf_nodes 7-63, class_weight='balanced'). This is advice; nothing was changed."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "rows": 10299,
+  "features": 561,
+  "pca": {
+    "seconds": 2.9,
+    "n_components_90": 65,
+    "n_components_95": 104,
+    "first_10_ratio": [
+      0.5074,
+      0.0624,
+      0.0269,
+      0.0245,
+      0.0189,
+      0.0163,
+      0.0141,
+      0.0122,
+      0.0099,
+      0.0095
+    ],
+    "skipped_columns": 0
+  },
+  "embeddings": [
+    {
+      "method": "pca",
+      "seconds": 3.9,
+      "silhouette_true_labels": 0.0168
+    },
+    {
+      "method": "umap",
+      "seconds": 27.1,
+      "silhouette_true_labels": 0.2405
+    },
+    {
+      "method": "tsne",
+      "seconds": 22.6,
+      "silhouette_true_labels": 0.2389
+    }
+  ],
+  "supervised": [
+    {
+      "run": "logistic regression",
+      "model": "logistic_regression",
+      "seconds": 116.0,
+      "features_used": 561,
+      "f1": 0.957,
+      "f1_std": 0.0153,
+      "accuracy": 0.9578,
+      "accuracy_std": 0.0143
+    },
+    {
+      "run": "logistic regression on PCA 95% (fitted per fold)",
+      "model": "logistic_regression",
+      "seconds": 115.7,
+      "features_used": 103,
+      "f1": 0.9348,
+      "f1_std": 0.0237,
+      "accuracy": 0.9363,
+      "accuracy_std": 0.0224
+    },
+    {
+      "run": "SVC (RBF, calibrated)",
+      "model": "svc_classifier",
+      "seconds": 217.8,
+      "features_used": 561,
+      "f1": 0.9322,
+      "f1_std": 0.0303,
+      "accuracy": 0.9349,
+      "accuracy_std": 0.0272
+    },
+    {
+      "run": "linear SVC (calibrated)",
+      "model": "linear_svc_classifier",
+      "seconds": 295.8,
+      "features_used": 561,
+      "f1": 0.9604,
+      "f1_std": 0.0153,
+      "accuracy": 0.9609,
+      "accuracy_std": 0.0142
+    },
+    {
+      "run": "HistGradientBoosting",
+      "model": "hist_gradient_boosting_classifier",
+      "seconds": 230.3,
+      "features_used": 561,
+      "f1": 0.9506,
+      "f1_std": 0.0211,
+      "accuracy": 0.9517,
+      "accuracy_std": 0.0196
+    },
+    {
+      "run": "LightGBM",
+      "model": "lightgbm_classifier",
+      "seconds": 318.5,
+      "features_used": 561,
+      "f1": 0.9505,
+      "f1_std": 0.0226,
+      "accuracy": 0.9516,
+      "accuracy_std": 0.0207
+    },
+    {
+      "run": "XGBoost",
+      "model": "xgboost_classifier",
+      "seconds": 447.4,
+      "features_used": 561,
+      "f1": 0.9445,
+      "f1_std": 0.0214,
+      "accuracy": 0.946,
+      "accuracy_std": 0.0197
+    }
+  ],
+  "speed": {
+    "bare_sklearn_seconds": 88.7,
+    "kit_n_jobs_1_seconds": 116.0,
+    "kit_n_jobs_4_seconds": 55.4,
+    "bare_f1_macro": 0.957,
+    "kit_f1": 0.957,
+    "same_f1_n_jobs_4": false
+  }
+}

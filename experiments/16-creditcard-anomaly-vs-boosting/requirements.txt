@@ -1,0 +1,1 @@
+aidatasetkit[boosting,embedding,deep,forecasting,viz] @ git+https://github.com/mohammed0115/AIDatasetKit.git@e674e20
