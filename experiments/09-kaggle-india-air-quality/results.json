@@ -107,12 +107,6 @@
     ],
     [
       "warning",
-      "high_cardinality",
-      "Date",
-      "Column 'Date' has 2009 distinct values, above the configured threshold of 50."
-    ],
-    [
-      "warning",
       "possible_multicollinearity",
       "AQI",
       "Column 'AQI' has a variance inflation factor of 11.3 against the other numeric features, at or above the configured threshold of 10. Most of its variation is redundant with feature"
@@ -145,7 +139,7 @@
       "run": "labelled rows, pollutants + City, auto folds",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "stratified",
-      "seconds": 22.0,
+      "seconds": 34.9,
       "f1": 0.7864,
       "f1_std": 0.0064,
       "f1_baseline": 0.0874,
@@ -166,7 +160,7 @@
       "run": "same, with AQI kept (deterministic leak)",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "stratified",
-      "seconds": 16.2,
+      "seconds": 24.0,
       "f1": 0.9949,
       "f1_std": 0.0027,
       "f1_baseline": 0.0874,
@@ -189,7 +183,7 @@
       "run": "labelled rows, time-ordered folds on Date",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "time_series",
-      "seconds": 17.3,
+      "seconds": 25.8,
       "f1": 0.661,
       "f1_std": 0.0859,
       "f1_baseline": 0.0871,
@@ -212,7 +206,7 @@
       "run": "labelled rows, time-ordered folds on Date (converted with pandas.to_datetime)",
       "model": "hist_gradient_boosting_classifier",
       "strategy": "time_series",
-      "seconds": 16.6,
+      "seconds": 24.7,
       "f1": 0.661,
       "f1_std": 0.0859,
       "f1_baseline": 0.0871,
@@ -237,7 +231,7 @@
       "run": "2019 vs 2020",
       "ref_rows": 7446,
       "cur_rows": 4646,
-      "severity": "high",
+      "severity": "medium",
       "top_features": [
         "City",
         "Xylene",
@@ -245,8 +239,8 @@
         "NO",
         "AQI"
       ],
-      "recommendation": "collect labels",
-      "detail": "Inputs or outputs moved (start with ['City', 'Xylene', 'NOx', 'NO', 'AQI']). Collect labels for a sample of current rows and run check_performance: drift alone does not show the model got worse.",
+      "recommendation": "investigate",
+      "detail": "Investigate the shift (start with ['City', 'Xylene', 'NOx', 'NO', 'AQI']): check whether it is a real change in the population or a data problem (units, encoding, a new source).",
       "features": {
         "City": {
           "level": "major",
@@ -467,7 +461,7 @@
       "run": "2019 H1 vs 2019 H2 (same year, seasonal)",
       "ref_rows": 3412,
       "cur_rows": 4034,
-      "severity": "high",
+      "severity": "medium",
       "top_features": [
         "City",
         "Xylene",
@@ -475,8 +469,8 @@
         "AQI",
         "PM2.5"
       ],
-      "recommendation": "collect labels",
-      "detail": "Inputs or outputs moved (start with ['City', 'Xylene', 'PM10', 'AQI', 'PM2.5']). Collect labels for a sample of current rows and run check_performance: drift alone does not show the model got worse.",
+      "recommendation": "investigate",
+      "detail": "Investigate the shift (start with ['City', 'Xylene', 'PM10', 'AQI', 'PM2.5']): check whether it is a real change in the population or a data problem (units, encoding, a new source).",
       "features": {
         "City": {
           "level": "major",

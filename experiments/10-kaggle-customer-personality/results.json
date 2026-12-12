@@ -117,21 +117,6 @@
     [
       "info",
       "zero_values",
-      "ID"
-    ],
-    [
-      "info",
-      "zero_values",
-      "Kidhome"
-    ],
-    [
-      "info",
-      "zero_values",
-      "Teenhome"
-    ],
-    [
-      "info",
-      "zero_values",
       "Recency"
     ],
     [
@@ -142,22 +127,7 @@
     [
       "info",
       "zero_values",
-      "MntFruits"
-    ],
-    [
-      "info",
-      "zero_values",
       "MntMeatProducts"
-    ],
-    [
-      "info",
-      "zero_values",
-      "MntFishProducts"
-    ],
-    [
-      "info",
-      "zero_values",
-      "MntSweetProducts"
     ],
     [
       "info",
@@ -177,11 +147,6 @@
     [
       "info",
       "zero_values",
-      "NumCatalogPurchases"
-    ],
-    [
-      "info",
-      "zero_values",
       "NumStorePurchases"
     ],
     [
@@ -191,38 +156,13 @@
     ],
     [
       "info",
-      "zero_values",
-      "AcceptedCmp3"
+      "possible_date_text",
+      "Dt_Customer"
     ],
     [
       "info",
-      "zero_values",
-      "AcceptedCmp4"
-    ],
-    [
-      "info",
-      "zero_values",
-      "AcceptedCmp5"
-    ],
-    [
-      "info",
-      "zero_values",
-      "AcceptedCmp1"
-    ],
-    [
-      "info",
-      "zero_values",
-      "AcceptedCmp2"
-    ],
-    [
-      "info",
-      "zero_values",
-      "Complain"
-    ],
-    [
-      "info",
-      "zero_values",
-      "Response"
+      "rare_category_levels",
+      "Marital_Status"
     ]
   ],
   "runs": [
@@ -241,7 +181,7 @@
         "davies_bouldin": 1.8227,
         "calinski_harabasz": 588.1906
       },
-      "seconds": 0.72,
+      "seconds": 1.08,
       "features_used": 29,
       "excluded": [
         "Z_CostContact",
@@ -306,7 +246,7 @@
         "davies_bouldin": 2.2173,
         "calinski_harabasz": 421.6257
       },
-      "seconds": 0.69,
+      "seconds": 0.85,
       "features_used": 29,
       "excluded": [
         "Z_CostContact",
@@ -372,7 +312,7 @@
         "davies_bouldin": 2.1528,
         "calinski_harabasz": 351.6622
       },
-      "seconds": 0.71,
+      "seconds": 0.92,
       "features_used": 29,
       "excluded": [
         "Z_CostContact",
@@ -439,7 +379,7 @@
         "davies_bouldin": 1.8626,
         "calinski_harabasz": 313.8209
       },
-      "seconds": 0.79,
+      "seconds": 0.97,
       "features_used": 29,
       "excluded": [
         "Z_CostContact",
@@ -507,7 +447,7 @@
         "davies_bouldin": 2.0934,
         "calinski_harabasz": 278.4668
       },
-      "seconds": 0.82,
+      "seconds": 1.05,
       "features_used": 29,
       "excluded": [
         "Z_CostContact",
@@ -571,7 +511,7 @@
         "davies_bouldin": 1.4065,
         "calinski_harabasz": 1011.0779
       },
-      "seconds": 0.31,
+      "seconds": 0.33,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -602,7 +542,7 @@
         "davies_bouldin": 1.5112,
         "calinski_harabasz": 791.6432
       },
-      "seconds": 0.33,
+      "seconds": 0.37,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -634,7 +574,7 @@
         "davies_bouldin": 1.586,
         "calinski_harabasz": 694.3566
       },
-      "seconds": 0.31,
+      "seconds": 0.37,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -667,7 +607,7 @@
         "davies_bouldin": 1.6103,
         "calinski_harabasz": 602.838
       },
-      "seconds": 0.28,
+      "seconds": 0.37,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -750,7 +690,7 @@
         "davies_bouldin": 1.1375,
         "calinski_harabasz": 145.4021
       },
-      "seconds": 0.2,
+      "seconds": 0.29,
       "features_used": 8,
       "excluded": [],
       "held_back": [],
@@ -782,7 +722,7 @@
         "davies_bouldin": 1.5836,
         "calinski_harabasz": 595.9211
       },
-      "seconds": 0.45,
+      "seconds": 0.64,
       "features_used": 8,
       "excluded": [],
       "held_back": [],

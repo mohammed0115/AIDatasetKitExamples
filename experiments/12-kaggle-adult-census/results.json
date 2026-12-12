@@ -40,22 +40,46 @@
     ],
     [
       "info",
-      "zero_values",
-      "capital.gain",
-      "Column 'capital.gain' contains 29849 zero value(s)."
+      "one_to_one_columns",
+      null,
+      "1 pair(s) of columns are one-to-one relabellings of each other (first: 'education' and 'education.num'): each level of one has exactly one level in the other."
     ],
     [
       "info",
-      "zero_values",
-      "capital.loss",
-      "Column 'capital.loss' contains 31042 zero value(s)."
+      "rare_category_levels",
+      "workclass",
+      "Column 'workclass' has 2 of its 9 levels on fewer than 0.5% of the rows (21 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "education",
+      "Column 'education' has 1 of its 16 levels on fewer than 0.5% of the rows (51 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "marital.status",
+      "Column 'marital.status' has 1 of its 7 levels on fewer than 0.5% of the rows (23 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "occupation",
+      "Column 'occupation' has 2 of its 15 levels on fewer than 0.5% of the rows (158 row(s) in all)."
+    ],
+    [
+      "info",
+      "rare_category_levels",
+      "native.country",
+      "Column 'native.country' has 38 of its 42 levels on fewer than 0.5% of the rows (1967 row(s) in all)."
     ]
   ],
   "cv": [
     {
       "run": "all columns",
       "model": "logistic_regression",
-      "seconds": 20.4,
+      "seconds": 33.7,
       "f1": 0.6621,
       "f1_std": 0.0125,
       "f1_baseline": 0.0,
@@ -77,7 +101,7 @@
     {
       "run": "all columns",
       "model": "hist_gradient_boosting_classifier",
-      "seconds": 28.2,
+      "seconds": 47.4,
       "f1": 0.7128,
       "f1_std": 0.0067,
       "f1_baseline": 0.0,
@@ -99,7 +123,7 @@
     {
       "run": "sex and race removed",
       "model": "hist_gradient_boosting_classifier",
-      "seconds": 22.5,
+      "seconds": 37.0,
       "f1": 0.712,
       "f1_std": 0.0092,
       "f1_baseline": 0.0,
@@ -167,8 +191,8 @@
         "sensitive_is_model_input": true,
         "demographic_parity_difference": 0.1788,
         "demographic_parity_ratio": 0.2371,
-        "equal_opportunity_difference": 0.1712,
-        "equalized_odds_difference": 0.1712,
+        "equal_opportunity_difference": 0.1355,
+        "equalized_odds_difference": 0.1355,
         "groups": [
           {
             "value": "White",
@@ -216,7 +240,9 @@
             "false_negatives": 5,
             "selection_rate": 0.09278350515463918,
             "true_positive_rate": 0.5833333333333334,
-            "false_positive_rate": 0.023529411764705882
+            "false_positive_rate": 0.023529411764705882,
+            "few_positives": true,
+            "positives": 12
           },
           {
             "value": "Other",
@@ -228,11 +254,14 @@
             "false_negatives": 5,
             "selection_rate": 0.05555555555555555,
             "true_positive_rate": 0.5,
-            "false_positive_rate": 0.0
+            "false_positive_rate": 0.0,
+            "few_positives": true,
+            "positives": 10
           }
         ],
-        "summary": "Across 5 value(s) of 'race' (9768 rows, positive = '>50K'): selection-rate gap 0.179 (ratio 0.237), true-positive-rate gap 0.171, false-positive-rate gap 0.074.",
+        "summary": "Across 5 value(s) of 'race' (9768 rows, positive = '>50K'): selection-rate gap 0.179 (ratio 0.237), true-positive-rate gap 0.136, false-positive-rate gap 0.074.",
         "caveats": [
+          "2 group(s) have fewer than 30 actual positives ('Amer-Indian-Eskimo' (12), 'Other' (10)); their true-positive rates are too noisy to compare and are left out of the true-positive-rate gap.",
           "The selection-rate ratio 0.24 is under 0.8 (the 'four-fifths rule', a rule of thumb from US employment guidance, not a statistical test).",
           "Groups are the values of 'race' exactly as supplied; the library infers no sensitive attribute and no cause.",
           "The metrics can conflict: when base rates differ between groups, equal selection rates and equal error rates cannot all hold at once. Which one matters is a decision for the people accountable for the model, not a library default.",
@@ -305,8 +334,8 @@
         "sensitive_is_model_input": false,
         "demographic_parity_difference": 0.1677,
         "demographic_parity_ratio": 0.2845,
-        "equal_opportunity_difference": 0.0818,
-        "equalized_odds_difference": 0.0818,
+        "equal_opportunity_difference": 0.0444,
+        "equalized_odds_difference": 0.0787,
         "groups": [
           {
             "value": "White",
@@ -354,7 +383,9 @@
             "false_negatives": 5,
             "selection_rate": 0.10309278350515463,
             "true_positive_rate": 0.5833333333333334,
-            "false_positive_rate": 0.03529411764705882
+            "false_positive_rate": 0.03529411764705882,
+            "few_positives": true,
+            "positives": 12
           },
           {
             "value": "Other",
@@ -366,11 +397,14 @@
             "false_negatives": 4,
             "selection_rate": 0.06666666666666667,
             "true_positive_rate": 0.6,
-            "false_positive_rate": 0.0
+            "false_positive_rate": 0.0,
+            "few_positives": true,
+            "positives": 10
           }
         ],
-        "summary": "Across 5 value(s) of 'race' (9768 rows, positive = '>50K'): selection-rate gap 0.168 (ratio 0.285), true-positive-rate gap 0.082, false-positive-rate gap 0.079.",
+        "summary": "Across 5 value(s) of 'race' (9768 rows, positive = '>50K'): selection-rate gap 0.168 (ratio 0.285), true-positive-rate gap 0.044, false-positive-rate gap 0.079.",
         "caveats": [
+          "2 group(s) have fewer than 30 actual positives ('Amer-Indian-Eskimo' (12), 'Other' (10)); their true-positive rates are too noisy to compare and are left out of the true-positive-rate gap.",
           "The selection-rate ratio 0.28 is under 0.8 (the 'four-fifths rule', a rule of thumb from US employment guidance, not a statistical test).",
           "Groups are the values of 'race' exactly as supplied; the library infers no sensitive attribute and no cause.",
           "The metrics can conflict: when base rates differ between groups, equal selection rates and equal error rates cannot all hold at once. Which one matters is a decision for the people accountable for the model, not a library default.",

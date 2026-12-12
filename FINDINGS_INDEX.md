@@ -2,6 +2,15 @@
 
 All 69 OPEN findings from the 13 experiments in this repository, against AIDatasetKit `73bee55`. IDs are `<experiment>-<finding>`; the evidence is in each experiment's `FINDINGS.md`. Findings are grouped by theme and ranked by impact inside each theme (the first rows change results the most). Findings marked OK in the experiment files (things the library did right) are not listed here.
 
+## Reconciliation against gen2-w12 (2026-12-12)
+
+AIDatasetKit Gen II W12 (D-127..D-143, with the Gate 8 corrections) closes 21 of the 41 findings still open after W10; each `FINDINGS.md` row carries `FIXED-BY-W12` with the decision and the real-data evidence. The re-run used `experiments/rerun_w12.py` (one check per finding) and `experiments/rerun_w12_r2.py`, plus each experiment's `run.py` for 01, 03, 05, 06, 09, 10, 12 and 13 (`results.json`).
+
+| Status | Count | IDs |
+|---|---|---|
+| FIXED-BY-W12 | 21 | 01-L2, 01-F1, 01-F2, 01-F3, 02-F5, 03-M3, 04-C2, 05-T3, 05-T5, 06-H4, 06-H5, 07-S3, 07-S5, 08-B6, 09-Q2, 09-Q5, 09-Q6, 10-K5, 10-K6, 12-R2, 13-D2 |
+| Still OPEN (out of W12 scope) | 4 | 05-T2 (sub-daily forecasting), 02-F4 (a scikit-learn behaviour), 06-H6 and 13-D6 (performance) |
+
 ## Reconciliation against gen2-w10 (2026-12-11)
 
 Every finding was checked against the W10 decisions (D-112..D-118) and the W10 re-run (`RERUN_W10.md`, each `results.json`). The status column of each `FINDINGS.md` now carries one of the statuses below, with the decision and the evidence. Rows that only record correct behaviour are `CORRECT (no action)`. Of the 69 findings listed below as OPEN against `73bee55`, 41 are still open; the theme tables below are kept as the original ranking.

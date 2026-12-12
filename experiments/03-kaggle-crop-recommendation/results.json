@@ -13,7 +13,7 @@
   "cv": [
     {
       "model": "logistic_regression",
-      "seconds": 1.9,
+      "seconds": 3.1,
       "f1": 0.9707,
       "f1_baseline": 0.004,
       "accuracy": 0.9709,
@@ -33,7 +33,7 @@
     },
     {
       "model": "knn_classifier",
-      "seconds": 1.0,
+      "seconds": 1.6,
       "f1": 0.9712,
       "f1_baseline": 0.004,
       "accuracy": 0.9714,
@@ -53,7 +53,7 @@
     },
     {
       "model": "gaussian_nb",
-      "seconds": 1.0,
+      "seconds": 1.7,
       "f1": 0.9945,
       "f1_baseline": 0.004,
       "accuracy": 0.9945,
@@ -73,7 +73,7 @@
     },
     {
       "model": "random_forest_classifier",
-      "seconds": 2.9,
+      "seconds": 5.1,
       "f1": 0.9954,
       "f1_baseline": 0.004,
       "accuracy": 0.9955,
@@ -94,7 +94,7 @@
     {
       "model": "logistic_regression",
       "class_weight": "balanced",
-      "seconds": 1.8,
+      "seconds": 3.6,
       "f1": 0.9707,
       "f1_baseline": 0.004,
       "accuracy": 0.9709,
@@ -114,7 +114,7 @@
     }
   ],
   "tune_knn_default_space": {
-    "seconds": 15.8,
+    "seconds": 33.0,
     "trials": 16,
     "best_params": {
       "n_neighbors": 3,
@@ -130,7 +130,7 @@
     ]
   },
   "nested_knn": {
-    "seconds": 42.3,
+    "seconds": 69.9,
     "f1": 0.9782,
     "std": 0.0106,
     "stability": [
@@ -166,7 +166,7 @@
     "summary": "Nested cross-validation of knn_classifier over 5 outer folds: mean f1 0.9782 (std 0.0106; 95% bootstrap interval 0.9704 to 0.986). Each outer score comes from parameters chosen without that fold's test rows, so this estimates the whole procedure: search, then fit. The baseline dummy_classifier scored 0.003953."
   },
   "explanation_stability_rf": {
-    "seconds": 6.3,
+    "seconds": 9.8,
     "mean_rank_correlation": 0.943,
     "unstable": false,
     "summary": "Across 5 folds, the importance ranking of random_forest_classifier agrees with a mean Spearman correlation of 0.94 (lowest pair 0.86); at or above the 0.70 line, so it is stable."

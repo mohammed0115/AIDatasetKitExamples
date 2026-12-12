@@ -177,6 +177,24 @@
       "possible_mojibake",
       "Overview",
       "Column 'Overview' has 87 cell(s) with character sequences such as '\u00c3\u00a9' or '\u00e2\u20ac\u2122' that appear when UTF-8 text is read as Latin-1."
+    ],
+    [
+      "info",
+      "possible_numeric_with_markup",
+      "Weight",
+      "Column 'Weight' holds numbers written as text with markup: of 1000 inspected value(s), 34% are plain numbers, 64% ranges, 0% numbers with a suffix and 1% placeholders. It is read as text (a category) "
+    ],
+    [
+      "info",
+      "possible_numeric_with_markup",
+      "Performance 0-100 kph (sec)",
+      "Column 'Performance 0-100 kph (sec)' holds numbers written as text with markup: of 1000 inspected value(s), 71% are plain numbers, 29% ranges, 0% numbers with a suffix and 0% placeholders. It is read "
+    ],
+    [
+      "info",
+      "possible_numeric_with_markup",
+      "Top speed (kph)",
+      "Column 'Top speed (kph)' holds numbers written as text with markup: of 1000 inspected value(s), 65% are plain numbers, 0% ranges, 26% numbers with a suffix and 0% placeholders. It is read as text (a c"
     ]
   ],
   "high_cardinality_columns": [
@@ -199,7 +217,7 @@
     {
       "run": "A: as loaded, defaults",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 11.3,
+      "seconds": 16.5,
       "features_in": 13,
       "features_used": 5,
       "held_back": [
@@ -245,7 +263,7 @@
     {
       "run": "B: as loaded, numeric_text=convert + high-cardinality one-hot",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 140.3,
+      "seconds": 142.9,
       "features_in": 13,
       "features_used": 13,
       "held_back": [],
@@ -270,7 +288,7 @@
     {
       "run": "C: explicit cleaning",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 9.6,
+      "seconds": 11.7,
       "features_in": 14,
       "features_used": 11,
       "held_back": [
@@ -305,7 +323,7 @@
     {
       "run": "D: explicit cleaning + upper price bound (deliberate leak)",
       "model": "hist_gradient_boosting_regressor",
-      "seconds": 10.9,
+      "seconds": 11.4,
       "features_in": 15,
       "features_used": 12,
       "held_back": [
